@@ -427,10 +427,10 @@ const BANK_JAWA = [
      'Salah. -a, -na, -ana iku panambang (sufiks) kanggo pakon/sambawa.']],
 
   [38, 'C2', 'Ukara Tanduk', 'Ing ngisor iki kang kalebu ukara tanduk mawa lesan (aktif transitif) yaiku ....',
-    ['"Rina nyapu latar omah saben esuk."', '"Adhik nangis ing kamar amarga dolanane rusak."', '"Bapak ngunjuk kopi ing teras." -> (Pilihan iki uga mawa lesan, mula deleng struktur sing luwih cetha)', '"Kucing kae mlayu banter banget."'], 0,
+    ['"Rina nyapu latar omah saben esuk."', '"Adhik nangis ing kamar amarga dolanane rusak."', '"Bapak sare ing kamar wiwit mau bengi."', '"Kucing kae mlayu banter banget."'], 0,
     ['Benar. "Rina" (jejer), "nyapu" (wasesa tanduk), "latar omah" (lesan/objek).',
      'Salah. "Nangis" iku tanduk tanpa lesan (intransitif); "ing kamar" iku katrangan papan.',
-     'Salah. Pilihan iki ngemot cathetan redaksi sing dudu ukara murni, dene pilihan A minangka ukara tanduk mawa lesan kang sampurna.',
+     'Salah. "Sare" iku tembung kriya tanpa lesan (intransitif); "ing kamar" mung katrangan papan.',
      'Salah. "Mlayu" iku tanduk tanpa lesan (intransitif).']],
 
   [39, 'C3', 'Ukara Tanduk', 'Gatekna ukara: "Manuk-manuk padha ngoceh ing wit pelem." Ukara kasebut kalebu ukara tanduk tanpa lesan (intransitif) amarga ....',
@@ -1248,10 +1248,56 @@ let appState = {
   mode: 'latihan', // 'latihan' | 'simulasi'
   difficultyFilter: 'ALL', // 'ALL' | 'C1' | 'C2' | 'C3' | 'C4'
   shuffle: false,
+  shuffleOptions: true, // Aktif default: acak posisi opsi A-D setiap sesi baru
   useTimer: true,
   questions: [],
   currentIndex: 0,
   answers: {}, // { qId: chosenIdx }
+  flagged: {}, // { qId: true }
+  timerSeconds: 0,
+  timerInterval: null,
+  reviewFilter: 'ALL' // 'ALL' | 'WRONG' | 'CORRECT'
+};
+
+// Helper: Pengacakan Fisher-Yates untuk array
+function fisherYatesShuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Helper: Siapkan soal untuk sesi aktif dengan opsi + penjelasan yang terikat erat
+function prepareQuestionForSession(q, shouldShuffleOptions) {
+  let items = q[4].map((text, idx) => ({
+    text,
+    explanation: q[6][idx],
+    isCorrect: idx === q[5]
+  }));
+
+  if (shouldShuffleOptions) {
+    // Acak benar-benar merata & dinamis menggunakan Fisher-Yates setiap sesi baru
+    items = fisherYatesShuffle(items);
+  } else {
+    // Distribusi default seimbang ~25% A, 25% B, 25% C, 25% D berbasis ID soal
+    const shift = (q[0] - 1) % 4;
+    if (shift > 0) {
+      items = items.slice(4 - shift).concat(items.slice(0, 4 - shift));
+    }
+  }
+
+  return [
+    q[0], // id
+    q[1], // level
+    q[2], // topic
+    q[3], // question
+    items.map(item => item.text), // opsi A-D terurut/teracak
+    items.findIndex(item => item.isCorrect), // indeks kunci jawaban baru
+    items.map(item => item.explanation) // penjelasan sinkron 100% dengan opsi
+  ];
+}
   flagged: {}, // { qId: true }
   timerSeconds: 0,
   timerInterval: null,
@@ -1541,6 +1587,10 @@ function renderHome() {
         <div>
           <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Opsi Tambahan</label>
           <div class="flex flex-col gap-2">
+            <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-50/70 border border-indigo-200 cursor-pointer">
+              <span class="text-xs font-bold text-indigo-900">Acak Urutan Pilihan (A–D)</span>
+              <input type="checkbox" ${appState.shuffleOptions ? 'checked' : ''} onchange="setSetting('shuffleOptions', this.checked)" class="w-4 h-4 accent-indigo-600 rounded" />
+            </label>
             <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <span class="text-xs font-semibold text-slate-700">Acak Urutan Soal</span>
               <input type="checkbox" ${appState.shuffle ? 'checked' : ''} onchange="setSetting('shuffle', this.checked)" class="w-4 h-4 accent-indigo-600 rounded" />
@@ -1583,14 +1633,14 @@ function startSubject(subjectId) {
     return;
   }
   if (appState.shuffle) {
-    for (let i = raw.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [raw[i], raw[j]] = [raw[j], raw[i]];
-    }
+    raw = fisherYatesShuffle(raw);
   }
 
+  // Acak/distribusikan pilihan jawaban A-D & sinkronkan penjelasannya untuk sesi ini
+  const preparedQuestions = raw.map(q => prepareQuestionForSession(q, appState.shuffleOptions));
+
   appState.subjectId = subjectId;
-  appState.questions = raw;
+  appState.questions = preparedQuestions;
   appState.currentIndex = 0;
   appState.answers = {};
   appState.flagged = {};
