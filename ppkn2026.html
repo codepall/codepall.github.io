@@ -76,7 +76,7 @@
                 <div>
                     <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full mb-0.5">Evaluasi Pembelajaran SMP/MTs</span>
                     <h1 class="text-base sm:text-lg md:text-xl font-extrabold leading-tight">
-                        Latihan Soal Sumatif Akhir Semester - Pendidikan Pancasila Kelas IX
+                        Latihan Soal Sumatif Akhir Semester - Dimas ganteng 
                     </h1>
                 </div>
             </div>
@@ -156,17 +156,60 @@
                     </div>
 
                     <!-- Pengaturan Tambahan -->
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Pengaturan Pengerjaan</h3>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                                <input type="checkbox" id="toggle-timer" checked class="w-4 h-4 text-akademik-600 rounded border-slate-300 focus:ring-akademik-600">
-                                <span class="text-sm font-medium text-slate-700">Gunakan Timer Hitung Mundur (60 Menit)</span>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Mode Pengerjaan</h3>
+                        
+                        <!-- Pilihan Mode: Latihan Langsung vs Mode Ujian -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="quiz-mode" value="practice" checked onchange="onStartModeChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-akademik-600 peer-checked:bg-akademik-50/70 transition h-full">
+                                    <div class="flex items-center gap-2 font-bold text-sm text-slate-900 mb-1">
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-akademik-600"></i>
+                                        <span>Mode Latihan Langsung</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Kunci jawaban & pembahasan langsung muncul seketika setelah Anda mengklik pilihan.
+                                    </p>
+                                </div>
                             </label>
-                            <select id="select-view-mode" class="text-sm bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-akademik-600">
+
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="quiz-mode" value="exam" onchange="onStartModeChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-red-600 peer-checked:bg-red-50/60 transition h-full">
+                                    <div class="flex items-center gap-2 font-bold text-sm text-slate-900 mb-1">
+                                        <i data-lucide="timer" class="w-4 h-4 text-red-600"></i>
+                                        <span>Mode Ujian (Simulasi)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Simulasi ujian dengan timer. Kunci jawaban & pembahasan baru muncul di akhir.
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200/80">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-semibold text-slate-600">Filter Soal:</span>
+                                <select id="select-category-filter" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-akademik-600">
+                                    <option value="ALL">Semua Soal (1 - 50)</option>
+                                    <option value="SOAL MUDAH">Soal Mudah (1 - 12)</option>
+                                    <option value="SOAL SEDANG">Soal Sedang (13 - 26)</option>
+                                    <option value="SOAL SULIT">Soal Sulit (27 - 37)</option>
+                                    <option value="SOAL HOTS">Soal HOTS (38 - 50)</option>
+                                </select>
+                            </div>
+                            <select id="select-view-mode" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-akademik-600">
                                 <option value="single">Tampilan Satu per Satu Soal</option>
                                 <option value="all">Tampilan Semua Soal Sekaligus</option>
                             </select>
+                        </div>
+
+                        <div id="exam-timer-option" class="hidden pt-1">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="toggle-timer" checked class="w-4 h-4 text-akademik-600 rounded border-slate-300 focus:ring-akademik-600">
+                                <span class="text-xs sm:text-sm font-medium text-slate-700">Gunakan Timer Hitung Mundur (60 Menit)</span>
+                            </label>
                         </div>
                     </div>
 
@@ -191,19 +234,26 @@
                     </div>
 
                     <button type="submit" class="w-full bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
-                        <span>Mulai Kuis Sekarang</span>
+                        <span>Mulai Latihan Sekarang</span>
                         <i data-lucide="arrow-right" class="w-5 h-5"></i>
                     </button>
+                    <p class="text-center text-xs text-slate-500">
+                        *Identitas bersifat opsional di Mode Latihan Langsung, Anda dapat langsung menekan tombol mulai.
+                    </p>
                 </form>
             </div>
         </section>
 
         <!-- 2. HALAMAN PENGERJAAN KUIS -->
         <section id="quiz-screen" class="hidden fade-in">
-            <!-- Bar Identitas Siswa & Progress Bar -->
+            <!-- Bar Identitas Siswa, Filter Kategori & Progress Bar -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+                        <span id="mode-indicator-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-akademik-100 text-akademik-800">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Mode Latihan Langsung</span>
+                        </span>
                         <div class="flex items-center gap-1.5 text-slate-600">
                             <i data-lucide="user" class="w-4 h-4 text-akademik-600"></i>
                             <span>Nama: <strong id="display-nama" class="text-slate-900">-</strong></span>
@@ -218,9 +268,16 @@
                         </div>
                     </div>
 
-                    <!-- Switcher Mode Tampilan -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-medium text-slate-500 hidden sm:inline">Mode Tampilan:</span>
+                    <!-- Switcher Filter Kategori & Mode Tampilan -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="quiz-category-filter" onchange="changeCategoryFilter(this.value)" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-akademik-600">
+                            <option value="ALL">Semua Kategori (50)</option>
+                            <option value="SOAL MUDAH">Soal Mudah (12)</option>
+                            <option value="SOAL SEDANG">Soal Sedang (14)</option>
+                            <option value="SOAL SULIT">Soal Sulit (11)</option>
+                            <option value="SOAL HOTS">Soal HOTS (13)</option>
+                        </select>
+
                         <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                             <button type="button" id="btn-mode-single" onclick="setViewMode('single')" class="px-3 py-1 rounded-lg text-xs font-semibold transition bg-white text-akademik-700 shadow-sm">
                                 Satu per Satu
@@ -235,8 +292,8 @@
                 <!-- Progress Bar -->
                 <div>
                     <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
-                        <span>Progres Pengerjaan</span>
-                        <span><span id="answered-count" class="text-akademik-700 font-bold">0</span> / 50 Soal Terjawab (<span id="answered-percent">0</span>%)</span>
+                        <span>Progres Pengerjaan (<span id="active-filter-label">Semua Soal</span>)</span>
+                        <span><span id="answered-count" class="text-akademik-700 font-bold">0</span> / <span id="total-filtered-count">50</span> Soal Terjawab (<span id="answered-percent">0</span>%)</span>
                     </div>
                     <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/60">
                         <div id="progress-bar-fill" class="bg-gradient-to-r from-akademik-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -264,6 +321,11 @@
                         <button type="button" id="btn-doubt" onclick="toggleDoubtCurrent()" class="px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold text-sm flex items-center gap-1.5 transition">
                             <i data-lucide="flag" class="w-4 h-4"></i>
                             <span id="btn-doubt-text">Ragu-ragu</span>
+                        </button>
+
+                        <button type="button" id="btn-reset-current" onclick="resetCurrentQuestion()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 font-semibold text-sm items-center gap-1.5 transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Reset Soal Ini</span>
                         </button>
 
                         <button type="button" id="btn-next" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-akademik-600 hover:bg-akademik-700 text-white font-semibold text-sm flex items-center gap-1.5 transition shadow-sm">
@@ -297,32 +359,46 @@
                             <i data-lucide="layout-grid" class="w-4 h-4 text-akademik-600"></i>
                             <span>Navigasi Nomor Soal</span>
                         </h3>
-                        <span class="text-xs font-semibold text-slate-500">1 – 50</span>
+                        <span id="sidebar-range-label" class="text-xs font-semibold text-slate-500">1 – 50</span>
+                    </div>
+
+                    <!-- Skor Sementara Real-time (Khusus Mode Latihan Langsung) -->
+                    <div id="live-score-box" class="mb-4 bg-gradient-to-br from-akademik-50 to-slate-50 border border-akademik-200/80 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-akademik-800 flex items-center gap-1.5">
+                                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                                <span>Skor Sementara</span>
+                            </span>
+                            <span class="text-sm font-extrabold text-akademik-700">Nilai: <span id="live-score-percent">0</span>%</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-emerald-100/80 text-emerald-900 py-1.5 px-1 rounded-lg font-bold">
+                                <span id="live-correct" class="block text-base font-extrabold">0</span>
+                                Benar
+                            </div>
+                            <div class="bg-red-100/80 text-red-900 py-1.5 px-1 rounded-lg font-bold">
+                                <span id="live-wrong" class="block text-base font-extrabold">0</span>
+                                Salah
+                            </div>
+                            <div class="bg-white border border-slate-200 text-slate-700 py-1.5 px-1 rounded-lg font-bold">
+                                <span id="live-unanswered" class="block text-base font-extrabold">50</span>
+                                Belum
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Legenda Indikator Warna -->
-                    <div class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded bg-emerald-600 inline-block shrink-0"></span>
-                            <span>Dijawab</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded bg-amber-400 inline-block shrink-0"></span>
-                            <span>Ragu-ragu</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block shrink-0"></span>
-                            <span>Belum</span>
-                        </div>
+                    <div id="nav-legend-box" class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                        <!-- Di-render dinamis sesuai mode latihan / ujian -->
                     </div>
 
                     <!-- Grid Nomor 1 - 50 -->
-                    <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto pr-1">
+                    <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
                         <!-- Tombol nomor 1-50 di-render via JS -->
                     </div>
 
-                    <!-- Ringkasan Status -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
+                    <!-- Ringkasan Status & Tombol Ulangi Latihan -->
+                    <div id="exam-sidebar-summary" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
                         <div class="bg-emerald-50 text-emerald-800 py-1.5 px-2 rounded-lg font-semibold">
                             <span id="stat-answered" class="block text-base font-extrabold">0</span>
                             Dijawab
@@ -335,6 +411,13 @@
                             <span id="stat-unanswered" class="block text-base font-extrabold">50</span>
                             Kosong
                         </div>
+                    </div>
+
+                    <div id="practice-sidebar-actions" class="mt-4 pt-3 border-t border-slate-100 hidden">
+                        <button type="button" onclick="resetAllPracticeAnswers()" class="w-full py-2 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Ulangi Latihan (Reset Semua Jawaban)</span>
+                        </button>
                     </div>
                 </aside>
 
@@ -1164,11 +1247,14 @@
         // =========================================================================
         let state = {
             student: { nama: "", kelas: "", absen: "" },
-            currentIndex: 0,
+            quizMode: "practice", // 'practice' (Latihan Langsung) | 'exam' (Mode Ujian)
+            categoryFilter: "ALL", // 'ALL' | 'SOAL MUDAH' | 'SOAL SEDANG' | 'SOAL SULIT' | 'SOAL HOTS'
+            filteredIndices: [], // Array indeks soal (0..49) sesuai filter aktif
+            currentPos: 0, // Posisi pointer di dalam filteredIndices
             userAnswers: new Array(QUESTIONS_DATA.length).fill(null), // 'A', 'B', 'C', 'D', atau null
             doubts: new Array(QUESTIONS_DATA.length).fill(false),
             viewMode: "single", // 'single' | 'all'
-            useTimer: true,
+            useTimer: false,
             totalSeconds: 60 * 60, // 60 menit
             remainingSeconds: 60 * 60,
             timerInterval: null,
@@ -1181,6 +1267,7 @@
         // =========================================================================
         document.addEventListener("DOMContentLoaded", () => {
             lucide.createIcons();
+            onStartModeChange();
 
             const studentForm = document.getElementById("student-form");
             studentForm.addEventListener("submit", function (e) {
@@ -1188,6 +1275,16 @@
                 startQuiz();
             });
         });
+
+        function onStartModeChange() {
+            const selectedMode = document.querySelector('input[name="quiz-mode"]:checked').value;
+            const timerOpt = document.getElementById("exam-timer-option");
+            if (selectedMode === "exam") {
+                timerOpt.classList.remove("hidden");
+            } else {
+                timerOpt.classList.add("hidden");
+            }
+        }
 
         function getCategoryBadgeStyle(category) {
             switch (category) {
@@ -1204,31 +1301,64 @@
             }
         }
 
+        function buildFilteredIndices(category) {
+            const indices = [];
+            QUESTIONS_DATA.forEach((q, idx) => {
+                if (category === "ALL" || q.category === category) {
+                    indices.push(idx);
+                }
+            });
+            return indices;
+        }
+
         function startQuiz() {
-            const nama = document.getElementById("input-nama").value.trim();
-            const kelas = document.getElementById("input-kelas").value.trim();
-            const absen = document.getElementById("input-absen").value.trim();
+            const selectedMode = document.querySelector('input[name="quiz-mode"]:checked').value;
+            const rawNama = document.getElementById("input-nama").value.trim();
+            const rawKelas = document.getElementById("input-kelas").value.trim();
+            const rawAbsen = document.getElementById("input-absen").value.trim();
             const errorMsg = document.getElementById("form-error-msg");
 
-            if (!nama || !kelas || !absen) {
+            // Pada Mode Ujian wajib mengisi identitas; pada Mode Latihan Langsung bersifat opsional
+            if (selectedMode === "exam" && (!rawNama || !rawKelas || !rawAbsen)) {
                 errorMsg.classList.remove("hidden");
                 return;
             }
             errorMsg.classList.add("hidden");
 
-            state.student = { nama, kelas, absen };
-            state.useTimer = document.getElementById("toggle-timer").checked;
+            state.quizMode = selectedMode;
+            state.student = {
+                nama: rawNama || "Peserta Latihan",
+                kelas: rawKelas || "IX",
+                absen: rawAbsen || "-"
+            };
+            state.categoryFilter = document.getElementById("select-category-filter").value;
+            state.filteredIndices = buildFilteredIndices(state.categoryFilter);
+            state.useTimer = selectedMode === "exam" && document.getElementById("toggle-timer").checked;
             state.viewMode = document.getElementById("select-view-mode").value;
-            state.currentIndex = 0;
+            state.currentPos = 0;
             state.userAnswers = new Array(QUESTIONS_DATA.length).fill(null);
             state.doubts = new Array(QUESTIONS_DATA.length).fill(false);
             state.remainingSeconds = state.totalSeconds;
             state.startTime = new Date();
 
-            // Tampilkan data siswa di header kuis
-            document.getElementById("display-nama").textContent = nama;
-            document.getElementById("display-kelas").textContent = kelas;
-            document.getElementById("display-absen").textContent = absen;
+            // Tampilkan data siswa & filter di header kuis
+            document.getElementById("display-nama").textContent = state.student.nama;
+            document.getElementById("display-kelas").textContent = state.student.kelas;
+            document.getElementById("display-absen").textContent = state.student.absen;
+            document.getElementById("quiz-category-filter").value = state.categoryFilter;
+
+            // Badge Mode Latihan vs Mode Ujian
+            const modeBadge = document.getElementById("mode-indicator-badge");
+            if (state.quizMode === "practice") {
+                modeBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-akademik-100 text-akademik-800";
+                modeBadge.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Mode Latihan Langsung</span>`;
+            } else {
+                modeBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800";
+                modeBadge.innerHTML = `<i data-lucide="timer" class="w-3.5 h-3.5"></i><span>Mode Ujian</span>`;
+            }
+
+            // Atur tampilan sidebar sesuai mode
+            setupSidebarByMode();
 
             // Switch layar
             document.getElementById("start-screen").classList.add("hidden");
@@ -1256,92 +1386,105 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // =========================================================================
-        // 4. TIMER HITUNG MUNDUR
-        // =========================================================================
-        function startTimer() {
-            clearInterval(state.timerInterval);
-            updateTimerDisplay();
+        function setupSidebarByMode() {
+            const liveScoreBox = document.getElementById("live-score-box");
+            const examSidebarSummary = document.getElementById("exam-sidebar-summary");
+            const practiceSidebarActions = document.getElementById("practice-sidebar-actions");
+            const navLegendBox = document.getElementById("nav-legend-box");
 
-            state.timerInterval = setInterval(() => {
-                state.remainingSeconds--;
-                updateTimerDisplay();
-
-                if (state.remainingSeconds <= 0) {
-                    clearInterval(state.timerInterval);
-                    document.getElementById("timeout-modal").classList.remove("hidden");
-                    document.getElementById("timeout-modal").classList.add("flex");
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(state.remainingSeconds / 60);
-            const secs = state.remainingSeconds % 60;
-            const display = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-            const timerEl = document.getElementById("timer-display");
-            timerEl.textContent = display;
-
-            if (state.remainingSeconds <= 300) {
-                timerEl.classList.add("text-red-300", "animate-pulse");
+            if (state.quizMode === "practice") {
+                liveScoreBox.classList.remove("hidden");
+                examSidebarSummary.classList.add("hidden");
+                practiceSidebarActions.classList.remove("hidden");
+                navLegendBox.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-600 inline-block shrink-0"></span>
+                        <span>Benar</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-red-600 inline-block shrink-0"></span>
+                        <span>Salah</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block shrink-0"></span>
+                        <span>Belum</span>
+                    </div>
+                `;
             } else {
-                timerEl.classList.remove("text-red-300", "animate-pulse");
+                liveScoreBox.classList.add("hidden");
+                examSidebarSummary.classList.remove("hidden");
+                practiceSidebarActions.classList.add("hidden");
+                navLegendBox.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-600 inline-block shrink-0"></span>
+                        <span>Dijawab</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-amber-400 inline-block shrink-0"></span>
+                        <span>Ragu-ragu</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block shrink-0"></span>
+                        <span>Belum</span>
+                    </div>
+                `;
             }
         }
 
-        function closeTimeoutModalAndShowResult() {
-            document.getElementById("timeout-modal").classList.add("hidden");
-            document.getElementById("timeout-modal").classList.remove("flex");
-            submitQuiz();
-        }
+        function changeCategoryFilter(newCategory) {
+            state.categoryFilter = newCategory;
+            state.filteredIndices = buildFilteredIndices(newCategory);
+            state.currentPos = 0;
 
-        // =========================================================================
-        // 5. RENDER SOAL & NAVIGASI
-        // =========================================================================
-        function setViewMode(mode) {
-            state.viewMode = mode;
-            const btnSingle = document.getElementById("btn-mode-single");
-            const btnAll = document.getElementById("btn-mode-all");
-            const singleContainer = document.getElementById("single-question-container");
-            const singleControls = document.getElementById("single-nav-controls");
-            const allContainer = document.getElementById("all-questions-container");
-
-            if (mode === "single") {
-                btnSingle.className = "px-3 py-1 rounded-lg text-xs font-semibold transition bg-white text-akademik-700 shadow-sm";
-                btnAll.className = "px-3 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900";
-                singleContainer.classList.remove("hidden");
-                singleControls.classList.remove("hidden");
-                allContainer.classList.add("hidden");
+            if (state.viewMode === "single") {
                 renderSingleQuestion();
             } else {
-                btnAll.className = "px-3 py-1 rounded-lg text-xs font-semibold transition bg-white text-akademik-700 shadow-sm";
-                btnSingle.className = "px-3 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900";
-                singleContainer.classList.add("hidden");
-                singleControls.classList.add("hidden");
-                allContainer.classList.remove("hidden");
                 renderAllQuestions();
             }
             renderNavGrid();
+            updateProgress();
         }
-
-        function buildQuestionCardHTML(qIndex, showDoubtInline = false) {
+        function buildQuestionCardHTML(qIndex, showInlineHeaderActions = false) {
             const q = QUESTIONS_DATA[qIndex];
             const selectedOpt = state.userAnswers[qIndex];
             const isDoubt = state.doubts[qIndex];
             const badgeClass = getCategoryBadgeStyle(q.category);
+            const isPracticeAnswered = state.quizMode === "practice" && selectedOpt !== null;
+            const isUserCorrect = selectedOpt === q.answer;
 
             let optionsHTML = "";
             ["A", "B", "C", "D"].forEach((optKey) => {
                 const isSelected = selectedOpt === optKey;
-                const cardStyle = isSelected
-                    ? "border-akademik-600 bg-akademik-50/80 ring-2 ring-akademik-600/20"
-                    : "border-slate-200 hover:border-akademik-300 hover:bg-slate-50";
-                const circleStyle = isSelected
-                    ? "bg-akademik-600 text-white border-akademik-600"
-                    : "bg-white text-slate-700 border-slate-300";
+                const isKeyAnswer = optKey === q.answer;
+
+                let cardStyle = "border-slate-200 hover:border-akademik-300 hover:bg-slate-50 cursor-pointer";
+                let circleStyle = "bg-white text-slate-700 border-slate-300";
+                let statusIcon = "";
+
+                if (isPracticeAnswered) {
+                    // Kunci interaksi setelah dipilih pada Mode Latihan Langsung
+                    if (isKeyAnswer) {
+                        cardStyle = "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/20 cursor-default";
+                        circleStyle = "bg-emerald-600 text-white border-emerald-600";
+                        statusIcon = `<span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Benar</span>`;
+                    } else if (isSelected && !isKeyAnswer) {
+                        cardStyle = "border-red-500 bg-red-50 ring-2 ring-red-500/20 cursor-default";
+                        circleStyle = "bg-red-600 text-white border-red-600";
+                        statusIcon = `<span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 px-2.5 py-1 rounded-lg"><i data-lucide="x-circle" class="w-4 h-4"></i> Salah</span>`;
+                    } else {
+                        cardStyle = "border-slate-200 bg-slate-50/50 opacity-70 cursor-default";
+                        circleStyle = "bg-slate-100 text-slate-500 border-slate-300";
+                    }
+                } else if (isSelected) {
+                    // Mode Ujian saat opsi dipilih
+                    cardStyle = "border-akademik-600 bg-akademik-50/80 ring-2 ring-akademik-600/20 cursor-pointer";
+                    circleStyle = "bg-akademik-600 text-white border-akademik-600";
+                }
+
+                const clickAttr = isPracticeAnswered ? "disabled" : `onclick="selectOption(${qIndex}, '${optKey}')"`;
 
                 optionsHTML += `
-                    <button type="button" onclick="selectOption(${qIndex}, '${optKey}')"
+                    <button type="button" ${clickAttr}
                         class="w-full text-left p-3.5 sm:p-4 rounded-xl border ${cardStyle} transition flex items-start gap-3.5 group">
                         <span class="w-8 h-8 rounded-lg border ${circleStyle} font-bold text-sm flex items-center justify-center shrink-0 transition">
                             ${optKey}
@@ -1349,20 +1492,67 @@
                         <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed">
                             ${q.options[optKey]}
                         </span>
+                        ${statusIcon}
                     </button>
                 `;
             });
 
-            const doubtBtnInline = showDoubtInline
-                ? `<button type="button" onclick="toggleDoubt(${qIndex})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
-                      isDoubt
-                          ? "bg-amber-400 text-amber-950 border-amber-500"
-                          : "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
-                  }">
-                      <i data-lucide="flag" class="w-3.5 h-3.5"></i>
-                      <span>${isDoubt ? "Ditandai Ragu" : "Ragu-ragu"}</span>
-                   </button>`
-                : "";
+            // Tombol aksi kanan atas kartu soal (Reset di Mode Latihan / Ragu-ragu di Mode Ujian)
+            let headerActionBtn = "";
+            if (state.quizMode === "practice") {
+                if (isPracticeAnswered) {
+                    headerActionBtn = `
+                        <button type="button" onclick="resetSingleQuestion(${qIndex})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset Soal Ini</span>
+                        </button>
+                    `;
+                }
+            } else if (showInlineHeaderActions) {
+                headerActionBtn = `
+                    <button type="button" onclick="toggleDoubt(${qIndex})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
+                          isDoubt
+                              ? "bg-amber-400 text-amber-950 border-amber-500"
+                              : "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
+                      }">
+                          <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                          <span>${isDoubt ? "Ditandai Ragu" : "Ragu-ragu"}</span>
+                    </button>
+                `;
+            }
+
+            // Kotak Kunci Jawaban & Pembahasan Lengkap (Langsung muncul di Mode Latihan saat dijawab)
+            let explanationBoxHTML = "";
+            if (isPracticeAnswered) {
+                const feedbackHeader = isUserCorrect
+                    ? `<div class="flex items-center gap-2 text-emerald-800 font-extrabold text-sm sm:text-base mb-2">
+                           <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                           <span>Jawaban Anda Benar! (Opsi ${q.answer})</span>
+                       </div>`
+                    : `<div class="flex items-center gap-2 text-red-800 font-extrabold text-sm sm:text-base mb-2">
+                           <i data-lucide="x-circle" class="w-5 h-5 text-red-600 shrink-0"></i>
+                           <span>Jawaban Anda Kurang Tepat. Kunci Jawaban: ${q.answer}</span>
+                       </div>`;
+
+                const boxTheme = isUserCorrect
+                    ? "bg-emerald-50/90 border-emerald-300"
+                    : "bg-amber-50/90 border-amber-300";
+
+                explanationBoxHTML = `
+                    <div class="mt-5 rounded-2xl border-2 ${boxTheme} p-4 sm:p-5 fade-in">
+                        ${feedbackHeader}
+                        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            <span class="font-bold text-akademik-800 uppercase tracking-wider text-[11px] block mb-1">
+                                Kunci Jawaban & Pembahasan Lengkap:
+                            </span>
+                            <p class="font-semibold text-slate-900 mb-1.5">
+                                Jawaban yang tepat adalah <strong>${q.answer}. ${q.options[q.answer]}</strong>
+                            </p>
+                            <p class="text-slate-700">${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            }
 
             return `
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
@@ -1374,7 +1564,7 @@
                             ${q.category}
                         </span>
                     </div>
-                    ${doubtBtnInline}
+                    ${headerActionBtn}
                 </div>
 
                 <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5">
@@ -1384,33 +1574,54 @@
                 <div class="space-y-3">
                     ${optionsHTML}
                 </div>
+
+                ${explanationBoxHTML}
             `;
         }
 
         function renderSingleQuestion() {
             const container = document.getElementById("single-question-container");
-            container.innerHTML = buildQuestionCardHTML(state.currentIndex, false);
+            const activeQIndex = state.filteredIndices[state.currentPos];
+            container.innerHTML = buildQuestionCardHTML(activeQIndex, false);
 
-            // Update tombol Sebelumnya, Selanjutnya, Ragu-ragu
-            document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+            // Update tombol Sebelumnya & Selanjutnya
+            document.getElementById("btn-prev").disabled = state.currentPos === 0;
 
             const btnNext = document.getElementById("btn-next");
-            if (state.currentIndex === QUESTIONS_DATA.length - 1) {
-                btnNext.innerHTML = `<span>Selesai</span><i data-lucide="check" class="w-4 h-4"></i>`;
+            if (state.currentPos === state.filteredIndices.length - 1) {
+                btnNext.innerHTML = `<span>Selesai & Lihat Ringkasan</span><i data-lucide="check" class="w-4 h-4"></i>`;
                 btnNext.onclick = openConfirmModal;
             } else {
                 btnNext.innerHTML = `<span>Selanjutnya</span><i data-lucide="chevron-right" class="w-4 h-4"></i>`;
                 btnNext.onclick = nextQuestion;
             }
 
+            // Tombol Ragu-ragu (Mode Ujian) vs Tombol Reset Soal Ini (Mode Latihan)
             const btnDoubt = document.getElementById("btn-doubt");
             const btnDoubtText = document.getElementById("btn-doubt-text");
-            if (state.doubts[state.currentIndex]) {
-                btnDoubt.className = "px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-amber-950 font-bold text-sm flex items-center gap-1.5 transition shadow-sm";
-                btnDoubtText.textContent = "Batal Ragu-ragu";
+            const btnResetCurrent = document.getElementById("btn-reset-current");
+
+            if (state.quizMode === "practice") {
+                btnDoubt.classList.add("hidden");
+                if (state.userAnswers[activeQIndex] !== null) {
+                    btnResetCurrent.classList.remove("hidden");
+                    btnResetCurrent.classList.add("flex");
+                } else {
+                    btnResetCurrent.classList.add("hidden");
+                    btnResetCurrent.classList.remove("flex");
+                }
             } else {
-                btnDoubt.className = "px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold text-sm flex items-center gap-1.5 transition";
-                btnDoubtText.textContent = "Ragu-ragu";
+                btnDoubt.classList.remove("hidden");
+                btnResetCurrent.classList.add("hidden");
+                btnResetCurrent.classList.remove("flex");
+
+                if (state.doubts[activeQIndex]) {
+                    btnDoubt.className = "px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-amber-950 font-bold text-sm flex items-center gap-1.5 transition shadow-sm";
+                    btnDoubtText.textContent = "Batal Ragu-ragu";
+                } else {
+                    btnDoubt.className = "px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold text-sm flex items-center gap-1.5 transition";
+                    btnDoubtText.textContent = "Ragu-ragu";
+                }
             }
 
             lucide.createIcons();
@@ -1419,10 +1630,10 @@
         function renderAllQuestions() {
             const container = document.getElementById("all-questions-container");
             let html = "";
-            QUESTIONS_DATA.forEach((_, idx) => {
+            state.filteredIndices.forEach((qIdx) => {
                 html += `
-                    <div id="question-card-${idx}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
-                        ${buildQuestionCardHTML(idx, true)}
+                    <div id="question-card-${qIdx}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+                        ${buildQuestionCardHTML(qIdx, true)}
                     </div>
                 `;
             });
@@ -1431,6 +1642,11 @@
         }
 
         function selectOption(qIndex, optionKey) {
+            // Pada Mode Latihan Langsung, kunci jawaban setelah dipilih pertama kali (harus klik Reset jika ingin ulang)
+            if (state.quizMode === "practice" && state.userAnswers[qIndex] !== null) {
+                return;
+            }
+
             state.userAnswers[qIndex] = optionKey;
             if (state.viewMode === "single") {
                 renderSingleQuestion();
@@ -1445,8 +1661,41 @@
             updateProgress();
         }
 
+        function resetCurrentQuestion() {
+            const activeQIndex = state.filteredIndices[state.currentPos];
+            resetSingleQuestion(activeQIndex);
+        }
+
+        function resetSingleQuestion(qIndex) {
+            state.userAnswers[qIndex] = null;
+            if (state.viewMode === "single") {
+                renderSingleQuestion();
+            } else {
+                const cardEl = document.getElementById(`question-card-${qIndex}`);
+                if (cardEl) {
+                    cardEl.innerHTML = buildQuestionCardHTML(qIndex, true);
+                    lucide.createIcons();
+                }
+            }
+            renderNavGrid();
+            updateProgress();
+        }
+
+        function resetAllPracticeAnswers() {
+            state.userAnswers = new Array(QUESTIONS_DATA.length).fill(null);
+            state.currentPos = 0;
+            if (state.viewMode === "single") {
+                renderSingleQuestion();
+            } else {
+                renderAllQuestions();
+            }
+            renderNavGrid();
+            updateProgress();
+        }
+
         function toggleDoubtCurrent() {
-            toggleDoubt(state.currentIndex);
+            const activeQIndex = state.filteredIndices[state.currentPos];
+            toggleDoubt(activeQIndex);
         }
 
         function toggleDoubt(qIndex) {
@@ -1465,23 +1714,23 @@
         }
 
         function prevQuestion() {
-            if (state.currentIndex > 0) {
-                state.currentIndex--;
+            if (state.currentPos > 0) {
+                state.currentPos--;
                 renderSingleQuestion();
                 renderNavGrid();
             }
         }
 
         function nextQuestion() {
-            if (state.currentIndex < QUESTIONS_DATA.length - 1) {
-                state.currentIndex++;
+            if (state.currentPos < state.filteredIndices.length - 1) {
+                state.currentPos++;
                 renderSingleQuestion();
                 renderNavGrid();
             }
         }
 
-        function jumpToQuestion(qIndex) {
-            state.currentIndex = qIndex;
+        function jumpToPosition(posIndex, qIndex) {
+            state.currentPos = posIndex;
             if (state.viewMode === "single") {
                 renderSingleQuestion();
                 renderNavGrid();
@@ -1499,25 +1748,48 @@
             const grid = document.getElementById("question-nav-grid");
             let html = "";
 
-            QUESTIONS_DATA.forEach((q, idx) => {
-                const isAnswered = state.userAnswers[idx] !== null;
-                const isDoubt = state.doubts[idx];
-                const isActive = state.viewMode === "single" && state.currentIndex === idx;
+            if (state.filteredIndices.length > 0) {
+                const firstNum = QUESTIONS_DATA[state.filteredIndices[0]].number;
+                const lastNum = QUESTIONS_DATA[state.filteredIndices[state.filteredIndices.length - 1]].number;
+                document.getElementById("sidebar-range-label").textContent = `${firstNum} – ${lastNum}`;
+            }
+
+            state.filteredIndices.forEach((qIdx, posIdx) => {
+                const q = QUESTIONS_DATA[qIdx];
+                const userAns = state.userAnswers[qIdx];
+                const isAnswered = userAns !== null;
+                const isDoubt = state.doubts[qIdx];
+                const isActive = state.viewMode === "single" && state.currentPos === posIdx;
 
                 let btnClass = "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
-                if (isDoubt) {
-                    btnClass = "bg-amber-400 text-amber-950 border-amber-500 font-bold";
-                } else if (isAnswered) {
-                    btnClass = "bg-emerald-600 text-white border-emerald-700 font-bold";
+                let subTag = "";
+
+                if (state.quizMode === "practice") {
+                    if (isAnswered) {
+                        if (userAns === q.answer) {
+                            btnClass = "bg-emerald-600 text-white border-emerald-700 font-bold";
+                            subTag = `✓`;
+                        } else {
+                            btnClass = "bg-red-600 text-white border-red-700 font-bold";
+                            subTag = `✕`;
+                        }
+                    }
+                } else {
+                    if (isDoubt) {
+                        btnClass = "bg-amber-400 text-amber-950 border-amber-500 font-bold";
+                    } else if (isAnswered) {
+                        btnClass = "bg-emerald-600 text-white border-emerald-700 font-bold";
+                        subTag = `(${userAns})`;
+                    }
                 }
 
                 const activeRing = isActive ? "ring-2 ring-offset-1 ring-akademik-600 scale-105" : "";
 
                 html += `
-                    <button type="button" onclick="jumpToQuestion(${idx})"
+                    <button type="button" onclick="jumpToPosition(${posIdx}, ${qIdx})"
                         class="h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center relative ${btnClass} ${activeRing}">
                         ${q.number}
-                        ${isAnswered && !isDoubt ? `<span class="text-[9px] ml-0.5 opacity-90">(${state.userAnswers[idx]})</span>` : ""}
+                        ${subTag ? `<span class="text-[9px] ml-0.5 opacity-95">${subTag}</span>` : ""}
                     </button>
                 `;
             });
@@ -1526,33 +1798,76 @@
         }
 
         function updateProgress() {
-            const answeredCount = state.userAnswers.filter((ans) => ans !== null).length;
-            const doubtCount = state.doubts.filter((d) => d === true).length;
-            const unansweredCount = QUESTIONS_DATA.length - answeredCount;
-            const percent = Math.round((answeredCount / QUESTIONS_DATA.length) * 100);
+            const totalInFilter = state.filteredIndices.length;
+            let answeredInFilter = 0;
+            let correctInFilter = 0;
+            let wrongInFilter = 0;
+            let doubtInFilter = 0;
 
-            document.getElementById("answered-count").textContent = answeredCount;
+            state.filteredIndices.forEach((qIdx) => {
+                const ans = state.userAnswers[qIdx];
+                if (state.doubts[qIdx]) doubtInFilter++;
+                if (ans !== null) {
+                    answeredInFilter++;
+                    if (ans === QUESTIONS_DATA[qIdx].answer) {
+                        correctInFilter++;
+                    } else {
+                        wrongInFilter++;
+                    }
+                }
+            });
+
+            const unansweredInFilter = totalInFilter - answeredInFilter;
+            const percent = totalInFilter > 0 ? Math.round((answeredInFilter / totalInFilter) * 100) : 0;
+
+            // Label filter
+            const filterNames = {
+                "ALL": "Semua Soal",
+                "SOAL MUDAH": "Soal Mudah",
+                "SOAL SEDANG": "Soal Sedang",
+                "SOAL SULIT": "Soal Sulit",
+                "SOAL HOTS": "Soal HOTS"
+            };
+            document.getElementById("active-filter-label").textContent = filterNames[state.categoryFilter] || "Semua Soal";
+            document.getElementById("answered-count").textContent = answeredInFilter;
+            document.getElementById("total-filtered-count").textContent = totalInFilter;
             document.getElementById("answered-percent").textContent = percent;
             document.getElementById("progress-bar-fill").style.width = `${percent}%`;
 
-            document.getElementById("stat-answered").textContent = answeredCount;
-            document.getElementById("stat-doubt").textContent = doubtCount;
-            document.getElementById("stat-unanswered").textContent = unansweredCount;
+            // Update Statistik Sidebar
+            if (state.quizMode === "practice") {
+                const liveScorePct = totalInFilter > 0 ? Math.round((correctInFilter / totalInFilter) * 100) : 0;
+                document.getElementById("live-score-percent").textContent = liveScorePct;
+                document.getElementById("live-correct").textContent = correctInFilter;
+                document.getElementById("live-wrong").textContent = wrongInFilter;
+                document.getElementById("live-unanswered").textContent = unansweredInFilter;
+            } else {
+                document.getElementById("stat-answered").textContent = answeredInFilter;
+                document.getElementById("stat-doubt").textContent = doubtInFilter;
+                document.getElementById("stat-unanswered").textContent = unansweredInFilter;
+            }
         }
 
         // =========================================================================
         // 6. KONFIRMASI & PENILAIAN AKHIR
         // =========================================================================
         function openConfirmModal() {
-            const answeredCount = state.userAnswers.filter((ans) => ans !== null).length;
-            const unansweredCount = QUESTIONS_DATA.length - answeredCount;
-            const doubtCount = state.doubts.filter((d) => d === true).length;
+            const totalInFilter = state.filteredIndices.length;
+            let answeredCount = 0;
+            let doubtCount = 0;
 
-            let msg = `Anda telah menjawab <strong>${answeredCount} dari 50 soal</strong>.`;
-            if (unansweredCount > 0 || doubtCount > 0) {
-                msg += `<br><span class="text-amber-700 font-semibold block mt-1.5">Perhatian: Masih terdapat ${unansweredCount} soal belum dijawab dan ${doubtCount} soal ditandai ragu-ragu.</span>`;
+            state.filteredIndices.forEach((qIdx) => {
+                if (state.userAnswers[qIdx] !== null) answeredCount++;
+                if (state.doubts[qIdx]) doubtCount++;
+            });
+
+            const unansweredCount = totalInFilter - answeredCount;
+
+            let msg = `Anda telah menjawab <strong>${answeredCount} dari ${totalInFilter} soal</strong> pada kategori ini.`;
+            if (unansweredCount > 0 || (state.quizMode === "exam" && doubtCount > 0)) {
+                msg += `<br><span class="text-amber-700 font-semibold block mt-1.5">Perhatian: Masih terdapat ${unansweredCount} soal belum dijawab${state.quizMode === "exam" ? ` dan ${doubtCount} soal ditandai ragu-ragu` : ""}.</span>`;
             }
-            msg += `<span class="block mt-2">Apakah Anda yakin ingin menyelesaikan kuis dan melihat nilai akhir?</span>`;
+            msg += `<span class="block mt-2">Apakah Anda yakin ingin melihat ringkasan nilai akhir lengkap?</span>`;
 
             document.getElementById("confirm-modal-message").innerHTML = msg;
             document.getElementById("confirm-modal").classList.remove("hidden");
