@@ -1,0 +1,15 @@
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Secret / konfigurasi lokal (jangan pernah commit)
+.env
+.env.*
+!.env.example
+
+# Dependensi & build tool lokal
+node_modules/
+.netlify/
