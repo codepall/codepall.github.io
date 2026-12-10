@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,20 +11,22 @@
       --card: #1e293b;
       --card-hover: #26354d;
       --border: #334155;
-      --border-soft: rgba(148, 163, 184, 0.2);
+      --border-soft: rgba(148, 163, 184, 0.22);
       --accent: #5865F2;
       --accent-hover: #4752C4;
-      --accent-soft: rgba(88, 101, 242, 0.16);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.14);
-      --red: #f43f5e;
-      --red-soft: rgba(244, 63, 94, 0.14);
+      --accent-soft: rgba(88, 101, 242, 0.18);
+      --green: #22c55e;
+      --green-bg: #132a1c;
+      --green-exp: #0c2115;
+      --red: #ef4444;
+      --red-bg: #2a1215;
+      --red-exp: #200d10;
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --sky: #38bdf8;
       --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --text: #f1f5f9;
+      --purple-soft: rgba(168, 85, 247, 0.18);
+      --text: #f8fafc;
       --text-dim: #cbd5e1;
       --muted: #94a3b8;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -43,14 +44,14 @@
       scroll-behavior: smooth;
     }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    /* CRITICAL: Jawaban terkunci TIDAK BOLEH meredup */
+    .opt-btn:disabled { opacity: 1 !important; cursor: default; }
     .hidden { display: none !important; }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
     /* Responsive Visibility: Desktop (> 1024px) vs Mobile (<= 1024px) */
     .desktop-only { display: none !important; }
@@ -72,15 +73,15 @@
     .math-vec-vals { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.85em; line-height: 1.15; padding: 0 3px; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
 
     /* ==================== 1. LOBBY (ONE UNIFIED CARD) ==================== */
     #lobbyView {
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 44px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -97,9 +98,7 @@
       flex-direction: column;
       gap: 20px;
     }
-    @media (min-width: 640px) {
-      .lobby-card { padding: 28px 26px; }
-    }
+    @media (min-width: 640px) { .lobby-card { padding: 28px 26px; } }
     .lobby-hero {
       text-align: center;
       padding-bottom: 16px;
@@ -122,7 +121,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    /* Package Grid */
     .pkg-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 640px) { .pkg-grid { grid-template-columns: repeat(3, 1fr); } }
     .pkg-card {
@@ -132,19 +130,18 @@
     }
     .pkg-card:hover { border-color: #475569; background: #131c31; }
     .pkg-card.active {
-      border-color: var(--accent); background: rgba(88, 101, 242, 0.13);
-      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.18);
+      border-color: var(--accent); background: rgba(88, 101, 242, 0.16);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.22);
     }
     .pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .pkg-pill { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
-    .pill-easy { background: var(--green-soft); color: #34d399; }
+    .pill-easy { background: rgba(34,197,94,0.18); color: #4ade80; }
     .pill-std { background: var(--accent-soft); color: #a5b4fc; }
-    .pill-hard { background: var(--red-soft); color: #fda4af; }
-    .pkg-prog { font-size: 0.68rem; font-weight: 700; color: var(--sky); font-family: var(--font-mono); }
+    .pill-hard { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .pkg-prog { font-size: 0.7rem; font-weight: 700; color: var(--sky); font-family: var(--font-mono); }
     .pkg-card h3 { font-size: 0.94rem; font-weight: 700; color: #fff; }
     .pkg-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
 
-    /* Mode Grid */
     .mode-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 640px) { .mode-grid { grid-template-columns: 1fr 1fr; } }
     .mode-card {
@@ -152,13 +149,14 @@
       background: var(--bg-deep); border: 2px solid var(--border);
       transition: all 0.16s ease;
     }
+    .mode-card:hover { border-color: #475569; }
     .mode-card.active {
-      border-color: var(--accent); background: rgba(88, 101, 242, 0.13);
+      border-color: var(--accent); background: rgba(88, 101, 242, 0.16);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.18);
     }
     .mode-card h4 { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
     .mode-card p { font-size: 0.76rem; color: var(--muted); }
 
-    /* Level Filter Pills */
     .level-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .level-pill {
       padding: 8px 13px; border-radius: 11px;
@@ -166,11 +164,9 @@
       font-size: 0.8rem; font-weight: 600; color: var(--text-dim);
       transition: all 0.15s;
     }
-    .level-pill.active {
-      background: var(--accent); border-color: var(--accent); color: #fff;
-    }
+    .level-pill:hover { border-color: #64748b; }
+    .level-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Toggle Rows */
     .toggles-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 640px) { .toggles-grid { grid-template-columns: 1fr 1fr; } }
     .setting-row {
@@ -195,7 +191,6 @@
     .switch input:checked + .slider { background: var(--accent); }
     .switch input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Lobby Action Buttons */
     .lobby-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
     .btn-start {
       width: 100%; padding: 15px 18px; border-radius: 14px;
@@ -209,8 +204,23 @@
     .saved-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 14px; border-radius: 14px;
-      background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--green-bg); border: 1px solid var(--green);
     }
+
+    /* ==================== SHARED CHIPS & BUTTONS ==================== */
+    .btn-chip {
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 600; color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-chip:hover:not(:disabled) { background: var(--card-hover); }
+    .btn-chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-chip.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-chip.success { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .btn-chip.warn { background: var(--amber-soft); border-color: var(--amber); color: #fde68a; }
+    .btn-chip.danger { background: rgba(239,68,68,0.18); border-color: var(--red); color: #fecaca; }
 
     /* ==================== 2. QUIZ VIEW ==================== */
     #quizView {
@@ -222,50 +232,29 @@
     .quiz-header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 8px 12px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       flex-shrink: 0; z-index: 20;
     }
-    .header-left, .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .btn-chip {
-      padding: 7px 10px; border-radius: 10px;
-      background: var(--bg-deep); border: 1px solid var(--border);
-      font-size: 0.76rem; font-weight: 600; color: var(--text-dim);
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.15s, border-color 0.15s;
+    .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-title-pill {
+      font-size: 0.86rem; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
     }
-    .btn-chip:hover { background: var(--card-hover); color: #fff; }
-    .btn-chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-chip.primary:hover { background: var(--accent-hover); }
-    .btn-chip.success { background: var(--green-soft); border-color: rgba(16,185,129,0.45); color: #34d399; }
-    .btn-chip.warn { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
-    .btn-chip.danger { background: var(--red-soft); border-color: rgba(244,63,94,0.45); color: #fda4af; }
-
     .timer-pill {
       padding: 6px 10px; border-radius: 10px;
       background: var(--bg-deep); border: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
-      color: var(--sky); display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #fff;
     }
-    .timer-pill.warn { background: var(--red-soft); border-color: var(--red); color: #fda4af; }
+    .timer-pill.warn { background: var(--red-bg); border-color: var(--red); color: #fecaca; }
 
-    .score-pill {
-      padding: 6px 10px; border-radius: 10px;
-      background: var(--bg-deep); border: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-      color: #34d399;
-    }
-
-    /* Main Split Body */
     .quiz-body { flex: 1; display: flex; overflow: hidden; min-height: 0; }
     #leftPanel {
       flex: 1; overflow-y: auto;
       padding: 14px 12px 92px;
       scroll-behavior: smooth;
     }
-    @media (min-width: 1025px) {
-      #leftPanel { padding: 22px 26px 40px; }
-    }
+    @media (min-width: 1025px) { #leftPanel { padding: 22px 26px 40px; } }
     .q-container {
       max-width: 780px; margin: 0 auto;
       display: flex; flex-direction: column; gap: 14px;
@@ -278,23 +267,21 @@
     .zoom-large .step-math { font-size: 1.04rem !important; }
     .zoom-large .step-desc { font-size: 0.96rem !important; }
 
-    /* Metadata Row */
     .meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
     .badge-num { background: var(--accent); color: #fff; }
+    .badge-cog { background: var(--purple-soft); border: 1px solid rgba(168,85,247,0.5); color: #e9d5ff; }
     .badge-topic { background: var(--card); border: 1px solid var(--border); color: #a5b4fc; }
-    .badge-cog { background: var(--purple-soft); border: 1px solid rgba(168,85,247,0.4); color: #d8b4fe; }
     .badge-pkg { background: var(--bg-deep); border: 1px solid var(--border); color: var(--muted); }
 
-    /* Question Card */
     .q-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 18px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
       scroll-margin-top: 14px;
     }
-    .q-text { font-size: 1.02rem; line-height: 1.65; color: var(--text); }
+    .q-text { font-size: 1.03rem; line-height: 1.65; color: #fff; }
 
     /* SVG Container */
     .svg-box { margin-top: 14px; }
@@ -317,13 +304,13 @@
     .hint-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
     .btn-hint {
       padding: 8px 14px; border-radius: 11px;
-      background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d; font-size: 0.82rem; font-weight: 600;
+      background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; font-size: 0.82rem; font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .hint-box {
       margin-top: 10px; padding: 12px 14px; border-radius: 12px;
-      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fef3c7; font-size: 0.88rem; line-height: 1.55;
     }
     .hint-box-title {
@@ -331,53 +318,64 @@
       color: #fbbf24; margin-bottom: 4px; letter-spacing: 0.05em;
     }
 
-    /* Options List (Vertical Cards with Inline Explanation) */
-    .opts-list { display: flex; flex-direction: column; gap: 10px; }
+    /* HIGH-CONTRAST OPTIONS LIST */
+    .opts-list { display: flex; flex-direction: column; gap: 11px; }
     .opt-btn {
-      width: 100%; text-align: left; padding: 14px; border-radius: 15px;
+      width: 100%; text-align: left; padding: 14px 15px; border-radius: 15px;
       background: var(--card); border: 2px solid var(--border);
-      display: flex; flex-direction: column; gap: 8px;
-      transition: all 0.16s ease; color: var(--text);
+      display: flex; flex-direction: column; gap: 10px;
+      transition: all 0.15s ease; color: #ffffff;
       scroll-margin-top: 76px;
+      opacity: 1 !important;
     }
-    .opt-btn:hover:not(:disabled) { background: var(--card-hover); border-color: #475569; }
-    .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); }
-    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #ecfdf5; }
-    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #fff1f2; }
-    .opt-btn.dimmed { opacity: 0.88; }
+    .opt-btn:hover:not(:disabled) { background: var(--card-hover); border-color: #64748b; }
+    .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); color: #ffffff; }
+    .opt-btn.correct { background: var(--green-bg); border: 2px solid var(--green); color: #ffffff; }
+    .opt-btn.wrong { background: var(--red-bg); border: 2px solid var(--red); color: #ffffff; }
+    .opt-btn.decoy-shown { background: #161f32; border: 1.5px solid #3b4a62; color: #f1f5f9; }
 
     .opt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
     .opt-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .opt-letter {
-      width: 32px; height: 32px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: var(--bg-deep); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem; color: #a5b4fc; flex-shrink: 0;
+      font-weight: 800; font-size: 0.88rem; color: #e2e8f0; flex-shrink: 0;
     }
-    .opt-btn.selected .opt-letter { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .opt-btn.correct .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
-    .opt-btn.wrong .opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
-    .opt-label { font-weight: 600; font-size: 0.96rem; line-height: 1.38; }
+    .opt-btn.selected .opt-letter { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .opt-btn.correct .opt-letter { background: var(--green); border-color: var(--green); color: #052e16; }
+    .opt-btn.wrong .opt-letter { background: var(--red); border-color: var(--red); color: #ffffff; }
+    .opt-btn.decoy-shown .opt-letter { background: #334155; border-color: #475569; color: #f8fafc; }
+    .opt-label { font-weight: 600; font-size: 0.98rem; line-height: 1.42; color: #ffffff; }
 
     .opt-tag {
-      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-      flex-shrink: 0; white-space: nowrap;
+      font-size: 0.7rem; font-weight: 800; padding: 4px 9px; border-radius: 99px;
+      flex-shrink: 0; white-space: nowrap; letter-spacing: 0.02em;
     }
-    .tag-ok { background: rgba(16,185,129,0.22); color: #34d399; }
-    .tag-no { background: rgba(244,63,94,0.22); color: #fda4af; }
-    .tag-decoy { background: rgba(148,163,184,0.16); color: var(--muted); }
+    .tag-ok { background: #16a34a; color: #ffffff; }
+    .tag-no { background: #dc2626; color: #ffffff; }
+    .tag-decoy { background: #334155; color: #e2e8f0; }
 
-    /* Inline Explanation inside each option box */
     .opt-inline-exp {
-      margin-left: 44px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-soft);
-      font-size: 0.84rem;
-      color: var(--text-dim);
-      line-height: 1.5;
+      margin-left: 46px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      line-height: 1.52;
+      background: #0f172a;
+      border-left: 3px solid #64748b;
+      color: #e2e8f0;
     }
-    .opt-btn.correct .opt-inline-exp { border-top-color: rgba(16,185,129,0.35); color: #d1fae5; }
-    .opt-btn.wrong .opt-inline-exp { border-top-color: rgba(244,63,94,0.35); color: #ffe4e6; }
+    .opt-btn.correct .opt-inline-exp {
+      background: var(--green-exp);
+      border-left: 3px solid #4ade80;
+      color: #f0fdf4;
+    }
+    .opt-btn.wrong .opt-inline-exp {
+      background: var(--red-exp);
+      border-left: 3px solid #f87171;
+      color: #fef2f2;
+    }
 
     /* 2-Column Steps Panel */
     .panel-box {
@@ -385,7 +383,7 @@
       border-radius: 16px; overflow: hidden;
     }
     .panel-box-head {
-      background: rgba(15, 23, 42, 0.55); padding: 11px 16px;
+      background: rgba(11, 17, 32, 0.65); padding: 11px 16px;
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: 0.84rem; font-weight: 700; color: #a5b4fc;
@@ -395,7 +393,7 @@
       padding: 12px 16px; border-bottom: 1px solid var(--border-soft);
     }
     .step-row:last-child { border-bottom: none; }
-    .step-row:nth-child(odd) { background: rgba(11, 17, 32, 0.3); }
+    .step-row:nth-child(odd) { background: rgba(11, 17, 32, 0.35); }
     @media (min-width: 640px) {
       .step-row { grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
       .step-desc { border-left: 1px solid var(--border); padding-left: 14px; }
@@ -405,9 +403,8 @@
       color: var(--sky); font-weight: 600; word-break: break-word;
     }
     .step-idx { color: var(--muted); font-size: 0.76rem; margin-right: 6px; }
-    .step-desc { font-size: 0.84rem; color: var(--text-dim); line-height: 1.45; }
+    .step-desc { font-size: 0.85rem; color: #e2e8f0; line-height: 1.45; }
 
-    /* Desktop Bottom Nav */
     .desktop-nav { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
 
     /* Mobile Sticky Bottom Bar */
@@ -420,12 +417,63 @@
     .mob-btn {
       flex: 1; padding: 11px 8px; border-radius: 12px;
       background: var(--bg-deep); border: 1px solid var(--border);
-      font-size: 0.8rem; font-weight: 700; color: var(--text);
+      font-size: 0.82rem; font-weight: 700; color: #fff;
       display: flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .mob-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .mob-btn.finish { background: var(--green); border-color: var(--green); color: #fff; }
-    .mob-btn.ragu-active { background: var(--amber-soft); border-color: var(--amber); color: #fcd34d; }
+    .mob-btn.primary { background: var(--accent); border-color: var(--accent); }
+    .mob-btn.finish { background: #16a34a; border-color: var(--green); }
+    .mob-btn.ragu-active { background: var(--amber-soft); border-color: var(--amber); color: #fde68a; }
+
+    /* ==================== SIDEBAR DRAWER (SAFE OVERLAY) ==================== */
+    .sidebar-backdrop {
+      display: none;
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .sidebar-backdrop.open {
+      display: block;
+      pointer-events: auto;
+    }
+    .sidebar-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 75;
+      width: 320px; max-width: 88vw;
+      background: var(--card); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.5);
+      transform: translateX(-100%);
+      pointer-events: none;
+      transition: transform 0.22s ease;
+    }
+    .sidebar-drawer.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .sidebar-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-deep);
+    }
+    .sidebar-body {
+      flex: 1; overflow-y: auto; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .sidebar-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .sb-stat {
+      background: var(--bg-deep); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 8px 6px; text-align: center;
+    }
+    .sb-stat strong { display: block; font-family: var(--font-mono); font-size: 0.96rem; }
+    .sb-stat span { font-size: 0.68rem; color: var(--muted); }
+    .sidebar-btn {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      font-size: 0.84rem; font-weight: 600; color: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sidebar-btn:hover { background: var(--card-hover); }
+    .sidebar-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; justify-content: center; }
 
     /* ==================== RIGHT PANEL (DESKTOP ONLY > 1024px) ==================== */
     #rightPanel {
@@ -433,72 +481,81 @@
       background: #131c31; border-left: 1px solid var(--border);
       flex-direction: column; flex-shrink: 0; height: 100%;
     }
+    .rp-mode-bar {
+      padding: 8px 12px; background: var(--bg-deep); border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .rp-mode-btn {
+      padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      color: var(--muted); background: var(--card); border: 1px solid var(--border);
+    }
+    .rp-mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .nav-pane-body {
+      flex: 1; overflow-y: auto; padding: 14px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    /* Scratchpad Internals */
     .scratch-head {
       padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .tab-group {
-      display: flex; background: var(--bg-deep); padding: 3px;
-      border-radius: 10px; border: 1px solid var(--border); gap: 4px;
-    }
-    .tab-btn { padding: 5px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    .tab-group { display: flex; gap: 4px; background: var(--bg-deep); padding: 3px; border-radius: 10px; }
+    .tab-btn { padding: 5px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 600; color: var(--muted); }
     .tab-btn.active { background: var(--accent); color: #fff; }
 
     .wb-toolbar {
-      padding: 8px 12px; background: rgba(11,17,32,0.7); border-bottom: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: rgba(15,23,42,0.7); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .wb-colors { display: flex; align-items: center; gap: 6px; }
+    .wb-colors { display: flex; align-items: center; gap: 7px; }
     .wb-color { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; }
-    .wb-color.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
-    .wb-canvas-wrap { flex: 1; position: relative; background: var(--bg-deep); overflow: hidden; min-height: 150px; }
-    .wb-grid {
-      background-image:
-        linear-gradient(to right, rgba(148,163,184,0.11) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148,163,184,0.11) 1px, transparent 1px);
-      background-size: 24px 24px;
+    .wb-color.active { border-color: #fff; transform: scale(1.15); }
+    .wb-canvas-wrap {
+      flex: 1; position: relative; min-height: 220px; overflow: hidden;
+      background-color: #0b1120;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
     }
-    #wbCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+    #wbCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 
-    .type-wrap { flex: 1; display: flex; flex-direction: column; padding: 12px; gap: 8px; min-height: 0; }
+    .type-wrap { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; min-height: 0; }
     .sym-bar { display: flex; flex-wrap: wrap; gap: 5px; }
     .sym-btn {
-      padding: 4px 9px; border-radius: 8px; background: var(--card);
-      border: 1px solid var(--border); font-family: var(--font-mono);
-      font-size: 0.78rem; font-weight: 700; color: #a5b4fc;
+      padding: 4px 9px; border-radius: 7px; background: var(--card);
+      border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
     }
-    .sym-btn:hover { background: var(--card-hover); }
+    .sym-btn:hover { background: var(--accent); border-color: var(--accent); }
     #typeArea {
-      flex: 1; width: 100%; background: var(--bg-deep); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; color: var(--text);
-      font-family: var(--font-mono); font-size: 0.88rem; resize: none; outline: none;
+      flex: 1; width: 100%; resize: none; padding: 12px; border-radius: 12px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      color: #fff; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.55; outline: none;
     }
-    #typeArea:focus { border-color: var(--accent); }
 
-    /* Mini Calculator */
     .calc-wrap { border-top: 1px solid var(--border); background: var(--card); }
     .calc-toggle {
-      width: 100%; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.78rem; font-weight: 700; color: var(--text-dim);
+      width: 100%; padding: 9px 14px; font-size: 0.78rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; color: #e2e8f0;
     }
     .calc-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
     .calc-disp {
-      width: 100%; background: var(--bg-deep); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; text-align: right;
-      font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: #34d399; outline: none;
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      color: #38bdf8; font-family: var(--font-mono); font-size: 1.05rem;
+      font-weight: 700; text-align: right; outline: none;
     }
     .calc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .calc-btn {
       padding: 8px 4px; border-radius: 8px; background: var(--bg-deep);
-      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #fff;
+      border: 1px solid var(--border); font-size: 0.82rem; font-weight: 700; color: #fff;
     }
     .calc-btn:hover { background: var(--card-hover); }
     .calc-btn.op { background: var(--accent-soft); color: #a5b4fc; }
-    .calc-btn.fn { background: var(--amber-soft); color: #fcd34d; }
-    .calc-btn.eq { background: var(--green); color: #fff; grid-column: span 2; }
-    .calc-btn.clr { background: var(--red-soft); color: #fda4af; }
+    .calc-btn.fn { background: var(--amber-soft); color: #fde68a; }
+    .calc-btn.eq { background: #16a34a; color: #fff; grid-column: span 2; }
+    .calc-btn.clr { background: rgba(239,68,68,0.2); color: #fca5a5; }
 
-    /* ==================== 3. RESULTS & REVIEW VIEW ==================== */
+    /* ==================== 3. RESULTS & EVALUATION VIEW ==================== */
     #resultView {
       min-height: 100vh; padding: 24px 14px 48px;
       display: flex; justify-content: center;
@@ -533,7 +590,7 @@
     .topic-row { display: flex; flex-direction: column; gap: 5px; }
     .topic-row-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
     .bar-track { height: 9px; background: var(--bg-deep); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
 
     .res-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -549,15 +606,45 @@
       border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
     }
 
-    /* ==================== MODALS ==================== */
+    /* ==================== QUESTION GRID & SAFE MODAL ==================== */
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (min-width: 480px) { .q-grid { grid-template-columns: repeat(6, 1fr); } }
+    .q-grid-btn {
+      position: relative; padding: 10px 4px; border-radius: 10px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #fff;
+    }
+    .q-grid-btn.current { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+    .q-grid-btn.answered { background: var(--accent-soft); border-color: var(--accent); color: #c7d2fe; }
+    .q-grid-btn.correct { background: var(--green-bg); border-color: var(--green); color: #86efac; }
+    .q-grid-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+    .q-grid-btn.ragu { background: var(--amber-soft); border-color: var(--amber); color: #fde68a; }
+    .q-grid-star { position: absolute; top: -5px; right: -3px; color: #fbbf24; font-size: 0.72rem; }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+      font-size: 0.72rem; color: var(--muted); justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+
+    /* SAFE MODAL: display:none & pointer-events:none when closed */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      display: none;
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
     }
     .modal-box {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; width: 100%; max-width: 480px;
+      border-radius: 18px; width: 100%; max-width: 420px;
       overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .modal-head {
@@ -565,32 +652,11 @@
       display: flex; align-items: center; justify-content: space-between;
     }
     .modal-body { padding: 18px; }
-    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    @media (min-width: 480px) { .q-grid { grid-template-columns: repeat(6, 1fr); } }
-    .q-grid-btn {
-      position: relative; padding: 10px 4px; border-radius: 10px;
-      background: var(--bg-deep); border: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text);
-    }
-    .q-grid-btn.current { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
-    .q-grid-btn.answered { background: var(--accent-soft); border-color: var(--accent); color: #c7d2fe; }
-    .q-grid-btn.correct { background: var(--green-soft); border-color: var(--green); color: #6ee7b7; }
-    .q-grid-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #fda4af; }
-    .q-grid-btn.ragu { background: var(--amber-soft); border-color: var(--amber); color: #fcd34d; }
-    .q-grid-star { position: absolute; top: -5px; right: -3px; color: #fbbf24; font-size: 0.72rem; }
-    .legend-row {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
-      font-size: 0.72rem; color: var(--muted); justify-content: center;
-    }
-    .legend-dot {
-      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
-      margin-right: 4px; vertical-align: middle;
-    }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. LOBBY (ONE UNIFIED CARD) ==================== -->
+  <!-- ==================== 1. LOBBY (MENU AWAL TERPADU) ==================== -->
   <div id="lobbyView" class="fade-in">
     <div class="lobby-card">
       <div class="lobby-hero">
@@ -601,11 +667,9 @@
 
       <!-- 1. Pilih Paket -->
       <div class="lobby-block">
-        <div class="block-label">
-          <span>📚 1. Pilih Paket Soal (Progres Tersimpan Terpisah)</span>
-        </div>
+        <div class="block-label"><span>📚 1. Pilih Paket Soal (Progres Tersimpan Terpisah)</span></div>
         <div class="pkg-grid">
-          <button class="pkg-card active" id="lobbyPkg-0" onclick="selectLobbyPkg(0)">
+          <button type="button" class="pkg-card active" id="lobbyPkg-0" onclick="selectLobbyPkg(0)">
             <div class="pkg-top">
               <span class="pkg-pill pill-easy">Level Dasar</span>
               <span class="pkg-prog" id="pkgProg-0">0/30</span>
@@ -613,7 +677,7 @@
             <h3>Paket 1 — Pemanasan</h3>
             <p>Konsep inti &amp; angka bulat untuk pemanasan SPLDV, Transformasi, dan Bangun Ruang.</p>
           </button>
-          <button class="pkg-card" id="lobbyPkg-1" onclick="selectLobbyPkg(1)">
+          <button type="button" class="pkg-card" id="lobbyPkg-1" onclick="selectLobbyPkg(1)">
             <div class="pkg-top">
               <span class="pkg-pill pill-std">Standar SAS</span>
               <span class="pkg-prog" id="pkgProg-1">0/30</span>
@@ -621,7 +685,7 @@
             <h3>Paket 2 — Standar SAS</h3>
             <p>Sesuai kisi-kisi SAS: pecahan, soal cerita, komposisi garis, limas &amp; prisma.</p>
           </button>
-          <button class="pkg-card" id="lobbyPkg-2" onclick="selectLobbyPkg(2)">
+          <button type="button" class="pkg-card" id="lobbyPkg-2" onclick="selectLobbyPkg(2)">
             <div class="pkg-top">
               <span class="pkg-pill pill-hard">Tantangan / HOTS</span>
               <span class="pkg-prog" id="pkgProg-2">0/30</span>
@@ -636,13 +700,13 @@
       <div class="lobby-block">
         <div class="block-label"><span>⏱️ 2. Mode Pengerjaan</span></div>
         <div class="mode-grid">
-          <button class="mode-card active" id="modeBtn-latihan" onclick="selectLobbyMode('latihan')">
+          <button type="button" class="mode-card active" id="modeBtn-latihan" onclick="selectLobbyMode('latihan')">
             <h4>📘 Mode Latihan (Santai)</h4>
-            <p>Tanpa batas waktu (stopwatch). Cocok untuk belajar mandiri atau bahas bareng di Discord.</p>
+            <p>Tanpa batas waktu. Cocok untuk belajar mandiri atau bahas bareng di Discord.</p>
           </button>
-          <button class="mode-card" id="modeBtn-ujian" onclick="selectLobbyMode('ujian')">
+          <button type="button" class="mode-card" id="modeBtn-ujian" onclick="selectLobbyMode('ujian')">
             <h4>🎯 Mode Simulasi Ujian (90 Menit)</h4>
-            <p>Hitung mundur 90:00, otomatis kumpulkan saat habis. Pembahasan tetap bisa ON/OFF kapan saja.</p>
+            <p>Hitung mundur 90:00, otomatis selesai saat habis. Pembahasan tetap bisa ON/OFF kapan saja.</p>
           </button>
         </div>
       </div>
@@ -654,10 +718,10 @@
           <span id="filterCountInfo" style="color:var(--sky); font-family:var(--font-mono);">30 soal cocok</span>
         </div>
         <div class="level-pills">
-          <button class="level-pill active" id="lvl-all" onclick="selectLevelFilter('all')">Semua Level (C1–C5)</button>
-          <button class="level-pill" id="lvl-basic" onclick="selectLevelFilter('basic')">C1–C2 Dasar</button>
-          <button class="level-pill" id="lvl-mid" onclick="selectLevelFilter('mid')">C3 Aplikasi</button>
-          <button class="level-pill" id="lvl-hots" onclick="selectLevelFilter('hots')">C4–C5 HOTS</button>
+          <button type="button" class="level-pill active" id="lvl-all" onclick="selectLevelFilter('all')">Semua (C1–C5)</button>
+          <button type="button" class="level-pill" id="lvl-basic" onclick="selectLevelFilter('basic')">C1–C2 Dasar</button>
+          <button type="button" class="level-pill" id="lvl-mid" onclick="selectLevelFilter('mid')">C3 Aplikasi</button>
+          <button type="button" class="level-pill" id="lvl-hots" onclick="selectLevelFilter('hots')">C4–C5 Analisis</button>
         </div>
       </div>
 
@@ -668,7 +732,7 @@
           <div class="setting-row full-span">
             <div class="setting-info">
               <h4>💡 Pembahasan Langsung (ON / OFF)</h4>
-              <p>Jika ON, penjelasan 4 opsi langsung muncul di dalam kotak pilihan + langkah 2 kolom. Bisa diubah kapan saja di header.</p>
+              <p>Jika ON, penjelasan 4 opsi langsung muncul di dalam kotak pilihan + langkah 2 kolom. Bisa diubah kapan saja di Sidebar.</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="optInstant" checked>
@@ -701,53 +765,105 @@
       <!-- 5. Tombol Mulai & Progres Tersimpan -->
       <div class="lobby-actions">
         <div id="savedProgressBar" class="saved-bar hidden">
-          <div style="font-size:0.84rem; color:#d1fae5;">
-            <strong>💾 Progres Tersimpan:</strong> <span id="savedProgText">0/30 terjawab</span>
+          <div style="font-size:0.84rem; color:#ecfdf5;">
+            <b>💾 Progres Tersimpan:</b> <span id="savedProgText">0/30 terjawab</span>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-chip success" onclick="resumeSavedSession()">▶ Lanjutkan</button>
-            <button class="btn-chip danger" onclick="confirmResetPackage()">🗑️ Reset</button>
+            <button type="button" class="btn-chip success" onclick="resumeSavedSession()">▶ Lanjutkan</button>
+            <button type="button" class="btn-chip danger" onclick="confirmResetPackage()">🗑️ Reset</button>
           </div>
         </div>
-        <button class="btn-start" id="startBtn" onclick="startNewSession()">🚀 Mulai Mengerjakan (30 Soal)</button>
+        <button type="button" class="btn-start" id="startBtn" onclick="startNewSession()">🚀 Mulai Mengerjakan (30 Soal)</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== 2. QUIZ VIEW ==================== -->
   <div id="quizView" class="hidden">
+    <!-- Clean Header -->
     <header class="quiz-header">
       <div class="header-left">
-        <button class="btn-chip" onclick="saveAndExitToLobby()" title="Simpan & Kembali ke Menu Awal">🏠 <span class="desktop-only">Menu</span></button>
-        <div class="timer-pill" id="timerDisplay">⏱️ 00:00</div>
-        <div class="score-pill" id="headerProgress">0/30</div>
+        <button type="button" class="btn-chip primary" onclick="openSidebar()" title="Buka Menu Sidebar">☰ Menu</button>
+        <div class="header-title-pill" id="headerTitlePill">Paket 1 • 1/30</div>
       </div>
-
       <div class="header-right">
-        <!-- Pembahasan ON/OFF ALWAYS toggleable even in Exam Mode -->
-        <button class="btn-chip success" id="headerInstantBtn" onclick="toggleInstantMode()" title="Aktif/Nonaktifkan Pembahasan Langsung">
-          💡 <span id="headerInstantLabel">Pembahasan: ON</span>
+        <div class="timer-pill hidden" id="timerDisplay">⏱️ 90:00</div>
+        <!-- Desktop: Switch Right Panel (Papan Coretan <-> Daftar Nomor Soal) -->
+        <button type="button" class="btn-chip desktop-only primary" id="headerRpToggleBtn" onclick="toggleRightPanelMode()">
+          🔢 Daftar Nomor Soal
         </button>
-        <button class="btn-chip" onclick="openQListModal()">
-          📋 <span id="headerQNum">1/30</span>
-        </button>
-        <button class="btn-chip desktop-only" onclick="toggleZoom()" id="zoomBtn">
-          🔍 <span id="zoomLabel">Normal</span>
-        </button>
-        <button class="btn-chip desktop-only primary" onclick="toggleScratchpad()" id="toggleWbBtn">
-          ✏️ <span id="toggleWbLabel">Tutup Coretan</span>
-        </button>
-        <button class="btn-chip danger" onclick="confirmFinish()">
-          ✓ <span class="desktop-only">Selesai</span><span class="mobile-only">Selesai</span>
+        <!-- Mobile: Quick Question List in Sidebar -->
+        <button type="button" class="btn-chip mobile-only" onclick="openSidebar(true)">
+          🔢 <span id="headerMobQNum">1/30</span>
         </button>
       </div>
     </header>
 
+    <!-- Slide-out Sidebar Drawer -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+    <aside id="sidebarDrawer" class="sidebar-drawer" aria-hidden="true">
+      <div class="sidebar-head">
+        <div>
+          <strong id="sbPkgName" style="font-size:0.92rem; color:#fff;">Paket 1</strong>
+          <div id="sbModeText" style="font-size:0.72rem; color:var(--muted);">Mode Latihan</div>
+        </div>
+        <button type="button" class="btn-chip" onclick="closeSidebar()">✕</button>
+      </div>
+      <div class="sidebar-body">
+        <!-- Real-time Progress -->
+        <div class="sidebar-stats">
+          <div class="sb-stat"><strong style="color:#38bdf8;" id="sbStatAns">0/30</strong><span>Terjawab</span></div>
+          <div class="sb-stat"><strong style="color:#4ade80;" id="sbStatOk">0</strong><span>Benar</span></div>
+          <div class="sb-stat"><strong style="color:#f87171;" id="sbStatNo">0</strong><span>Salah</span></div>
+          <div class="sb-stat"><strong style="color:#fbbf24;" id="sbStatRagu">0</strong><span>Ragu-ragu</span></div>
+        </div>
+
+        <!-- Pembahasan ON/OFF (Always Toggleable) -->
+        <div class="setting-row" style="padding:10px 12px;">
+          <div class="setting-info">
+            <h4 style="font-size:0.84rem;">💡 Pembahasan Langsung</h4>
+            <p style="font-size:0.7rem;">Aktif/nonaktif kapan saja.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="sbInstantToggle" onchange="toggleInstantMode()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button type="button" class="sidebar-btn" onclick="toggleZoom()">
+          <span>🔍 Ukuran Teks (Discord)</span>
+          <span id="sbZoomLabel" style="color:var(--sky);">Normal</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" onclick="reshuffleCurrentSession()">
+          <span>🎲 Acak Ulang (Fisher-Yates)</span>
+          <span style="color:var(--muted);">→</span>
+        </button>
+
+        <!-- Mobile-only Inline Question Grid -->
+        <div class="mobile-only" id="sbMobileNavWrap" style="flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid var(--border-soft);">
+          <div class="block-label"><span>🔢 Daftar Nomor Soal</span></div>
+          <div id="sbMobileQGrid" class="q-grid"></div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:var(--accent);"></i>Jawab</span>
+            <span><i class="legend-dot" style="background:var(--green);"></i>Benar</span>
+            <span><i class="legend-dot" style="background:var(--red);"></i>Salah</span>
+            <span><i class="legend-dot" style="background:var(--amber);"></i>Ragu</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border-soft);">
+          <button type="button" class="sidebar-btn" onclick="saveAndExitToLobby()" style="justify-content:center;">🏠 Kembali ke Menu Awal</button>
+          <button type="button" class="sidebar-btn primary" onclick="closeSidebar(); confirmFinish();">✅ Selesai &amp; Lihat Hasil</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Split Body -->
     <div class="quiz-body">
       <!-- LEFT PANEL: QUESTION -->
       <section id="leftPanel">
         <div class="q-container">
-          <!-- Meta Row -->
           <div class="meta-row">
             <div class="badges">
               <span class="badge badge-num" id="qBadgeNum">SOAL 1</span>
@@ -755,144 +871,160 @@
               <span class="badge badge-topic" id="qBadgeTopic">SPLDV</span>
               <span class="badge badge-pkg" id="qBadgePkg">Paket 1</span>
             </div>
-            <button class="btn-chip desktop-only" onclick="toggleRagu()" id="desktopRaguBtn">
+            <button type="button" class="btn-chip desktop-only" onclick="toggleRagu()" id="desktopRaguBtn">
               <span id="desktopRaguIcon">☆</span> <span id="desktopRaguText">Ragu-ragu</span>
             </button>
           </div>
 
           <!-- Question Card -->
           <div class="q-card" id="questionCard">
-            <div id="questionText" class="q-text"></div>
+            <div class="q-text" id="questionText"></div>
 
             <!-- SVG Illustration -->
             <div id="svgWrapper" class="svg-box hidden">
               <div class="svg-header">
-                <span>Ilustrasi Soal</span>
-                <div class="desktop-only" style="gap: 6px; align-items: center;">
-                  <button class="btn-chip" onclick="toggleSvgAnnotate()" id="svgAnnotateBtn" style="padding: 4px 9px; color: #fcd34d;">
+                <span>📐 Ilustrasi Soal</span>
+                <div class="desktop-only" style="gap:6px;">
+                  <button type="button" class="btn-chip" id="svgAnnotateBtn" onclick="toggleSvgAnnotate()" style="padding:4px 9px; font-size:0.72rem;">
                     ✏️ <span id="svgAnnotateLabel">Coret di Atas Gambar</span>
                   </button>
-                  <button class="btn-chip danger hidden" onclick="clearSvgAnnotate()" id="svgClearBtn" style="padding: 4px 9px;">
-                    Hapus
-                  </button>
+                  <button type="button" class="btn-chip danger hidden" id="svgClearBtn" onclick="clearSvgAnnotate()" style="padding:4px 9px; font-size:0.72rem;">Hapus</button>
                 </div>
               </div>
               <div class="svg-stage" id="svgStage">
-                <div id="svgContent" style="width:100%; display:flex; justify-content:center;"></div>
-                <canvas id="svgCanvas" class="pointer-none desktop-only"></canvas>
+                <div id="svgContent"></div>
+                <canvas id="svgCanvas" class="pointer-none"></canvas>
               </div>
             </div>
 
-            <!-- Hint (Always available as requested) -->
-            <div id="hintWrap" class="hint-wrap">
-              <button class="btn-hint" onclick="toggleHint()">
+            <!-- Hint (Rumus) -->
+            <div class="hint-wrap">
+              <button type="button" class="btn-hint" onclick="toggleHint()">
                 💡 <span id="hintBtnText">Buka Petunjuk (Rumus)</span>
               </button>
               <div id="hintBox" class="hint-box hidden fade-in">
-                <div class="hint-box-title">Rumus &amp; Konsep Kunci</div>
+                <div class="hint-box-title">Petunjuk Rumus</div>
                 <div id="hintContent"></div>
               </div>
             </div>
           </div>
 
-          <!-- Options A-D (With Inline Explanations inside each option box) -->
+          <!-- Options A-D (High-Contrast + Inline Explanations) -->
           <div id="optionsContainer" class="opts-list"></div>
 
-          <!-- 2-Column Descending Steps (Shown when Pembahasan ON & answered) -->
+          <!-- 2-Column Steps Panel -->
           <div id="stepsPanel" class="panel-box hidden fade-in">
             <div class="panel-box-head">
               <span>📝 Langkah Penyelesaian (2 Kolom Menurun)</span>
-              <button class="btn-chip" onclick="retryCurrentQuestion()" style="padding:4px 9px; font-size:0.72rem;">🔄 Ulangi Soal Ini</button>
+              <button type="button" class="btn-chip" onclick="retryCurrentQuestion()" style="padding:4px 9px; font-size:0.72rem;">🔄 Coba Lagi</button>
             </div>
             <div id="stepsContainer"></div>
           </div>
 
           <!-- Desktop Bottom Nav -->
           <div class="desktop-nav desktop-only">
-            <button class="btn-chip" onclick="prevQuestion()" id="prevBtnDesk" style="padding:10px 16px;">← Sebelumnya</button>
-            <span style="font-size:0.8rem; color:var(--muted); font-family:var(--font-mono);" id="footerQDesk">Soal 1 dari 30</span>
-            <button class="btn-chip primary" onclick="nextQuestion()" id="nextBtnDesk" style="padding:10px 16px;">Selanjutnya →</button>
+            <button type="button" class="btn-chip" id="prevBtnDesk" onclick="prevQuestion()" style="padding:10px 16px;">← Sebelumnya</button>
+            <span style="font-size:0.82rem; color:var(--muted);" id="footerQDesk">Soal 1 dari 30</span>
+            <button type="button" class="btn-chip primary" id="nextBtnDesk" onclick="nextQuestion()" style="padding:10px 16px;">Selanjutnya →</button>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT PANEL: DIGITAL SCRATCHPAD (DESKTOP ONLY > 1024px) -->
+      <!-- RIGHT PANEL: DESKTOP ONLY (> 1024px) DUAL MODE -->
       <aside id="rightPanel" class="desktop-only">
-        <div class="scratch-head">
-          <div class="tab-group">
-            <button class="tab-btn active" id="tabWbBtn" onclick="switchScratchTab('whiteboard')">🎨 Papan Tulis</button>
-            <button class="tab-btn" id="tabTypeBtn" onclick="switchScratchTab('typing')">⌨️ Ketik Coretan</button>
-          </div>
-          <span style="font-size:0.72rem; color:var(--muted);">Auto-simpan per soal</span>
+        <div class="rp-mode-bar">
+          <button type="button" class="rp-mode-btn active" id="rpTabScratch" onclick="setRightPanelMode('scratchpad')">✏️ Papan Coretan</button>
+          <button type="button" class="rp-mode-btn" id="rpTabNav" onclick="setRightPanelMode('nav')">🔢 Daftar Nomor Soal</button>
         </div>
 
-        <!-- Tab 1: Whiteboard -->
-        <div id="wbContainer" style="flex:1; display:flex; flex-direction:column; min-height:0;">
-          <div class="wb-toolbar">
-            <div class="wb-colors">
-              <button class="wb-color active" data-color="#f8fafc" style="background:#f8fafc;" onclick="setWbColor('#f8fafc')" title="Putih"></button>
-              <button class="wb-color" data-color="#facc15" style="background:#facc15;" onclick="setWbColor('#facc15')" title="Kuning"></button>
-              <button class="wb-color" data-color="#38bdf8" style="background:#38bdf8;" onclick="setWbColor('#38bdf8')" title="Biru"></button>
-              <button class="wb-color" data-color="#fb7185" style="background:#fb7185;" onclick="setWbColor('#fb7185')" title="Merah"></button>
+        <!-- Pane 1: Scratchpad -->
+        <div id="scratchpadPane" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+          <div class="scratch-head">
+            <div class="tab-group">
+              <button type="button" class="tab-btn active" id="tabWbBtn" onclick="switchScratchTab('whiteboard')">🎨 Papan Tulis</button>
+              <button type="button" class="tab-btn" id="tabTypeBtn" onclick="switchScratchTab('typing')">⌨️ Ketik &amp; Simbol</button>
             </div>
-            <div style="display:flex; align-items:center; gap:5px;">
-              <button class="btn-chip primary" id="toolPen" onclick="setWbTool('pen')" style="padding:4px 8px;">✏️</button>
-              <button class="btn-chip" id="toolEraser" onclick="setWbTool('eraser')" style="padding:4px 8px;">🧹</button>
-              <button class="btn-chip" onclick="undoWb()" style="padding:4px 8px;" title="Undo">↩️</button>
-              <button class="btn-chip danger" onclick="clearWb()" style="padding:4px 8px;" title="Bersihkan">🗑️</button>
+            <span style="font-size:0.72rem; color:var(--muted);">Tersimpan per soal</span>
+          </div>
+
+          <div id="wbContainer" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+            <div class="wb-toolbar">
+              <div class="wb-colors">
+                <button type="button" class="wb-color active" data-color="#f8fafc" style="background:#f8fafc;" onclick="setWbColor('#f8fafc')" title="Putih"></button>
+                <button type="button" class="wb-color" data-color="#facc15" style="background:#facc15;" onclick="setWbColor('#facc15')" title="Kuning"></button>
+                <button type="button" class="wb-color" data-color="#38bdf8" style="background:#38bdf8;" onclick="setWbColor('#38bdf8')" title="Biru"></button>
+                <button type="button" class="wb-color" data-color="#fb7185" style="background:#fb7185;" onclick="setWbColor('#fb7185')" title="Merah"></button>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <button type="button" class="btn-chip primary" id="toolPen" onclick="setWbTool('pen')" style="padding:4px 8px;">✏️</button>
+                <button type="button" class="btn-chip" id="toolEraser" onclick="setWbTool('eraser')" style="padding:4px 8px;">🧹</button>
+                <button type="button" class="btn-chip" onclick="undoWb()" style="padding:4px 8px;" title="Undo">↩️</button>
+                <button type="button" class="btn-chip danger" onclick="clearWb()" style="padding:4px 8px;" title="Bersihkan">🗑️</button>
+              </div>
+            </div>
+            <div class="wb-canvas-wrap" id="wbCanvasWrap">
+              <canvas id="wbCanvas"></canvas>
             </div>
           </div>
-          <div class="wb-canvas-wrap wb-grid" id="wbCanvasWrap">
-            <canvas id="wbCanvas"></canvas>
+
+          <div id="typeContainer" class="type-wrap hidden">
+            <div class="sym-bar" id="mathSymbolBar"></div>
+            <textarea id="typeArea" oninput="saveTypingNote()" placeholder="Ketik coretan langkah hitung di sini..."></textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn-chip danger" onclick="clearTypingNote()" style="padding:5px 10px;">Bersihkan Teks</button>
+            </div>
+          </div>
+
+          <div class="calc-wrap">
+            <button type="button" class="calc-toggle" onclick="toggleCalculator()">
+              <span>🧮 Kalkulator Mini</span>
+              <span id="calcToggleIcon">▲ Buka</span>
+            </button>
+            <div id="calcBody" class="calc-body hidden">
+              <input type="text" id="calcDisplay" class="calc-disp" readonly value="0">
+              <div class="calc-grid">
+                <button type="button" class="calc-btn clr" onclick="calcClear()">C</button>
+                <button type="button" class="calc-btn" onclick="calcBack()">⌫</button>
+                <button type="button" class="calc-btn" onclick="calcInput('(')">(</button>
+                <button type="button" class="calc-btn" onclick="calcInput(')')">)</button>
+                <button type="button" class="calc-btn op" onclick="calcInput('/')">÷</button>
+                <button type="button" class="calc-btn" onclick="calcInput('7')">7</button>
+                <button type="button" class="calc-btn" onclick="calcInput('8')">8</button>
+                <button type="button" class="calc-btn" onclick="calcInput('9')">9</button>
+                <button type="button" class="calc-btn op" onclick="calcInput('*')">×</button>
+                <button type="button" class="calc-btn fn" onclick="calcFunc('sq')">x²</button>
+                <button type="button" class="calc-btn" onclick="calcInput('4')">4</button>
+                <button type="button" class="calc-btn" onclick="calcInput('5')">5</button>
+                <button type="button" class="calc-btn" onclick="calcInput('6')">6</button>
+                <button type="button" class="calc-btn op" onclick="calcInput('-')">−</button>
+                <button type="button" class="calc-btn fn" onclick="calcFunc('sqrt')">√</button>
+                <button type="button" class="calc-btn" onclick="calcInput('1')">1</button>
+                <button type="button" class="calc-btn" onclick="calcInput('2')">2</button>
+                <button type="button" class="calc-btn" onclick="calcInput('3')">3</button>
+                <button type="button" class="calc-btn op" onclick="calcInput('+')">+</button>
+                <button type="button" class="calc-btn fn" onclick="calcInput('3.14')">π</button>
+                <button type="button" class="calc-btn" style="grid-column:span 2;" onclick="calcInput('0')">0</button>
+                <button type="button" class="calc-btn" onclick="calcInput('.')">.</button>
+                <button type="button" class="calc-btn eq" onclick="calcEval()">=</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Tab 2: Typing -->
-        <div id="typeContainer" class="type-wrap hidden">
-          <div class="sym-bar" id="mathSymbolBar"></div>
-          <textarea id="typeArea" oninput="saveTypingNote()" placeholder="Ketik coretan langkah hitung di sini..."></textarea>
-          <div style="display:flex; justify-content:flex-end;">
-            <button class="btn-chip danger" onclick="clearTypingNote()" style="padding:5px 10px;">Bersihkan Teks</button>
+        <!-- Pane 2: Desktop Question Grid -->
+        <div id="navPane" class="nav-pane-body hidden">
+          <div class="sidebar-stats">
+            <div class="sb-stat"><strong style="color:#38bdf8;" id="rpStatAns">0/30</strong><span>Terjawab</span></div>
+            <div class="sb-stat"><strong style="color:#4ade80;" id="rpStatOk">0</strong><span>Benar</span></div>
+            <div class="sb-stat"><strong style="color:#f87171;" id="rpStatNo">0</strong><span>Salah</span></div>
+            <div class="sb-stat"><strong style="color:#fbbf24;" id="rpStatRagu">0</strong><span>Ragu-ragu</span></div>
           </div>
-        </div>
-
-        <!-- Mini Calculator -->
-        <div class="calc-wrap">
-          <button class="calc-toggle" onclick="toggleCalculator()">
-            <span>🧮 Kalkulator Mini</span>
-            <span id="calcToggleIcon">▲ Buka</span>
-          </button>
-          <div id="calcBody" class="calc-body hidden">
-            <input type="text" id="calcDisplay" class="calc-disp" readonly value="0">
-            <div class="calc-grid">
-              <button class="calc-btn clr" onclick="calcClear()">C</button>
-              <button class="calc-btn" onclick="calcBack()">⌫</button>
-              <button class="calc-btn" onclick="calcInput('(')">(</button>
-              <button class="calc-btn" onclick="calcInput(')')">)</button>
-              <button class="calc-btn op" onclick="calcInput('/')">÷</button>
-
-              <button class="calc-btn" onclick="calcInput('7')">7</button>
-              <button class="calc-btn" onclick="calcInput('8')">8</button>
-              <button class="calc-btn" onclick="calcInput('9')">9</button>
-              <button class="calc-btn op" onclick="calcInput('*')">×</button>
-              <button class="calc-btn fn" onclick="calcFunc('sq')">x²</button>
-
-              <button class="calc-btn" onclick="calcInput('4')">4</button>
-              <button class="calc-btn" onclick="calcInput('5')">5</button>
-              <button class="calc-btn" onclick="calcInput('6')">6</button>
-              <button class="calc-btn op" onclick="calcInput('-')">−</button>
-              <button class="calc-btn fn" onclick="calcFunc('sqrt')">√</button>
-
-              <button class="calc-btn" onclick="calcInput('1')">1</button>
-              <button class="calc-btn" onclick="calcInput('2')">2</button>
-              <button class="calc-btn" onclick="calcInput('3')">3</button>
-              <button class="calc-btn op" onclick="calcInput('+')">+</button>
-              <button class="calc-btn fn" onclick="calcInput('3.14')">π</button>
-
-              <button class="calc-btn" style="grid-column:span 2;" onclick="calcInput('0')">0</button>
-              <button class="calc-btn" onclick="calcInput('.')">.</button>
-              <button class="calc-btn eq" onclick="calcEval()">=</button>
-            </div>
+          <div id="desktopQGrid" class="q-grid"></div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:var(--accent);"></i>Terjawab</span>
+            <span><i class="legend-dot" style="background:var(--green);"></i>Benar</span>
+            <span><i class="legend-dot" style="background:var(--red);"></i>Salah</span>
+            <span><i class="legend-dot" style="background:var(--amber);"></i>Ragu (★)</span>
           </div>
         </div>
       </aside>
@@ -900,11 +1032,11 @@
 
     <!-- Mobile Sticky Bottom Bar (<= 1024px) -->
     <nav class="mobile-bottom-bar mobile-only">
-      <button class="mob-btn" id="prevBtnMob" onclick="prevQuestion()">← Prev</button>
-      <button class="mob-btn" id="mobRaguBtn" onclick="toggleRagu()">
+      <button type="button" class="mob-btn" id="prevBtnMob" onclick="prevQuestion()">← Sebelumnya</button>
+      <button type="button" class="mob-btn" id="mobRaguBtn" onclick="toggleRagu()">
         <span id="mobRaguIcon">☆</span> Ragu
       </button>
-      <button class="mob-btn primary" id="nextBtnMob" onclick="nextOrFinishMob()">Next →</button>
+      <button type="button" class="mob-btn primary" id="nextBtnMob" onclick="nextOrFinishMob()">Selanjutnya →</button>
     </nav>
   </div>
 
@@ -920,80 +1052,54 @@
         <p id="resSub" style="color:var(--muted); font-size:0.86rem; margin-top:4px;"></p>
 
         <div class="stat-grid">
-          <div class="stat-box"><strong style="color:#34d399;" id="resBenar">0</strong><span>Benar</span></div>
-          <div class="stat-box"><strong style="color:#fda4af;" id="resSalah">0</strong><span>Salah</span></div>
+          <div class="stat-box"><strong style="color:#4ade80;" id="resBenar">0</strong><span>Benar</span></div>
+          <div class="stat-box"><strong style="color:#f87171;" id="resSalah">0</strong><span>Salah</span></div>
           <div class="stat-box"><strong style="color:#94a3b8;" id="resKosong">0</strong><span>Kosong</span></div>
           <div class="stat-box"><strong style="color:#38bdf8;" id="resTime">00:00</strong><span>Waktu</span></div>
         </div>
       </div>
 
-      <!-- Performa per Bab -->
       <div class="section-card">
         <div class="block-label"><span>📊 Performa per Bab</span></div>
         <div class="topic-bars" id="resTopicBars"></div>
       </div>
 
-      <!-- Actions -->
       <div class="res-actions">
-        <button class="btn-chip warn hidden" id="retryWrongBtn" style="padding:12px 18px; font-size:0.88rem;" onclick="retryWrongOnly()">
+        <button type="button" class="btn-chip warn hidden" id="retryWrongBtn" style="padding:12px 18px; font-size:0.88rem;" onclick="retryWrongOnly()">
           🎯 Ulangi Khusus Soal yang Salah (<span id="wrongCountLbl">0</span>)
         </button>
-        <button class="btn-chip primary" style="padding:12px 18px; font-size:0.88rem;" onclick="reshuffleAndRestart()">
+        <button type="button" class="btn-chip primary" style="padding:12px 18px; font-size:0.88rem;" onclick="reshuffleAndRestart()">
           🔀 Acak Ulang &amp; Kerjakan Lagi
         </button>
-        <button class="btn-chip" style="padding:12px 18px; font-size:0.88rem;" onclick="backToLobby()">
+        <button type="button" class="btn-chip" style="padding:12px 18px; font-size:0.88rem;" onclick="backToLobby()">
           🏠 Kembali ke Menu Awal
         </button>
       </div>
 
-      <!-- Full Review (Always open automatically on evaluation page) -->
       <div class="section-card" style="display:flex; flex-direction:column; gap:14px;">
         <div class="block-label"><span>📖 Pembahasan Lengkap Semua Soal</span></div>
         <div class="filter-bar">
-          <button class="filter-btn active" id="flt-all" onclick="renderReviewList('all')">Semua</button>
-          <button class="filter-btn" id="flt-wrong" onclick="renderReviewList('wrong')">Salah / Kosong</button>
-          <button class="filter-btn" id="flt-ragu" onclick="renderReviewList('ragu')">Ragu-ragu (★)</button>
+          <button type="button" class="filter-btn active" id="flt-all" onclick="renderReviewList('all')">Semua</button>
+          <button type="button" class="filter-btn" id="flt-wrong" onclick="renderReviewList('wrong')">Salah &amp; Kosong</button>
+          <button type="button" class="filter-btn" id="flt-ragu" onclick="renderReviewList('ragu')">Ragu-ragu (★)</button>
         </div>
         <div id="reviewList" style="display:flex; flex-direction:column; gap:16px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODALS ==================== -->
-  <!-- Question List Modal -->
-  <div id="qListModal" class="modal-backdrop hidden">
+  <!-- ==================== SAFE CONFIRM MODAL ==================== -->
+  <div id="confirmModal" class="modal-backdrop">
     <div class="modal-box fade-in">
       <div class="modal-head">
-        <div>
-          <strong id="qListTitle" style="font-size:0.95rem;">Daftar Soal</strong>
-          <div style="font-size:0.74rem; color:var(--muted);">Klik nomor untuk berpindah cepat</div>
-        </div>
-        <button class="btn-chip" onclick="closeQListModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="qListGrid" class="q-grid"></div>
-        <div class="legend-row">
-          <span><i class="legend-dot" style="background:var(--accent);"></i>Terjawab</span>
-          <span><i class="legend-dot" style="background:var(--green);"></i>Benar</span>
-          <span><i class="legend-dot" style="background:var(--red);"></i>Salah</span>
-          <span><i class="legend-dot" style="background:var(--amber);"></i>Ragu-ragu</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Confirm Modal -->
-  <div id="confirmModal" class="modal-backdrop hidden">
-    <div class="modal-box fade-in" style="max-width:400px;">
-      <div class="modal-head">
         <strong id="confirmTitle" style="font-size:1rem;">Konfirmasi</strong>
-        <button class="btn-chip" onclick="closeConfirmModal()">✕</button>
+        <button type="button" class="btn-chip" onclick="closeConfirmModal()">✕</button>
       </div>
       <div class="modal-body">
         <p id="confirmMsg" style="font-size:0.9rem; color:var(--text-dim); margin-bottom:18px; line-height:1.55;"></p>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button class="btn-chip" onclick="closeConfirmModal()" style="padding:9px 14px;">Batal</button>
-          <button class="btn-chip primary" id="confirmOkBtn" style="padding:9px 16px;">Ya, Lanjutkan</button>
+          <button type="button" class="btn-chip" onclick="closeConfirmModal()" style="padding:9px 14px;">Batal</button>
+          <button type="button" class="btn-chip primary" id="confirmOkBtn" style="padding:9px 16px;">Ya, Lanjutkan</button>
         </div>
       </div>
     </div>
@@ -1001,14 +1107,16 @@
 
   <script>
     // =========================================================================
-    // 1. SANITIZER, FISHER-YATES SHUFFLE & MATH FORMATTERS
+    // 1. HELPERS, SANITIZER & FISHER-YATES SHUFFLE
     // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
     function sanitizeText(str) {
       if (typeof str !== 'string') return '';
       return str
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/__(.+?)__/g, '<strong>$1</strong>')
-        .replace(/`([^`]+)`/g, '<strong>$1</strong>')
+        .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+        .replace(/__(.+?)__/g, '<b>$1</b>')
+        .replace(/`([^`]+)`/g, '<b>$1</b>')
         .replace(/\*\*/g, '');
     }
 
@@ -1219,7 +1327,7 @@
     }
 
     // =========================================================================
-    // 3. 90-QUESTION BANK (3 PACKAGES × 30 VERIFIED QUESTIONS WITH C1-C5)
+    // 3. 90-QUESTION BANK (3 PACKAGES × 30 VERIFIED QUESTIONS)
     // =========================================================================
     function generateAllPackages() {
       const meta = [
@@ -1237,8 +1345,8 @@
           const c = [{a:3,b:-1,c:5,x:4},{a:4,b:-1,c:6,x:3},{a:5,b:-2,c:11,x:5}][pkgIdx];
           const p = (c.c - c.a * c.x) / c.b;
           addQ(1, 'SPLDV', ['C2','C2','C3'][pkgIdx], {
-            text: `Diketahui persamaan linear <strong>${fmtLineEq(c.a, c.b, c.c)}</strong>. Jika titik <strong>(${c.x}, p)</strong> merupakan penyelesaian persamaan tersebut, maka nilai <strong>p</strong> adalah ...`,
-            hint: `Substitusikan <strong>x = ${c.x}</strong> dan <strong>y = p</strong> ke persamaan <strong>${fmtLineEq(c.a, c.b, c.c)}</strong>, lalu selesaikan untuk mencari p.`,
+            text: `Diketahui persamaan linear <b>${fmtLineEq(c.a, c.b, c.c)}</b>. Jika titik <b>(${c.x}, p)</b> merupakan penyelesaian persamaan tersebut, maka nilai <b>p</b> adalah ...`,
+            hint: `Substitusikan <b>x = ${c.x}</b> dan <b>y = p</b> ke persamaan <b>${fmtLineEq(c.a, c.b, c.c)}</b>, lalu selesaikan untuk mencari p.`,
             steps: [
               [`${fmtLineEq(c.a, c.b, c.c)}`, `Tulis persamaan yang diketahui.`],
               [`${c.a}(${c.x}) ${fmtSigned(c.b, 'p')} = ${c.c}`, `Substitusi x = ${c.x} dan y = p.`],
@@ -1261,8 +1369,8 @@
           const c = [{a1:1,b1:2,x:4,y:3,a2:2,b2:-1},{a1:1,b1:3,x:10,y:8,a2:2,b2:-5},{a1:3,b1:4,x:6,y:-2,a2:2,b2:-3}][pkgIdx];
           const c1 = c.a1*c.x + c.b1*c.y, c2 = c.a2*c.x + c.b2*c.y;
           addQ(2, 'SPLDV', ['C2','C3','C3'][pkgIdx], {
-            text: `Penyelesaian dari sistem persamaan linear <strong>${fmtLineEq(c.a1, c.b1, c1)}</strong> dan <strong>${fmtLineEq(c.a2, c.b2, c2)}</strong> adalah ...`,
-            hint: `Gunakan metode <strong>Eliminasi</strong> (samakan koefisien x atau y lalu kurangkan) dilanjutkan <strong>Substitusi</strong>.`,
+            text: `Penyelesaian dari sistem persamaan linear <b>${fmtLineEq(c.a1, c.b1, c1)}</b> dan <b>${fmtLineEq(c.a2, c.b2, c2)}</b> adalah ...`,
+            hint: `Gunakan metode <b>Eliminasi</b> (samakan koefisien x atau y lalu kurangkan) dilanjutkan <b>Substitusi</b>.`,
             steps: [
               [`${fmtLineEq(c.a1*c.a2, c.b1*c.a2, c1*c.a2)}`, `Samakan koefisien x: kalikan pers. (1) dengan ${c.a2}.`],
               [`${fmtLineEq(c.a2*c.a1, c.b2*c.a1, c2*c.a1)}`, `Kalikan pers. (2) dengan ${c.a1}.`],
@@ -1290,8 +1398,8 @@
           const c1 = c.a1*c.x + c.b1*c.y, c2 = c.a2*c.x + c.b2*c.y;
           const ans = c.fn(c.x, c.y);
           addQ(3, 'SPLDV', ['C3','C3','C4'][pkgIdx], {
-            text: `Diketahui SPLDV <strong>${fmtLineEq(c.a1, c.b1, c1)}</strong> dan <strong>${fmtLineEq(c.a2, c.b2, c2)}</strong>. Jika penyelesaiannya adalah <strong>(a, b)</strong>, maka nilai <strong>${c.expr}</strong> adalah ...`,
-            hint: `Cari nilai <strong>x = a</strong> dan <strong>y = b</strong> dengan eliminasi-substitusi, lalu hitung <strong>${c.expr}</strong>.`,
+            text: `Diketahui SPLDV <b>${fmtLineEq(c.a1, c.b1, c1)}</b> dan <b>${fmtLineEq(c.a2, c.b2, c2)}</b>. Jika penyelesaiannya adalah <b>(a, b)</b>, maka nilai <b>${c.expr}</b> adalah ...`,
+            hint: `Cari nilai <b>x = a</b> dan <b>y = b</b> dengan eliminasi-substitusi, lalu hitung <b>${c.expr}</b>.`,
             steps: [
               [`x = ${c.x} ⇒ a = ${c.x}`, `Eliminasi variabel y dari kedua persamaan.`],
               [`y = ${c.y} ⇒ b = ${c.y}`, `Substitusi x = ${c.x} ke persamaan (1).`],
@@ -1317,8 +1425,8 @@
           ][pkgIdx];
           const r1 = c.p/c.m1 + c.q/c.n1, r2 = c.p/c.m2 + c.q/c.n2;
           addQ(4, 'SPLDV', ['C3','C4','C4'][pkgIdx], {
-            text: `Penyelesaian dari sistem persamaan pecahan ${frac('p', c.m1)} + ${frac('q', c.n1)} = <strong>${r1}</strong> dan ${frac('p', c.m2)} − ${frac('q', Math.abs(c.n2))} = <strong>${r2}</strong> adalah ...`,
-            hint: `Hilangkan pecahan dulu dengan mengalikan tiap persamaan dengan <strong>KPK penyebutnya</strong>.`,
+            text: `Penyelesaian dari sistem persamaan pecahan ${frac('p', c.m1)} + ${frac('q', c.n1)} = <b>${r1}</b> dan ${frac('p', c.m2)} − ${frac('q', Math.abs(c.n2))} = <b>${r2}</b> adalah ...`,
+            hint: `Hilangkan pecahan dulu dengan mengalikan tiap persamaan dengan <b>KPK penyebutnya</b>.`,
             steps: [
               [`${c.n1}p + ${c.m1}q = ${r1*c.m1*c.n1}`, `Kalikan pers. (1) dengan ${c.m1*c.n1}.`],
               [`${Math.abs(c.n2)}p − ${c.m2}q = ${r2*c.m2*Math.abs(c.n2)}`, `Kalikan pers. (2) dengan ${c.m2*Math.abs(c.n2)}.`],
@@ -1343,7 +1451,7 @@
           addQ(5, 'SPLDV', ['C2','C3','C3'][pkgIdx], {
             svg: drawGrafikGaris(c.xInt, c.yInt),
             text: `Grafik garis lurus di atas merupakan himpunan penyelesaian dari persamaan ...`,
-            hint: `Garis memotong sumbu Y di <strong>(0, a)</strong> dan sumbu X di <strong>(b, 0)</strong> memiliki persamaan <strong>ax + by = a × b</strong>, lalu sederhanakan.`,
+            hint: `Garis memotong sumbu Y di <b>(0, a)</b> dan sumbu X di <b>(b, 0)</b> memiliki persamaan <b>ax + by = a × b</b>, lalu sederhanakan.`,
             steps: [
               [`Potong Y = (0, ${c.yInt}) ⇒ a = ${c.yInt}`, `Baca titik potong di sumbu tegak Y.`],
               [`Potong X = (${c.xInt}, 0) ⇒ b = ${c.xInt}`, `Baca titik potong di sumbu datar X.`],
@@ -1366,8 +1474,8 @@
           const c = [{sum:20,diff:4},{sum:32,diff:10},{sum:48,diff:14}][pkgIdx];
           const x = (c.sum+c.diff)/2, y = (c.sum-c.diff)/2, prod = x*y;
           addQ(6, 'SPLDV', ['C3','C3','C4'][pkgIdx], {
-            text: `Jumlah dua bilangan cacah adalah <strong>${c.sum}</strong> dan selisihnya <strong>${c.diff}</strong>. Hasil kali kedua bilangan tersebut adalah ...`,
-            hint: `Buat <strong>x + y = ${c.sum}</strong> dan <strong>x − y = ${c.diff}</strong>. Jumlahkan kedua persamaan untuk mencari x, lalu cari y dan kalikan <strong>x × y</strong>.`,
+            text: `Jumlah dua bilangan cacah adalah <b>${c.sum}</b> dan selisihnya <b>${c.diff}</b>. Hasil kali kedua bilangan tersebut adalah ...`,
+            hint: `Buat <b>x + y = ${c.sum}</b> dan <b>x − y = ${c.diff}</b>. Jumlahkan kedua persamaan untuk mencari x, lalu cari y dan kalikan <b>x × y</b>.`,
             steps: [
               [`x + y = ${c.sum}  dan  x − y = ${c.diff}`, `Bentuk model SPLDV.`],
               [`2x = ${c.sum+c.diff} ⇒ x = ${x}`, `Jumlahkan kedua persamaan agar y habis.`],
@@ -1394,8 +1502,8 @@
           ][pkgIdx];
           const t1 = c.n1*c.a + c.m1*c.b, t2 = c.n2*c.a + c.m2*c.b, ans = c.askA*c.a + c.askB*c.b;
           addQ(7, 'SPLDV', ['C3','C4','C4'][pkgIdx], {
-            text: `Harga <strong>${c.n1} pensil</strong> dan <strong>${c.m1} buku</strong> adalah <strong>${fmtRp(t1)}</strong>, sedangkan harga <strong>${c.n2} pensil</strong> dan <strong>${c.m2} buku</strong> adalah <strong>${fmtRp(t2)}</strong>. Harga <strong>${c.askA} pensil dan ${c.askB} buku</strong> adalah ...`,
-            hint: `Misalkan <strong>a = harga 1 pensil</strong> dan <strong>b = harga 1 buku</strong>. Cari a dan b dengan eliminasi, lalu hitung <strong>${c.askA}a + ${c.askB}b</strong>.`,
+            text: `Harga <b>${c.n1} pensil</b> dan <b>${c.m1} buku</b> adalah <b>${fmtRp(t1)}</b>, sedangkan harga <b>${c.n2} pensil</b> dan <b>${c.m2} buku</b> adalah <b>${fmtRp(t2)}</b>. Harga <b>${c.askA} pensil dan ${c.askB} buku</b> adalah ...`,
+            hint: `Misalkan <b>a = harga 1 pensil</b> dan <b>b = harga 1 buku</b>. Cari a dan b dengan eliminasi, lalu hitung <b>${c.askA}a + ${c.askB}b</b>.`,
             steps: [
               [`${c.n1}a + ${c.m1}b = ${t1.toLocaleString('id-ID')}`, `Model pembelian pertama.`],
               [`${c.n2}a + ${c.m2}b = ${t2.toLocaleString('id-ID')}`, `Model pembelian kedua.`],
@@ -1418,8 +1526,8 @@
           const c = [{p:12,l:8},{p:20,l:12},{p:26,l:16}][pkgIdx];
           const K = 2*(c.p+c.l), diff = c.p-c.l, luas = c.p*c.l;
           addQ(8, 'SPLDV', ['C3','C4','C4'][pkgIdx], {
-            text: `Keliling lapangan berbentuk persegi panjang adalah <strong>${K} meter</strong>. Jika selisih panjang dan lebarnya <strong>${diff} meter</strong>, maka luas lapangan tersebut adalah ... m².`,
-            hint: `Ingat <strong>2(p + l) = K ⇒ p + l = K ÷ 2</strong>. Gabungkan dengan <strong>p − l = ${diff}</strong>, lalu hitung <strong>Luas = p × l</strong>.`,
+            text: `Keliling lapangan berbentuk persegi panjang adalah <b>${K} meter</b>. Jika selisih panjang dan lebarnya <b>${diff} meter</b>, maka luas lapangan tersebut adalah ... m².`,
+            hint: `Ingat <b>2(p + l) = K ⇒ p + l = K ÷ 2</b>. Gabungkan dengan <b>p − l = ${diff}</b>, lalu hitung <b>Luas = p × l</b>.`,
             steps: [
               [`p + l = ${K} ÷ 2 = ${K/2}`, `Bagi keliling dengan 2.`],
               [`p − l = ${diff}`, `Persamaan selisih panjang dan lebar.`],
@@ -1442,8 +1550,8 @@
           const c = [{mtr:10,mbl:5,tm:2000,tb:5000},{mtr:20,mbl:12,tm:2000,tb:5000},{mtr:35,mbl:15,tm:3000,tb:6000}][pkgIdx];
           const totK = c.mtr + c.mbl, totR = 2*c.mtr + 4*c.mbl, pend = c.mtr*c.tm + c.mbl*c.tb;
           addQ(9, 'SPLDV', ['C4','C4','C5'][pkgIdx], {
-            text: `Di tempat parkir terdapat <strong>${totK} kendaraan</strong> (motor roda 2 dan mobil roda 4) dengan total <strong>${totR} roda</strong>. Jika tarif motor ${fmtRp(c.tm)} dan mobil ${fmtRp(c.tb)}, total pendapatan parkir adalah ...`,
-            hint: `Buat <strong>x + y = ${totK}</strong> dan <strong>2x + 4y = ${totR}</strong> (x = motor, y = mobil). Cari x dan y, lalu kalikan tarifnya.`,
+            text: `Di tempat parkir terdapat <b>${totK} kendaraan</b> (motor roda 2 dan mobil roda 4) dengan total <b>${totR} roda</b>. Jika tarif motor ${fmtRp(c.tm)} dan mobil ${fmtRp(c.tb)}, total pendapatan parkir adalah ...`,
+            hint: `Buat <b>x + y = ${totK}</b> dan <b>2x + 4y = ${totR}</b> (x = motor, y = mobil). Cari x dan y, lalu kalikan tarifnya.`,
             steps: [
               [`2x + 2y = ${totK*2}`, `Kalikan persamaan jumlah kendaraan dengan 2.`],
               [`2x + 4y = ${totR}`, `Persamaan jumlah roda.`],
@@ -1471,8 +1579,8 @@
           const allT = ['Translasi (Pergeseran)','Rotasi (Perputaran)','Refleksi (Pencerminan)','Dilatasi (Perbesaran)'];
           addQ(10, 'Transformasi Geometri', ['C1','C2','C2'][pkgIdx], {
             svg: drawTransformasi(c.orig, c.img),
-            text: `Perhatikan gambar di atas. Jika segitiga <strong>biru (A'B'C')</strong> adalah bayangan dari segitiga <strong>merah (ABC)</strong>, maka transformasi tersebut adalah ...`,
-            hint: `<strong>Translasi</strong> = geser; <strong>Refleksi</strong> = cermin/terbalik; <strong>Rotasi</strong> = putar; <strong>Dilatasi</strong> = ukuran berubah.`,
+            text: `Perhatikan gambar di atas. Jika segitiga <b>biru (A'B'C')</b> adalah bayangan dari segitiga <b>merah (ABC)</b>, maka transformasi tersebut adalah ...`,
+            hint: `<b>Translasi</b> = geser; <b>Refleksi</b> = cermin/terbalik; <b>Rotasi</b> = putar; <b>Dilatasi</b> = ukuran berubah.`,
             steps: [
               [`Cek ukuran ΔABC dan ΔA'B'C'`, `Ukurannya sama (kongruen), jadi bukan Dilatasi.`],
               [`Cek orientasi dan posisi`, `${c.reason}`],
@@ -1490,8 +1598,8 @@
           const c = [{px:3,py:4,tx:2,ty:-3},{px:-4,py:5,tx:-1,ty:8},{px:-7,py:-3,tx:5,ty:-9}][pkgIdx];
           const ppx = c.px+c.tx, ppy = c.py+c.ty;
           addQ(11, 'Transformasi Geometri', ['C2','C3','C3'][pkgIdx], {
-            text: `Diketahui <strong>P'${fmtCoord(ppx, ppy)}</strong> adalah bayangan titik <strong>P</strong> oleh translasi <strong>T = ${vec(c.tx, c.ty)}</strong>. Koordinat titik asal <strong>P</strong> adalah ...`,
-            hint: `Karena <strong>P' = P + T</strong>, maka titik asal <strong>P = P' − T</strong>.`,
+            text: `Diketahui <b>P'${fmtCoord(ppx, ppy)}</b> adalah bayangan titik <b>P</b> oleh translasi <b>T = ${vec(c.tx, c.ty)}</b>. Koordinat titik asal <b>P</b> adalah ...`,
+            hint: `Karena <b>P' = P + T</b>, maka titik asal <b>P = P' − T</b>.`,
             steps: [
               [`x = ${fmtNum(ppx)} − (${fmtNum(c.tx)}) = ${fmtNum(c.px)}`, `Kurangkan absis bayangan dengan komponen x translasi.`],
               [`y = ${fmtNum(ppy)} − (${fmtNum(c.ty)}) = ${fmtNum(c.py)}`, `Kurangkan ordinat bayangan dengan komponen y translasi.`],
@@ -1513,8 +1621,8 @@
           const c = [{a:3,b:5},{a:2,b:10},{a:-4,b:9}][pkgIdx];
           const ppx = c.b, ppy = -c.a, sum = c.a + c.b;
           addQ(12, 'Transformasi Geometri', ['C3','C3','C4'][pkgIdx], {
-            text: `Bayangan titik <strong>P(a, b)</strong> oleh rotasi pusat <strong>(0, 0)</strong> sebesar <strong>−90°</strong> adalah <strong>P'${fmtCoord(ppx, ppy)}</strong>. Nilai <strong>a + b</strong> adalah ...`,
-            hint: `Rumus rotasi pusat (0,0) sebesar <strong>−90°</strong>: <strong>P(a, b) → P'(b, −a)</strong>.`,
+            text: `Bayangan titik <b>P(a, b)</b> oleh rotasi pusat <b>(0, 0)</b> sebesar <b>−90°</b> adalah <b>P'${fmtCoord(ppx, ppy)}</b>. Nilai <b>a + b</b> adalah ...`,
+            hint: `Rumus rotasi pusat (0,0) sebesar <b>−90°</b>: <b>P(a, b) → P'(b, −a)</b>.`,
             steps: [
               [`P(a, b) → P'(b, −a)`, `Gunakan rumus rotasi −90°.`],
               [`b = ${fmtNum(ppx)}  dan  −a = ${fmtNum(ppy)} ⇒ a = ${fmtNum(c.a)}`, `Cocokkan posisi x' dan y'.`],
@@ -1536,8 +1644,8 @@
           const c = [{x:4,y:-2},{x:9,y:-3},{x:-6,y:-11}][pkgIdx];
           const nx = -c.y, ny = c.x;
           addQ(13, 'Transformasi Geometri', ['C1','C2','C2'][pkgIdx], {
-            text: `Bayangan titik <strong>P${fmtCoord(c.x, c.y)}</strong> oleh rotasi <strong>R[O, 90°]</strong> adalah ...`,
-            hint: `Rumus rotasi <strong>+90°</strong> pusat O(0,0): <strong>(x, y) → (−y, x)</strong>.`,
+            text: `Bayangan titik <b>P${fmtCoord(c.x, c.y)}</b> oleh rotasi <b>R[O, 90°]</b> adalah ...`,
+            hint: `Rumus rotasi <b>+90°</b> pusat O(0,0): <b>(x, y) → (−y, x)</b>.`,
             steps: [
               [`(x, y) → (−y, x)`, `Rumus rotasi +90°.`],
               [`x' = −(${fmtNum(c.y)}) = ${fmtNum(nx)},  y' = ${fmtNum(c.x)}`, `Substitusi x dan y.`],
@@ -1559,8 +1667,8 @@
           const c = [{x:5,y:2},{x:9,y:-3},{x:-8,y:5}][pkgIdx];
           const nx = c.y, ny = -c.x;
           addQ(14, 'Transformasi Geometri', ['C1','C2','C2'][pkgIdx], {
-            text: `Bayangan titik <strong>P${fmtCoord(c.x, c.y)}</strong> oleh rotasi <strong>R[O, −90°]</strong> adalah ...`,
-            hint: `Rumus rotasi <strong>−90°</strong> pusat O(0,0): <strong>(x, y) → (y, −x)</strong>.`,
+            text: `Bayangan titik <b>P${fmtCoord(c.x, c.y)}</b> oleh rotasi <b>R[O, −90°]</b> adalah ...`,
+            hint: `Rumus rotasi <b>−90°</b> pusat O(0,0): <b>(x, y) → (y, −x)</b>.`,
             steps: [
               [`(x, y) → (y, −x)`, `Rumus rotasi −90°.`],
               [`x' = ${fmtNum(c.y)},  y' = −(${fmtNum(c.x)}) = ${fmtNum(ny)}`, `Substitusi x dan y.`],
@@ -1582,8 +1690,8 @@
           const c = [{x:4,y:-7},{x:-6,y:5},{x:-9,y:-4}][pkgIdx];
           const nx = -c.x, ny = -c.y;
           addQ(15, 'Transformasi Geometri', ['C1','C2','C2'][pkgIdx], {
-            text: `Bayangan titik <strong>A${fmtCoord(c.x, c.y)}</strong> oleh rotasi <strong>R[O, 180°]</strong> adalah ...`,
-            hint: `Rumus rotasi <strong>180°</strong> pusat O(0,0): <strong>(x, y) → (−x, −y)</strong> (kedua tanda dibalik).`,
+            text: `Bayangan titik <b>A${fmtCoord(c.x, c.y)}</b> oleh rotasi <b>R[O, 180°]</b> adalah ...`,
+            hint: `Rumus rotasi <b>180°</b> pusat O(0,0): <b>(x, y) → (−x, −y)</b> (kedua tanda dibalik).`,
             steps: [
               [`(x, y) → (−x, −y)`, `Rumus rotasi 180°.`],
               [`A' = (${fmtNum(nx)}, ${fmtNum(ny)})`, `Balik tanda x dan y.`]
@@ -1604,8 +1712,8 @@
           const c = [{x:3,y:-2,k:2},{x:-4,y:-6,k:2},{x:-5,y:3,k:-3}][pkgIdx];
           const rx = c.x, ry = -c.y, dx = rx*c.k, dy = ry*c.k;
           addQ(16, 'Transformasi Geometri', ['C3','C3','C4'][pkgIdx], {
-            text: `Bayangan titik <strong>B${fmtCoord(c.x, c.y)}</strong> direfleksikan terhadap <strong>sumbu X</strong> lalu didilatasi <strong>[O, ${fmtNum(c.k)}]</strong> adalah ...`,
-            hint: `1) Refleksi sumbu X: <strong>(x, y) → (x, −y)</strong>. 2) Dilatasi [O, k]: kalikan kedua koordinat dengan <strong>${fmtNum(c.k)}</strong>.`,
+            text: `Bayangan titik <b>B${fmtCoord(c.x, c.y)}</b> direfleksikan terhadap <b>sumbu X</b> lalu didilatasi <b>[O, ${fmtNum(c.k)}]</b> adalah ...`,
+            hint: `1) Refleksi sumbu X: <b>(x, y) → (x, −y)</b>. 2) Dilatasi [O, k]: kalikan kedua koordinat dengan <b>${fmtNum(c.k)}</b>.`,
             steps: [
               [`B${fmtCoord(c.x, c.y)} → B'${fmtCoord(rx, ry)}`, `Refleksi sumbu X membalik tanda y.`],
               [`B'' = (${fmtNum(c.k)}·${fmtNum(rx)}, ${fmtNum(c.k)}·${fmtNum(ry)}) = ${fmtCoord(dx, dy)}`, `Kalikan dengan faktor skala ${fmtNum(c.k)}.`]
@@ -1626,8 +1734,8 @@
           const c = [{m:2,c:-3,a:1,b:4},{m:3,c:-5,a:2,b:3},{m:-2,c:4,a:-3,b:5}][pkgIdx];
           const newC = c.c - c.m*c.a + c.b;
           addQ(17, 'Transformasi Geometri', ['C3','C4','C4'][pkgIdx], {
-            text: `Garis <strong>${fmtLineY(c.m, c.c)}</strong> ditranslasikan oleh <strong>T = ${vec(c.a, c.b)}</strong>. Persamaan bayangan garis tersebut adalah ...`,
-            hint: `Substitusikan <strong>x → (x − a)</strong> dan <strong>y → (y − b)</strong> ke persamaan garis awal.`,
+            text: `Garis <b>${fmtLineY(c.m, c.c)}</b> ditranslasikan oleh <b>T = ${vec(c.a, c.b)}</b>. Persamaan bayangan garis tersebut adalah ...`,
+            hint: `Substitusikan <b>x → (x − a)</b> dan <b>y → (y − b)</b> ke persamaan garis awal.`,
             steps: [
               [`y − (${fmtNum(c.b)}) = ${fmtNum(c.m)}(x − (${fmtNum(c.a)})) ${fmtSigned(c.c)}`, `Ganti x → x − a dan y → y − b.`],
               [`y = ${fmtLead(c.m, 'x')} ${fmtSigned(-c.m*c.a)} ${fmtSigned(c.c)} ${fmtSigned(c.b)}`, `Jabarkan dan pindahkan konstanta ke kanan.`],
@@ -1649,8 +1757,8 @@
           const c = [{x:4,y:5,a:1,b:2,k:2},{x:6,y:4,a:2,b:3,k:3},{x:-3,y:1,a:2,b:3,k:3}][pkgIdx];
           const nx = c.a + c.k*(c.x - c.a), ny = c.b + c.k*(c.y - c.b);
           addQ(18, 'Transformasi Geometri', ['C3','C4','C4'][pkgIdx], {
-            text: `Titik <strong>K${fmtCoord(c.x, c.y)}</strong> pada ΔKLM didilatasi dengan pusat <strong>${fmtCoord(c.a, c.b)}</strong> dan faktor skala <strong>${c.k}</strong>. Koordinat bayangan <strong>K'</strong> adalah ...`,
-            hint: `Rumus dilatasi pusat (a, b): <strong>x' = a + k(x − a)</strong> dan <strong>y' = b + k(y − b)</strong>.`,
+            text: `Titik <b>K${fmtCoord(c.x, c.y)}</b> pada ΔKLM didilatasi dengan pusat <b>${fmtCoord(c.a, c.b)}</b> dan faktor skala <b>${c.k}</b>. Koordinat bayangan <b>K'</b> adalah ...`,
+            hint: `Rumus dilatasi pusat (a, b): <b>x' = a + k(x − a)</b> dan <b>y' = b + k(y − b)</b>.`,
             steps: [
               [`x' = ${c.a} + ${c.k}(${fmtNum(c.x)} − ${c.a}) = ${fmtNum(nx)}`, `Hitung koordinat x'.`],
               [`y' = ${c.b} + ${c.k}(${fmtNum(c.y)} − ${c.b}) = ${fmtNum(ny)}`, `Hitung koordinat y'.`],
@@ -1672,8 +1780,8 @@
           const c = [{A:2,B:1,C:4},{A:3,B:1,C:2},{A:4,B:-3,C:5}][pkgIdx];
           const fA = c.A, fB = -c.B, fC = -c.C;
           addQ(19, 'Transformasi Geometri', ['C4','C4','C5'][pkgIdx], {
-            text: `Bayangan garis <strong>${fmtLineStd(c.A, c.B, c.C)}</strong> dicerminkan terhadap garis <strong>y = x</strong> lalu dirotasi <strong>90°</strong> pusat <strong>(0, 0)</strong> adalah ...`,
-            hint: `Lacak titik: (x, y) → refleksi y=x → <strong>(y, x)</strong> → rotasi 90° → <strong>(−x, y)</strong>. Jadi substitusi <strong>x → −x</strong> dan <strong>y → y</strong>.`,
+            text: `Bayangan garis <b>${fmtLineStd(c.A, c.B, c.C)}</b> dicerminkan terhadap garis <b>y = x</b> lalu dirotasi <b>90°</b> pusat <b>(0, 0)</b> adalah ...`,
+            hint: `Lacak titik: (x, y) → refleksi y=x → <b>(y, x)</b> → rotasi 90° → <b>(−x, y)</b>. Jadi substitusi <b>x → −x</b> dan <b>y → y</b>.`,
             steps: [
               [`(x, y) → (y, x) → (−x, y)`, `Gabungkan refleksi y = x lalu rotasi +90°.`],
               [`${c.A}(−x) ${fmtSigned(c.B, 'y')} ${fmtSigned(c.C)} = 0`, `Substitusi x → −x ke persamaan garis.`],
@@ -1696,8 +1804,8 @@
           const perK = 12*c.s, kCm = c.kM*100, maxC = Math.floor(kCm/perK);
           addQ(20, 'Bangun Ruang', ['C3','C3','C4'][pkgIdx], {
             svg: drawKubus(c.s),
-            text: `Adi membuat kerangka kubus berusuk <strong>${c.s} cm</strong> dari kawat sepanjang <strong>${c.kM} meter</strong>. Banyak kerangka kubus maksimal yang dapat dibuat adalah ... buah.`,
-            hint: `1 kubus = <strong>12 × s</strong>. Ubah meter ke cm (× 100), lalu bagi dan <strong>bulatkan ke bawah</strong>.`,
+            text: `Adi membuat kerangka kubus berusuk <b>${c.s} cm</b> dari kawat sepanjang <b>${c.kM} meter</b>. Banyak kerangka kubus maksimal yang dapat dibuat adalah ... buah.`,
+            hint: `1 kubus = <b>12 × s</b>. Ubah meter ke cm (× 100), lalu bagi dan <b>bulatkan ke bawah</b>.`,
             steps: [
               [`1 kubus = 12 × ${c.s} = ${perK} cm`, `Kubus memiliki 12 rusuk sama panjang.`],
               [`Kawat = ${c.kM} m = ${kCm} cm`, `Konversi meter ke cm.`],
@@ -1720,8 +1828,8 @@
           const totCm = 4*(c.p+c.l+c.t), totM = totCm/100, biaya = totM*c.h;
           addQ(21, 'Bangun Ruang', ['C3','C3','C4'][pkgIdx], {
             svg: drawBalok(c.p, c.l, c.t),
-            text: `Lucky membuat kerangka balok aluminium berukuran <strong>${c.p} cm × ${c.l} cm × ${c.t} cm</strong>. Jika harga 1 meter aluminium <strong>${fmtRp(c.h)}</strong>, biaya yang diperlukan adalah ...`,
-            hint: `Total panjang kerangka balok = <strong>4 × (p + l + t)</strong>. Ubah ke meter (÷ 100), lalu kali harga per meter.`,
+            text: `Lucky membuat kerangka balok aluminium berukuran <b>${c.p} cm × ${c.l} cm × ${c.t} cm</b>. Jika harga 1 meter aluminium <b>${fmtRp(c.h)}</b>, biaya yang diperlukan adalah ...`,
+            hint: `Total panjang kerangka balok = <b>4 × (p + l + t)</b>. Ubah ke meter (÷ 100), lalu kali harga per meter.`,
             steps: [
               [`Panjang = 4 × (${c.p} + ${c.l} + ${c.t}) = ${totCm} cm`, `Balok punya 4 panjang, 4 lebar, 4 tinggi.`],
               [`${totCm} cm = ${totM} meter`, `Bagi 100 untuk konversi ke meter.`],
@@ -1744,8 +1852,8 @@
           const lp = 4*c.r*c.r;
           addQ(22, 'Bangun Ruang', ['C1','C2','C2'][pkgIdx], {
             svg: drawBola(c.r),
-            text: `Luas permukaan bola pada gambar di atas dengan jari-jari <strong>${c.r} cm</strong> adalah ... (dalam π).`,
-            hint: `Rumus Luas Permukaan Bola: <strong>L = 4 × π × r²</strong>.`,
+            text: `Luas permukaan bola pada gambar di atas dengan jari-jari <b>${c.r} cm</b> adalah ... (dalam π).`,
+            hint: `Rumus Luas Permukaan Bola: <b>L = 4 × π × r²</b>.`,
             steps: [
               [`L = 4 × π × ${c.r}²`, `Masukkan r = ${c.r} cm ke rumus 4πr².`],
               [`L = 4 × ${c.r*c.r}π = ${lp}π cm²`, `Kuadratkan r lalu kalikan 4.`]
@@ -1767,8 +1875,8 @@
           const vol = c.p*c.l*c.t;
           addQ(23, 'Bangun Ruang', ['C1','C2','C2'][pkgIdx], {
             svg: drawBalok(c.p, c.l, c.t),
-            text: `Sepotong kayu berbentuk balok berukuran <strong>${c.p} cm × ${c.l} cm × ${c.t} cm</strong>. Volume kayu tersebut adalah ... cm³.`,
-            hint: `Rumus Volume Balok: <strong>V = p × l × t</strong>.`,
+            text: `Sepotong kayu berbentuk balok berukuran <b>${c.p} cm × ${c.l} cm × ${c.t} cm</b>. Volume kayu tersebut adalah ... cm³.`,
+            hint: `Rumus Volume Balok: <b>V = p × l × t</b>.`,
             steps: [
               [`V = ${c.p} × ${c.l} × ${c.t}`, `Kalikan panjang, lebar, dan tinggi.`],
               [`V = ${vol} cm³`, `Hasil perkalian volume balok.`]
@@ -1790,8 +1898,8 @@
           const vol = c.s ** 3;
           addQ(24, 'Bangun Ruang', ['C1','C2','C2'][pkgIdx], {
             svg: drawKubus(c.s),
-            text: `Kado ulang tahun berbentuk kubus memiliki panjang rusuk <strong>${c.s} cm</strong>. Volume kado tersebut adalah ... cm³.`,
-            hint: `Rumus Volume Kubus: <strong>V = s³ = s × s × s</strong>.`,
+            text: `Kado ulang tahun berbentuk kubus memiliki panjang rusuk <b>${c.s} cm</b>. Volume kado tersebut adalah ... cm³.`,
+            hint: `Rumus Volume Kubus: <b>V = s³ = s × s × s</b>.`,
             steps: [
               [`V = ${c.s} × ${c.s} × ${c.s}`, `Substitusi s = ${c.s} cm.`],
               [`V = ${vol.toLocaleString('id-ID')} cm³`, `Hasil pangkat tiga.`]
@@ -1817,8 +1925,8 @@
           const r = c.d/2, lp = Math.round(2*c.pv*r*(r+c.t));
           addQ(25, 'Bangun Ruang', ['C3','C3','C4'][pkgIdx], {
             svg: drawTabung(c.d, c.t, 'cm'),
-            text: `Toples berbentuk tabung tertutup memiliki diameter <strong>${c.d} cm</strong> dan tinggi <strong>${c.t} cm</strong>. Luas permukaan toples adalah ... (π = ${c.ps}).`,
-            hint: `Cari <strong>r = d ÷ 2 = ${r} cm</strong>, lalu <strong>L = 2 × π × r × (r + t)</strong>.`,
+            text: `Toples berbentuk tabung tertutup memiliki diameter <b>${c.d} cm</b> dan tinggi <b>${c.t} cm</b>. Luas permukaan toples adalah ... (π = ${c.ps}).`,
+            hint: `Cari <b>r = d ÷ 2 = ${r} cm</b>, lalu <b>L = 2 × π × r × (r + t)</b>.`,
             steps: [
               [`r = ${c.d} ÷ 2 = ${r} cm`, `Ubah diameter menjadi jari-jari.`],
               [`L = 2 × ${c.ps} × ${r} × (${r} + ${c.t})`, `Masukkan ke rumus LP tabung.`],
@@ -1842,8 +1950,8 @@
           const fd = (n) => n.toString().replace('.', ',');
           addQ(26, 'Bangun Ruang', ['C3','C3','C4'][pkgIdx], {
             svg: drawTabung(fd(c.d), fd(c.t), 'm'),
-            text: `Tangki minyak berbentuk tabung berdiameter <strong>${fd(c.d)} m</strong> dan tinggi <strong>${fd(c.t)} m</strong>. Volume minyak jika terisi penuh adalah ... m³ (π = ${frac(22,7)}).`,
-            hint: `Cari <strong>r = d ÷ 2 = ${fd(r)} m</strong>, lalu <strong>V = π × r² × t</strong>.`,
+            text: `Tangki minyak berbentuk tabung berdiameter <b>${fd(c.d)} m</b> dan tinggi <b>${fd(c.t)} m</b>. Volume minyak jika terisi penuh adalah ... m³ (π = ${frac(22,7)}).`,
+            hint: `Cari <b>r = d ÷ 2 = ${fd(r)} m</b>, lalu <b>V = π × r² × t</b>.`,
             steps: [
               [`r = ${fd(c.d)} ÷ 2 = ${fd(r)} m`, `Bagi diameter dengan 2.`],
               [`V = ${frac(22,7)} × ${fd(r)} × ${fd(r)} × ${fd(c.t)}`, `Masukkan ke rumus volume tabung.`],
@@ -1866,8 +1974,8 @@
           const K = 4*c.s, half = c.s/2, vol = (c.s*c.s*c.t)/3;
           addQ(27, 'Bangun Ruang', ['C4','C4','C5'][pkgIdx], {
             svg: drawLimas(c.tp),
-            text: `Limas T.ABCD beralas persegi dengan keliling alas <strong>${K} cm</strong>. Jika panjang <strong>TP = ${c.tp} cm</strong>, maka <strong>volume</strong> limas tersebut adalah ... cm³.`,
-            hint: `1) <strong>s = K ÷ 4</strong>. 2) Cari tinggi limas pakai Pythagoras: <strong>t = √(TP² − (½s)²)</strong>. 3) <strong>V = ⅓ × s² × t</strong>.`,
+            text: `Limas T.ABCD beralas persegi dengan keliling alas <b>${K} cm</b>. Jika panjang <b>TP = ${c.tp} cm</b>, maka <b>volume</b> limas tersebut adalah ... cm³.`,
+            hint: `1) <b>s = K ÷ 4</b>. 2) Cari tinggi limas pakai Pythagoras: <b>t = √(TP² − (½s)²)</b>. 3) <b>V = ⅓ × s² × t</b>.`,
             steps: [
               [`s = ${K} ÷ 4 = ${c.s} cm  ⇒  ½s = ${half} cm`, `Cari sisi alas dan setengah sisinya.`],
               [`t = √(${c.tp}² − ${half}²) = ${c.t} cm`, `Cari tinggi limas pakai Pythagoras.`],
@@ -1890,8 +1998,8 @@
           const K = 4*c.s, lAlas = c.s*c.s, lSeg = 4*(c.s*c.tp/2), lp = lAlas + lSeg;
           addQ(28, 'Bangun Ruang', ['C3','C4','C4'][pkgIdx], {
             svg: drawLimas(c.tp),
-            text: `Limas persegi T.ABCD memiliki keliling alas <strong>${K} cm</strong> dan tinggi sisi tegak <strong>TP = ${c.tp} cm</strong>. <strong>Luas permukaan</strong> limas tersebut adalah ... cm².`,
-            hint: `Cari sisi alas <strong>s = K ÷ 4</strong>. Lalu <strong>LP = Luas Alas (s²) + 4 × Luas Segitiga (½ × s × TP)</strong>.`,
+            text: `Limas persegi T.ABCD memiliki keliling alas <b>${K} cm</b> dan tinggi sisi tegak <b>TP = ${c.tp} cm</b>. <b>Luas permukaan</b> limas tersebut adalah ... cm².`,
+            hint: `Cari sisi alas <b>s = K ÷ 4</b>. Lalu <b>LP = Luas Alas (s²) + 4 × Luas Segitiga (½ × s × TP)</b>.`,
             steps: [
               [`s = ${K} ÷ 4 = ${c.s} cm`, `Cari panjang sisi persegi.`],
               [`Luas Alas = ${c.s} × ${c.s} = ${lAlas} cm²`, `Hitung luas alas persegi.`],
@@ -1920,10 +2028,10 @@
           const isV = c.ask === 'Volume', ans = isV ? vol : lp;
           addQ(29, 'Bangun Ruang', ['C3','C4','C5'][pkgIdx], {
             svg: drawPrismaSegitiga(c.a, c.b, c.h),
-            text: `Perhatikan prisma segitiga siku-siku di atas. <strong>${c.ask}</strong> bangun prisma tersebut adalah ...`,
+            text: `Perhatikan prisma segitiga siku-siku di atas. <b>${c.ask}</b> bangun prisma tersebut adalah ...`,
             hint: isV
-              ? `<strong>V = Luas Alas × tinggi</strong>, dengan Luas Alas = <strong>½ × a × b</strong>.`
-              : `Cari sisi miring c = √(a² + b²). Lalu <strong>LP = (2 × Luas Alas) + (Keliling Alas × tinggi)</strong>.`,
+              ? `<b>V = Luas Alas × tinggi</b>, dengan Luas Alas = <b>½ × a × b</b>.`
+              : `Cari sisi miring c = √(a² + b²). Lalu <b>LP = (2 × Luas Alas) + (Keliling Alas × tinggi)</b>.`,
             steps: isV ? [
               [`Luas Alas = ½ × ${c.a} × ${c.b} = ${lA} cm²`, `Hitung luas segitiga siku-siku.`],
               [`V = ${lA} × ${c.h} = ${vol} cm³`, `Kalikan luas alas dengan tinggi prisma.`]
@@ -1949,8 +2057,8 @@
           const lA = ((c.top + c.bot) * c.hT) / 2, vol = lA * c.len;
           addQ(30, 'Bangun Ruang', ['C3','C4','C5'][pkgIdx], {
             svg: drawPrismaTrapesium(c.top, c.bot, c.hT, c.len),
-            text: `Perhatikan prisma trapesium siku-siku di atas. <strong>Volume</strong> bangun prisma tersebut adalah ... cm³.`,
-            hint: `<strong>Luas Trapesium = ½ × (atas + bawah) × tinggi trapesium</strong>. Lalu kalikan panjang prisma (<strong>${c.len} cm</strong>).`,
+            text: `Perhatikan prisma trapesium siku-siku di atas. <b>Volume</b> bangun prisma tersebut adalah ... cm³.`,
+            hint: `<b>Luas Trapesium = ½ × (atas + bawah) × tinggi trapesium</b>. Lalu kalikan panjang prisma (<b>${c.len} cm</b>).`,
             steps: [
               [`Luas Alas = ½ × (${c.top} + ${c.bot}) × ${c.hT} = ${lA} cm²`, `Hitung luas alas trapesium.`],
               [`V = ${lA} × ${c.len} = ${vol.toLocaleString('id-ID')} cm³`, `Kalikan luas alas dengan panjang prisma.`]
@@ -1974,7 +2082,7 @@
     // 4. STATE & PER-PACKAGE STORAGE
     // =========================================================================
     const PACKAGES = generateAllPackages();
-    const STORAGE_KEY = 'sas_matematika_v2_progress';
+    const STORAGE_KEY = 'sas_matematika_v3_progress';
 
     let selectedPkgIdx = 0;
     let selectedMode = 'latihan'; // 'latihan' | 'ujian'
@@ -1990,11 +2098,12 @@
     let secondsElapsed = 0;
 
     let isZoomed = false;
-    let isWbVisible = true;
+    let rightPanelMode = 'scratchpad'; // 'scratchpad' | 'nav'
     let isSvgAnnotating = false;
     let wbSavedData = {};
     let wbHistory = {};
     let typeSavedData = {};
+    let lastWrongQuestions = [];
 
     function loadAllSaved() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
@@ -2039,31 +2148,31 @@
     function updateLobbyUI() {
       const saved = loadAllSaved();
       for (let i = 0; i < 3; i++) {
-        document.getElementById(`lobbyPkg-${i}`).classList.toggle('active', i === selectedPkgIdx);
+        $(`lobbyPkg-${i}`).classList.toggle('active', i === selectedPkgIdx);
         const s = saved[i];
         const ansCount = s ? Object.keys(s.userAnswers || {}).length : 0;
         const tot = s ? s.total : 30;
-        document.getElementById(`pkgProg-${i}`).textContent = `${ansCount}/${tot}`;
+        $(`pkgProg-${i}`).textContent = `${ansCount}/${tot}`;
       }
 
-      document.getElementById('modeBtn-latihan').classList.toggle('active', selectedMode === 'latihan');
-      document.getElementById('modeBtn-ujian').classList.toggle('active', selectedMode === 'ujian');
+      $('modeBtn-latihan').classList.toggle('active', selectedMode === 'latihan');
+      $('modeBtn-ujian').classList.toggle('active', selectedMode === 'ujian');
 
       ['all', 'basic', 'mid', 'hots'].forEach(l => {
-        document.getElementById(`lvl-${l}`).classList.toggle('active', l === selectedLevel);
+        $(`lvl-${l}`).classList.toggle('active', l === selectedLevel);
       });
 
       const matched = filterByLevel(PACKAGES[selectedPkgIdx].questions, selectedLevel);
-      document.getElementById('filterCountInfo').textContent = `${matched.length} soal cocok`;
-      document.getElementById('startBtn').textContent = `🚀 Mulai Mengerjakan (${matched.length} Soal)`;
-      document.getElementById('startBtn').disabled = matched.length === 0;
+      $('filterCountInfo').textContent = `${matched.length} soal cocok`;
+      $('startBtn').textContent = `🚀 Mulai Mengerjakan (${matched.length} Soal)`;
+      $('startBtn').disabled = matched.length === 0;
 
       const pkgSaved = saved[selectedPkgIdx];
-      const bar = document.getElementById('savedProgressBar');
+      const bar = $('savedProgressBar');
       if (pkgSaved && pkgSaved.qIds && pkgSaved.qIds.length > 0) {
         bar.classList.remove('hidden');
         const ansCount = Object.keys(pkgSaved.userAnswers || {}).length;
-        document.getElementById('savedProgText').textContent = `${ansCount}/${pkgSaved.total} terjawab (${pkgSaved.config.mode === 'ujian' ? 'Mode Ujian' : 'Mode Latihan'})`;
+        $('savedProgText').textContent = `${ansCount}/${pkgSaved.total} terjawab (${pkgSaved.config.mode === 'ujian' ? 'Simulasi Ujian' : 'Mode Latihan'})`;
       } else {
         bar.classList.add('hidden');
       }
@@ -2083,9 +2192,9 @@
     function startNewSession(customQuestions = null) {
       config = {
         mode: selectedMode,
-        instant: document.getElementById('optInstant').checked,
-        shuffleQ: document.getElementById('optShuffleQ').checked,
-        shuffleOpt: document.getElementById('optShuffleOpt').checked,
+        instant: $('optInstant').checked,
+        shuffleQ: $('optShuffleQ').checked,
+        shuffleOpt: $('optShuffleOpt').checked,
         level: selectedLevel
       };
 
@@ -2121,9 +2230,7 @@
         if (!orig) return null;
         const order = saved.optOrders && saved.optOrders[i];
         let opts = orig.options.slice();
-        if (order) {
-          opts.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
-        }
+        if (order) opts.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
         return { ...orig, options: opts };
       }).filter(Boolean);
 
@@ -2137,10 +2244,11 @@
     }
 
     function enterQuizView() {
-      document.getElementById('lobbyView').classList.add('hidden');
-      document.getElementById('resultView').classList.add('hidden');
-      document.getElementById('quizView').classList.remove('hidden');
-      updateHeaderInstantUI();
+      $('lobbyView').classList.add('hidden');
+      $('resultView').classList.add('hidden');
+      $('quizView').classList.remove('hidden');
+      $('sbInstantToggle').checked = !!config.instant;
+      setRightPanelMode(rightPanelMode);
       startTimer();
       renderQuestion();
       setTimeout(resizeWbCanvas, 60);
@@ -2148,6 +2256,10 @@
 
     function startTimer() {
       clearInterval(timerInterval);
+      const el = $('timerDisplay');
+      if (config.mode === 'ujian') el.classList.remove('hidden');
+      else el.classList.add('hidden');
+
       updateTimerUI();
       timerInterval = setInterval(() => {
         secondsElapsed++;
@@ -2158,8 +2270,6 @@
             clearInterval(timerInterval);
             finishSession();
           }
-        } else {
-          updateTimerUI();
         }
       }, 1000);
     }
@@ -2171,90 +2281,180 @@
     }
 
     function updateTimerUI() {
-      const el = document.getElementById('timerDisplay');
+      const el = $('timerDisplay');
       if (config.mode === 'ujian') {
         el.textContent = `⏱️ ${formatTime(Math.max(0, secondsRemaining))}`;
         el.classList.toggle('warn', secondsRemaining < 600);
-      } else {
-        el.textContent = `⏱️ ${formatTime(secondsElapsed)}`;
-        el.classList.remove('warn');
       }
     }
 
     function toggleInstantMode() {
-      config.instant = !config.instant;
-      updateHeaderInstantUI();
+      config.instant = $('sbInstantToggle').checked;
       saveCurrentPackageState();
       renderQuestion();
     }
 
-    function updateHeaderInstantUI() {
-      const btn = document.getElementById('headerInstantBtn');
-      const lbl = document.getElementById('headerInstantLabel');
-      btn.className = config.instant ? 'btn-chip success' : 'btn-chip';
-      lbl.textContent = config.instant ? 'Pembahasan: ON' : 'Pembahasan: OFF';
+    // =========================================================================
+    // 6. SIDEBAR & RIGHT PANEL MODE
+    // =========================================================================
+    function openSidebar(scrollToGrid = false) {
+      updateSidebarAndNavUI();
+      $('sidebarBackdrop').classList.add('open');
+      $('sidebarDrawer').classList.add('open');
+      $('sidebarDrawer').setAttribute('aria-hidden', 'false');
+      if (scrollToGrid) {
+        setTimeout(() => {
+          const el = $('sbMobileNavWrap');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    function closeSidebar() {
+      $('sidebarBackdrop').classList.remove('open');
+      $('sidebarDrawer').classList.remove('open');
+      $('sidebarDrawer').setAttribute('aria-hidden', 'true');
+    }
+
+    function setRightPanelMode(mode) {
+      rightPanelMode = mode === 'nav' ? 'nav' : 'scratchpad';
+      const isScratch = rightPanelMode === 'scratchpad';
+
+      $('scratchpadPane').classList.toggle('hidden', !isScratch);
+      $('navPane').classList.toggle('hidden', isScratch);
+      $('rpTabScratch').classList.toggle('active', isScratch);
+      $('rpTabNav').classList.toggle('active', !isScratch);
+      $('headerRpToggleBtn').textContent = isScratch ? '🔢 Daftar Nomor Soal' : '✏️ Papan Coretan';
+
+      if (isScratch) setTimeout(resizeWbCanvas, 40);
+      else updateSidebarAndNavUI();
+    }
+
+    function toggleRightPanelMode() {
+      setRightPanelMode(rightPanelMode === 'scratchpad' ? 'nav' : 'scratchpad');
+    }
+
+    function buildQGridHTML() {
+      return sessionQuestions.map((q, idx) => {
+        const ans = userAnswers[idx];
+        const isRagu = !!raguFlags[idx];
+        let cls = 'q-grid-btn';
+        if (idx === currentQ) cls += ' current';
+        if (isRagu) {
+          cls += ' ragu';
+        } else if (ans !== undefined) {
+          if (config.instant) cls += q.options[ans].isCorrect ? ' correct' : ' wrong';
+          else cls += ' answered';
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQ(${idx})">
+          ${idx + 1}
+          ${isRagu ? '<span class="q-grid-star">★</span>' : ''}
+        </button>`;
+      }).join('');
+    }
+
+    function updateSidebarAndNavUI() {
+      const total = sessionQuestions.length;
+      let ansCount = 0, okCount = 0, noCount = 0, raguCount = 0;
+      sessionQuestions.forEach((q, idx) => {
+        if (raguFlags[idx]) raguCount++;
+        const a = userAnswers[idx];
+        if (a !== undefined) {
+          ansCount++;
+          if (config.instant) {
+            if (q.options[a].isCorrect) okCount++;
+            else noCount++;
+          }
+        }
+      });
+
+      $('sbPkgName').textContent = PACKAGES[selectedPkgIdx].short;
+      $('sbModeText').textContent = config.mode === 'ujian' ? 'Mode Simulasi Ujian (90 Menit)' : 'Mode Latihan (Santai)';
+      $('sbStatAns').textContent = `${ansCount}/${total}`;
+      $('sbStatOk').textContent = config.instant ? okCount : '—';
+      $('sbStatNo').textContent = config.instant ? noCount : '—';
+      $('sbStatRagu').textContent = raguCount;
+
+      $('rpStatAns').textContent = `${ansCount}/${total}`;
+      $('rpStatOk').textContent = config.instant ? okCount : '—';
+      $('rpStatNo').textContent = config.instant ? noCount : '—';
+      $('rpStatRagu').textContent = raguCount;
+
+      const gridHtml = buildQGridHTML();
+      $('desktopQGrid').innerHTML = gridHtml;
+      $('sbMobileQGrid').innerHTML = gridHtml;
+    }
+
+    function reshuffleCurrentSession() {
+      closeSidebar();
+      openConfirmModal('Acak Ulang Soal & Pilihan?', 'Urutan pilihan ganda (dan soal jika aktif) akan diacak ulang dengan Fisher-Yates, dan jawaban sesi ini direset.', () => {
+        $('optShuffleOpt').checked = true;
+        startNewSession();
+      });
     }
 
     // =========================================================================
-    // 6. QUIZ RENDERING & INLINE EXPLANATIONS
+    // 7. QUIZ RENDERING & INTERACTIONS
     // =========================================================================
+    function renderStepsHTML(steps) {
+      return steps.map((st, i) => `
+        <div class="step-row">
+          <div class="step-math"><span class="step-idx">${i + 1}.</span>${sanitizeText(st[0])}</div>
+          <div class="step-desc">${sanitizeText(st[1])}</div>
+        </div>
+      `).join('');
+    }
+
     function renderQuestion() {
       const total = sessionQuestions.length;
       const q = sessionQuestions[currentQ];
       const selected = userAnswers[currentQ];
       const letters = ['A', 'B', 'C', 'D'];
 
-      const answeredCount = Object.keys(userAnswers).length;
-      document.getElementById('headerProgress').textContent = `${answeredCount}/${total}`;
-      document.getElementById('headerQNum').textContent = `${currentQ + 1}/${total}`;
-      document.getElementById('qBadgeNum').textContent = `SOAL ${currentQ + 1}`;
-      document.getElementById('qBadgeCog').textContent = q.cog;
-      document.getElementById('qBadgeTopic').textContent = q.topic;
-      document.getElementById('qBadgePkg').textContent = PACKAGES[selectedPkgIdx].short;
-      document.getElementById('footerQDesk').textContent = `Soal ${currentQ + 1} dari ${total}`;
+      $('headerTitlePill').textContent = `${PACKAGES[selectedPkgIdx].short} • ${currentQ + 1}/${total}`;
+      $('headerMobQNum').textContent = `${currentQ + 1}/${total}`;
+      $('qBadgeNum').textContent = `SOAL ${currentQ + 1}`;
+      $('qBadgeCog').textContent = q.cog;
+      $('qBadgeTopic').textContent = q.topic;
+      $('qBadgePkg').textContent = PACKAGES[selectedPkgIdx].short;
+      $('footerQDesk').textContent = `Soal ${currentQ + 1} dari ${total}`;
 
-      // Ragu-ragu states
       const isRagu = !!raguFlags[currentQ];
-      document.getElementById('desktopRaguIcon').textContent = isRagu ? '★' : '☆';
-      document.getElementById('desktopRaguText').textContent = isRagu ? 'Ragu-ragu ✓' : 'Ragu-ragu';
-      document.getElementById('desktopRaguBtn').className = isRagu ? 'btn-chip desktop-only warn' : 'btn-chip desktop-only';
-      document.getElementById('mobRaguIcon').textContent = isRagu ? '★' : '☆';
-      document.getElementById('mobRaguBtn').classList.toggle('ragu-active', isRagu);
+      $('desktopRaguIcon').textContent = isRagu ? '★' : '☆';
+      $('desktopRaguText').textContent = isRagu ? 'Ragu-ragu ✓' : 'Ragu-ragu';
+      $('desktopRaguBtn').className = isRagu ? 'btn-chip desktop-only warn' : 'btn-chip desktop-only';
+      $('mobRaguIcon').textContent = isRagu ? '★' : '☆';
+      $('mobRaguBtn').classList.toggle('ragu-active', isRagu);
 
-      // Nav buttons
-      document.getElementById('prevBtnDesk').disabled = currentQ === 0;
-      document.getElementById('nextBtnDesk').disabled = currentQ === total - 1;
-      document.getElementById('prevBtnMob').disabled = currentQ === 0;
-      const nextMob = document.getElementById('nextBtnMob');
+      $('prevBtnDesk').disabled = currentQ === 0;
+      $('nextBtnDesk').disabled = currentQ === total - 1;
+      $('prevBtnMob').disabled = currentQ === 0;
+      const nextMob = $('nextBtnMob');
       if (currentQ === total - 1) {
         nextMob.textContent = '✓ Selesai';
         nextMob.className = 'mob-btn finish';
       } else {
-        nextMob.textContent = 'Next →';
+        nextMob.textContent = 'Selanjutnya →';
         nextMob.className = 'mob-btn primary';
       }
 
-      // Question text (sanitized)
-      document.getElementById('questionText').innerHTML = sanitizeText(q.text);
+      $('questionText').innerHTML = sanitizeText(q.text);
 
-      // SVG
-      const svgWrap = document.getElementById('svgWrapper');
+      const svgWrap = $('svgWrapper');
       if (q.svg) {
         svgWrap.classList.remove('hidden');
-        document.getElementById('svgContent').innerHTML = q.svg;
+        $('svgContent').innerHTML = q.svg;
         resetSvgAnnotate();
       } else {
         svgWrap.classList.add('hidden');
       }
 
-      // Hint (Always available)
-      document.getElementById('hintBox').classList.add('hidden');
-      document.getElementById('hintBtnText').textContent = 'Buka Petunjuk (Rumus)';
-      document.getElementById('hintContent').innerHTML = sanitizeText(q.hint);
+      $('hintBox').classList.add('hidden');
+      $('hintBtnText').textContent = 'Buka Petunjuk (Rumus)';
+      $('hintContent').innerHTML = sanitizeText(q.hint);
 
-      // Options with Inline Explanations directly inside each card when Pembahasan ON & answered
       const showExp = config.instant && selected !== undefined;
-      document.getElementById('optionsContainer').innerHTML = q.options.map((opt, idx) => {
+      $('optionsContainer').innerHTML = q.options.map((opt, idx) => {
         let cls = 'opt-btn';
         let tagHtml = '';
         if (selected !== undefined) {
@@ -2264,16 +2464,16 @@
               tagHtml = `<span class="opt-tag tag-ok">✓ BENAR</span>`;
             } else if (idx === selected) {
               cls += ' wrong';
-              tagHtml = `<span class="opt-tag tag-no">✕ PILIHANMU</span>`;
+              tagHtml = `<span class="opt-tag tag-no">✕ SALAH</span>`;
             } else {
-              cls += ' dimmed';
-              tagHtml = `<span class="opt-tag tag-decoy">SALAH</span>`;
+              cls += ' decoy-shown';
+              tagHtml = `<span class="opt-tag tag-decoy">PENGECOH</span>`;
             }
           } else {
             if (idx === selected) cls += ' selected';
           }
         }
-        return `<button class="${cls}" id="optCard-${idx}" ${showExp ? 'disabled' : ''} onclick="selectOption(${idx})">
+        return `<button type="button" class="${cls}" id="optCard-${idx}" ${showExp ? 'disabled' : ''} onclick="selectOption(${idx})">
           <div class="opt-top">
             <div class="opt-main">
               <span class="opt-letter">${letters[idx]}</span>
@@ -2285,27 +2485,17 @@
         </button>`;
       }).join('');
 
-      // 2-Column Steps Panel
-      const stepsPanel = document.getElementById('stepsPanel');
+      const stepsPanel = $('stepsPanel');
       if (showExp) {
         stepsPanel.classList.remove('hidden');
-        document.getElementById('stepsContainer').innerHTML = renderStepsHTML(q.steps);
+        $('stepsContainer').innerHTML = renderStepsHTML(q.steps);
       } else {
         stepsPanel.classList.add('hidden');
       }
 
-      // Desktop Scratchpad sync
-      document.getElementById('typeArea').value = typeSavedData[currentQ] || '';
+      $('typeArea').value = typeSavedData[currentQ] || '';
       loadCurrentWb();
-    }
-
-    function renderStepsHTML(steps) {
-      return steps.map((st, i) => `
-        <div class="step-row">
-          <div class="step-math"><span class="step-idx">${i + 1}.</span>${sanitizeText(st[0])}</div>
-          <div class="step-desc">${sanitizeText(st[1])}</div>
-        </div>
-      `).join('');
+      updateSidebarAndNavUI();
     }
 
     function selectOption(idx) {
@@ -2313,13 +2503,11 @@
       saveCurrentPackageState();
       renderQuestion();
 
-      // Mobile Auto-Scroll (<= 1024px) to the CORRECT option card when Pembahasan is ON
+      // Mobile Auto-Scroll (<= 1024px) to CORRECT option card when Pembahasan ON
       if (window.innerWidth <= 1024 && config.instant) {
         setTimeout(() => {
           const correctEl = document.querySelector('#optionsContainer .opt-btn.correct');
-          if (correctEl) {
-            correctEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
+          if (correctEl) correctEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 80);
       }
     }
@@ -2331,9 +2519,9 @@
     }
 
     function toggleHint() {
-      const box = document.getElementById('hintBox');
+      const box = $('hintBox');
       const hidden = box.classList.toggle('hidden');
-      document.getElementById('hintBtnText').textContent = hidden ? 'Buka Petunjuk (Rumus)' : 'Sembunyikan Petunjuk';
+      $('hintBtnText').textContent = hidden ? 'Buka Petunjuk (Rumus)' : 'Sembunyikan Petunjuk';
     }
 
     function toggleRagu() {
@@ -2367,70 +2555,48 @@
       else nextQuestion();
     }
 
-    function scrollToQuestionTop() {
-      if (window.innerWidth <= 1024) {
-        const card = document.getElementById('questionCard');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        document.getElementById('leftPanel').scrollTop = 0;
-      }
-    }
-
-    // =========================================================================
-    // 7. MODALS (DAFTAR SOAL & KONFIRMASI)
-    // =========================================================================
-    function openQListModal() {
-      document.getElementById('qListTitle').textContent = `Daftar Soal — ${PACKAGES[selectedPkgIdx].short}`;
-      document.getElementById('qListGrid').innerHTML = sessionQuestions.map((q, idx) => {
-        const ans = userAnswers[idx];
-        const isRagu = !!raguFlags[idx];
-        let cls = 'q-grid-btn';
-        if (idx === currentQ) cls += ' current';
-        if (isRagu) {
-          cls += ' ragu';
-        } else if (ans !== undefined) {
-          if (config.instant) cls += q.options[ans].isCorrect ? ' correct' : ' wrong';
-          else cls += ' answered';
-        }
-        return `<button class="${cls}" onclick="jumpToQ(${idx})">
-          ${idx + 1}
-          ${isRagu ? '<span class="q-grid-star">★</span>' : ''}
-        </button>`;
-      }).join('');
-      document.getElementById('qListModal').classList.remove('hidden');
-    }
-
-    function closeQListModal() { document.getElementById('qListModal').classList.add('hidden'); }
     function jumpToQ(idx) {
       saveCurrentWb();
       currentQ = idx;
       saveCurrentPackageState();
-      closeQListModal();
+      closeSidebar();
       renderQuestion();
-      // Mobile Auto-Scroll (<= 1024px) smooth to top of question card
       setTimeout(scrollToQuestionTop, 60);
     }
 
+    function scrollToQuestionTop() {
+      if (window.innerWidth <= 1024) {
+        const card = $('questionCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        $('leftPanel').scrollTop = 0;
+      }
+    }
+
+    // =========================================================================
+    // 8. SAFE CONFIRM MODAL & EVALUATION PAGE
+    // =========================================================================
     let confirmAction = null;
     function openConfirmModal(title, msg, onOk) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMsg').textContent = msg;
+      $('confirmTitle').textContent = title;
+      $('confirmMsg').textContent = msg;
       confirmAction = onOk;
-      document.getElementById('confirmOkBtn').onclick = () => {
+      $('confirmOkBtn').onclick = () => {
         closeConfirmModal();
         if (confirmAction) confirmAction();
       };
-      document.getElementById('confirmModal').classList.remove('hidden');
+      $('confirmModal').classList.add('open');
     }
-    function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+    function closeConfirmModal() { $('confirmModal').classList.remove('open'); }
 
     function saveAndExitToLobby() {
+      closeSidebar();
       saveCurrentWb();
       saveCurrentPackageState();
       clearInterval(timerInterval);
-      document.getElementById('quizView').classList.add('hidden');
-      document.getElementById('resultView').classList.add('hidden');
-      document.getElementById('lobbyView').classList.remove('hidden');
+      $('quizView').classList.add('hidden');
+      $('resultView').classList.add('hidden');
+      $('lobbyView').classList.remove('hidden');
       updateLobbyUI();
       window.scrollTo(0, 0);
     }
@@ -2439,20 +2605,15 @@
       const total = sessionQuestions.length;
       const answeredCount = Object.keys(userAnswers).length;
       const msg = answeredCount < total
-        ? `Kamu baru menjawab ${answeredCount} dari ${total} soal. Yakin ingin mengumpulkan dan melihat hasil serta pembahasan lengkap?`
+        ? `Kamu baru menjawab ${answeredCount} dari ${total} soal. Yakin ingin mengumpulkan dan melihat evaluasi akhir?`
         : `Semua ${total} soal sudah terjawab! Siap mengumpulkan dan melihat evaluasi akhir?`;
-      openConfirmModal('Selesai & Kumpulkan?', msg, finishSession);
+      openConfirmModal('Selesai & Lihat Hasil?', msg, finishSession);
     }
-
-    // =========================================================================
-    // 8. EVALUATION & REVIEW PAGE
-    // =========================================================================
-    let lastWrongQuestions = [];
 
     function finishSession() {
       clearInterval(timerInterval);
-      document.getElementById('quizView').classList.add('hidden');
-      document.getElementById('resultView').classList.remove('hidden');
+      $('quizView').classList.add('hidden');
+      $('resultView').classList.remove('hidden');
 
       const total = sessionQuestions.length;
       let benar = 0, salah = 0, kosong = 0;
@@ -2479,30 +2640,29 @@
       });
 
       const score = total ? Math.round((benar / total) * 100) : 0;
-      document.getElementById('resScore').textContent = score;
-      document.getElementById('resBenar').textContent = benar;
-      document.getElementById('resSalah').textContent = salah;
-      document.getElementById('resKosong').textContent = kosong;
-      document.getElementById('resTime').textContent = formatTime(secondsElapsed);
-      document.getElementById('resSub').textContent = `${PACKAGES[selectedPkgIdx].name} • ${config.mode === 'ujian' ? 'Mode Simulasi Ujian (90 Menit)' : 'Mode Latihan'}`;
+      $('resScore').textContent = score;
+      $('resBenar').textContent = benar;
+      $('resSalah').textContent = salah;
+      $('resKosong').textContent = kosong;
+      $('resTime').textContent = formatTime(secondsElapsed);
+      $('resSub').textContent = `${PACKAGES[selectedPkgIdx].name} • ${config.mode === 'ujian' ? 'Mode Simulasi Ujian (90 Menit)' : 'Mode Latihan'}`;
 
-      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const retryWrongBtn = $('retryWrongBtn');
       if (lastWrongQuestions.length > 0) {
         retryWrongBtn.classList.remove('hidden');
-        document.getElementById('wrongCountLbl').textContent = lastWrongQuestions.length;
+        $('wrongCountLbl').textContent = lastWrongQuestions.length;
       } else {
         retryWrongBtn.classList.add('hidden');
       }
 
-      document.getElementById('resTopicBars').innerHTML = Object.entries(topics)
+      $('resTopicBars').innerHTML = Object.entries(topics)
         .filter(([, st]) => st.total > 0)
         .map(([name, st]) => {
           const pct = Math.round((st.ok / st.total) * 100);
-          return `
-            <div class="topic-row">
-              <div class="topic-row-head"><span>${name}</span><span>${st.ok}/${st.total} (${pct}%)</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
-            </div>`;
+          return `<div class="topic-row">
+            <div class="topic-row-head"><span>${name}</span><span>${st.ok}/${st.total} (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          </div>`;
         }).join('');
 
       renderReviewList('all');
@@ -2511,7 +2671,8 @@
 
     function renderReviewList(filter) {
       ['all', 'wrong', 'ragu'].forEach(f => {
-        document.getElementById(`flt-${f}`).classList.toggle('active', f === filter);
+        const el = $(`flt-${f}`);
+        if (el) el.classList.toggle('active', f === filter);
       });
       const letters = ['A', 'B', 'C', 'D'];
       const filtered = sessionQuestions
@@ -2523,7 +2684,7 @@
           return true;
         });
 
-      const listEl = document.getElementById('reviewList');
+      const listEl = $('reviewList');
       if (filtered.length === 0) {
         listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px;">Tidak ada soal pada filter ini.</div>`;
         return;
@@ -2538,9 +2699,10 @@
 
         const optsHtml = q.options.map((opt, oIdx) => {
           let cls = 'opt-btn';
-          let tag = `<span class="opt-tag tag-decoy">SALAH</span>`;
+          let tag = `<span class="opt-tag tag-decoy">PENGECOH</span>`;
           if (opt.isCorrect) { cls += ' correct'; tag = `<span class="opt-tag tag-ok">✓ BENAR</span>`; }
-          else if (oIdx === ans) { cls += ' wrong'; tag = `<span class="opt-tag tag-no">✕ PILIHANMU</span>`; }
+          else if (oIdx === ans) { cls += ' wrong'; tag = `<span class="opt-tag tag-no">✕ SALAH</span>`; }
+          else { cls += ' decoy-shown'; }
           return `<div class="${cls}" style="cursor:default;">
             <div class="opt-top">
               <div class="opt-main">
@@ -2553,25 +2715,24 @@
           </div>`;
         }).join('');
 
-        return `
-          <div class="review-card">
-            <div class="meta-row">
-              <div class="badges">
-                <span class="badge badge-num">SOAL ${idx + 1}</span>
-                <span class="badge badge-cog">${q.cog}</span>
-                <span class="badge badge-topic">${q.topic}</span>
-                ${statusTag}
-                ${raguFlags[idx] ? '<span style="color:#fbbf24; font-size:0.85rem;">★ Ragu</span>' : ''}
-              </div>
+        return `<div class="review-card">
+          <div class="meta-row">
+            <div class="badges">
+              <span class="badge badge-num">SOAL ${idx + 1}</span>
+              <span class="badge badge-cog">${q.cog}</span>
+              <span class="badge badge-topic">${q.topic}</span>
+              ${statusTag}
+              ${raguFlags[idx] ? '<span style="color:#fbbf24; font-size:0.85rem;">★ Ragu</span>' : ''}
             </div>
-            <div class="q-text" style="font-size:0.96rem;">${sanitizeText(q.text)}</div>
-            ${q.svg ? `<div class="svg-stage">${q.svg}</div>` : ''}
-            <div class="opts-list">${optsHtml}</div>
-            <div class="panel-box">
-              <div class="panel-box-head"><span>📝 Langkah Penyelesaian (2 Kolom Menurun)</span></div>
-              <div>${renderStepsHTML(q.steps)}</div>
-            </div>
-          </div>`;
+          </div>
+          <div class="q-text" style="font-size:0.96rem;">${sanitizeText(q.text)}</div>
+          ${q.svg ? `<div class="svg-stage">${q.svg}</div>` : ''}
+          <div class="opts-list">${optsHtml}</div>
+          <div class="panel-box">
+            <div class="panel-box-head"><span>📝 Langkah Penyelesaian (2 Kolom Menurun)</span></div>
+            <div>${renderStepsHTML(q.steps)}</div>
+          </div>
+        </div>`;
       }).join('');
     }
 
@@ -2581,15 +2742,15 @@
     }
 
     function reshuffleAndRestart() {
-      document.getElementById('optShuffleOpt').checked = true;
+      $('optShuffleOpt').checked = true;
       startNewSession();
     }
 
     function backToLobby() {
       clearInterval(timerInterval);
-      document.getElementById('quizView').classList.add('hidden');
-      document.getElementById('resultView').classList.add('hidden');
-      document.getElementById('lobbyView').classList.remove('hidden');
+      $('quizView').classList.add('hidden');
+      $('resultView').classList.add('hidden');
+      $('lobbyView').classList.remove('hidden');
       updateLobbyUI();
       window.scrollTo(0, 0);
     }
@@ -2599,33 +2760,33 @@
     // =========================================================================
     function toggleZoom() {
       isZoomed = !isZoomed;
-      document.getElementById('leftPanel').classList.toggle('zoom-large', isZoomed);
-      document.getElementById('zoomLabel').textContent = isZoomed ? 'Besar' : 'Normal';
+      $('leftPanel').classList.toggle('zoom-large', isZoomed);
+      $('sbZoomLabel').textContent = isZoomed ? 'Besar' : 'Normal';
     }
 
-    function toggleScratchpad() {
-      isWbVisible = !isWbVisible;
-      const rp = document.getElementById('rightPanel');
-      rp.style.display = isWbVisible ? '' : 'none';
-      document.getElementById('toggleWbLabel').textContent = isWbVisible ? 'Tutup Coretan' : 'Buka Coretan';
-      if (isWbVisible) setTimeout(resizeWbCanvas, 50);
-    }
+    let svgCanvas, svgCtx, svgDrawing = false;
+    let wbCanvas, wbCtx, wbColor = '#f8fafc', wbTool = 'pen', wbDrawing = false;
+    let calcExpr = '';
 
-    const svgCanvas = document.getElementById('svgCanvas');
-    const svgCtx = svgCanvas.getContext('2d');
-    let svgDrawing = false;
+    function getPos(canvas, e) {
+      const r = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    }
 
     function resetSvgAnnotate() {
+      if (!svgCanvas) return;
       isSvgAnnotating = false;
       svgCanvas.classList.add('pointer-none');
-      document.getElementById('svgAnnotateLabel').textContent = 'Coret di Atas Gambar';
-      document.getElementById('svgClearBtn').classList.add('hidden');
+      $('svgAnnotateLabel').textContent = 'Coret di Atas Gambar';
+      $('svgClearBtn').classList.add('hidden');
       resizeSvgCanvas();
       svgCtx.clearRect(0, 0, svgCanvas.width, svgCanvas.height);
     }
     function resizeSvgCanvas() {
-      const st = document.getElementById('svgStage');
-      if (!st || st.clientWidth === 0) return;
+      const st = $('svgStage');
+      if (!st || !svgCanvas || st.clientWidth === 0) return;
       svgCanvas.width = st.clientWidth;
       svgCanvas.height = st.clientHeight;
     }
@@ -2635,52 +2796,26 @@
         resizeSvgCanvas();
         svgCanvas.classList.remove('pointer-none');
         svgCanvas.style.cursor = 'crosshair';
-        document.getElementById('svgAnnotateLabel').textContent = 'Selesai Coret';
-        document.getElementById('svgClearBtn').classList.remove('hidden');
+        $('svgAnnotateLabel').textContent = 'Selesai Coret';
+        $('svgClearBtn').classList.remove('hidden');
       } else {
         svgCanvas.classList.add('pointer-none');
-        document.getElementById('svgAnnotateLabel').textContent = 'Coret di Atas Gambar';
+        $('svgAnnotateLabel').textContent = 'Coret di Atas Gambar';
       }
     }
-    function clearSvgAnnotate() { svgCtx.clearRect(0, 0, svgCanvas.width, svgCanvas.height); }
-
-    function getPos(canvas, e) {
-      const r = canvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: cx - r.left, y: cy - r.top };
-    }
-    ['mousedown', 'touchstart'].forEach(ev => svgCanvas.addEventListener(ev, e => {
-      if (!isSvgAnnotating) return;
-      e.preventDefault(); svgDrawing = true;
-      const p = getPos(svgCanvas, e);
-      svgCtx.beginPath(); svgCtx.moveTo(p.x, p.y);
-    }, { passive: false }));
-    ['mousemove', 'touchmove'].forEach(ev => svgCanvas.addEventListener(ev, e => {
-      if (!svgDrawing) return;
-      e.preventDefault();
-      const p = getPos(svgCanvas, e);
-      svgCtx.strokeStyle = '#facc15'; svgCtx.lineWidth = 2.6; svgCtx.lineCap = 'round';
-      svgCtx.lineTo(p.x, p.y); svgCtx.stroke();
-    }, { passive: false }));
-    ['mouseup', 'mouseleave', 'touchend'].forEach(ev => svgCanvas.addEventListener(ev, () => svgDrawing = false));
-
-    // Whiteboard
-    const wbCanvas = document.getElementById('wbCanvas');
-    const wbCtx = wbCanvas.getContext('2d');
-    let wbColor = '#f8fafc', wbTool = 'pen', wbDrawing = false;
+    function clearSvgAnnotate() { if (svgCtx) svgCtx.clearRect(0, 0, svgCanvas.width, svgCanvas.height); }
 
     function switchScratchTab(tab) {
       const isWb = tab === 'whiteboard';
-      document.getElementById('wbContainer').classList.toggle('hidden', !isWb);
-      document.getElementById('typeContainer').classList.toggle('hidden', isWb);
-      document.getElementById('tabWbBtn').classList.toggle('active', isWb);
-      document.getElementById('tabTypeBtn').classList.toggle('active', !isWb);
+      $('wbContainer').classList.toggle('hidden', !isWb);
+      $('typeContainer').classList.toggle('hidden', isWb);
+      $('tabWbBtn').classList.toggle('active', isWb);
+      $('tabTypeBtn').classList.toggle('active', !isWb);
       if (isWb) setTimeout(resizeWbCanvas, 40);
     }
     function resizeWbCanvas() {
-      const wrap = document.getElementById('wbCanvasWrap');
-      if (!wrap || wrap.clientWidth === 0) return;
+      const wrap = $('wbCanvasWrap');
+      if (!wrap || !wbCanvas || wrap.clientWidth === 0) return;
       wbCanvas.width = wrap.clientWidth;
       wbCanvas.height = wrap.clientHeight;
       loadCurrentWb();
@@ -2691,9 +2826,10 @@
       img.src = url;
     }
     function saveCurrentWb() {
-      if (wbCanvas.width > 0 && wbCanvas.height > 0) wbSavedData[currentQ] = wbCanvas.toDataURL();
+      if (wbCanvas && wbCanvas.width > 0 && wbCanvas.height > 0) wbSavedData[currentQ] = wbCanvas.toDataURL();
     }
     function loadCurrentWb() {
+      if (!wbCtx) return;
       wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
       if (wbSavedData[currentQ]) drawUrlToWb(wbSavedData[currentQ]);
     }
@@ -2708,8 +2844,8 @@
     }
     function setWbTool(t) {
       wbTool = t;
-      document.getElementById('toolPen').classList.toggle('primary', t === 'pen');
-      document.getElementById('toolEraser').classList.toggle('primary', t === 'eraser');
+      $('toolPen').classList.toggle('primary', t === 'pen');
+      $('toolEraser').classList.toggle('primary', t === 'eraser');
     }
     function undoWb() {
       const h = wbHistory[currentQ];
@@ -2717,91 +2853,126 @@
         const prev = h.pop();
         wbSavedData[currentQ] = prev;
         drawUrlToWb(prev);
-      } else {
+      } else if (wbCtx) {
         wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
         delete wbSavedData[currentQ];
       }
     }
     function clearWb() {
+      if (!wbCtx) return;
       pushWbHistory();
       wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
       wbSavedData[currentQ] = wbCanvas.toDataURL();
     }
 
-    ['mousedown', 'touchstart'].forEach(ev => wbCanvas.addEventListener(ev, e => {
-      e.preventDefault(); pushWbHistory(); wbDrawing = true;
-      const p = getPos(wbCanvas, e);
-      wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y);
-    }, { passive: false }));
-    ['mousemove', 'touchmove'].forEach(ev => wbCanvas.addEventListener(ev, e => {
-      if (!wbDrawing) return;
-      e.preventDefault();
-      const p = getPos(wbCanvas, e);
-      wbCtx.lineCap = 'round';
-      if (wbTool === 'eraser') {
-        wbCtx.globalCompositeOperation = 'destination-out';
-        wbCtx.lineWidth = 18;
-        wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
-        wbCtx.globalCompositeOperation = 'source-over';
-      } else {
-        wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = 3;
-        wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
-      }
-    }, { passive: false }));
-    ['mouseup', 'mouseleave', 'touchend'].forEach(ev => wbCanvas.addEventListener(ev, () => {
-      if (wbDrawing) { wbDrawing = false; saveCurrentWb(); }
-    }));
-
-    // Typing Symbols
-    const SYMS = ['+','−','×','÷','=','²','³','√','π','°','⇒','(',')','/','x','y'];
-    document.getElementById('mathSymbolBar').innerHTML = SYMS.map(s => `<button class="sym-btn" onclick="insSym('${s}')">${s}</button>`).join('');
     function insSym(s) {
-      const ta = document.getElementById('typeArea');
+      const ta = $('typeArea');
       const st = ta.selectionStart, en = ta.selectionEnd;
       ta.value = ta.value.slice(0, st) + s + ta.value.slice(en);
       ta.focus(); ta.selectionStart = ta.selectionEnd = st + s.length;
       saveTypingNote();
     }
-    function saveTypingNote() { typeSavedData[currentQ] = document.getElementById('typeArea').value; }
-    function clearTypingNote() { document.getElementById('typeArea').value = ''; typeSavedData[currentQ] = ''; }
+    function saveTypingNote() { typeSavedData[currentQ] = $('typeArea').value; }
+    function clearTypingNote() { $('typeArea').value = ''; typeSavedData[currentQ] = ''; }
 
-    // Mini Calculator
-    let calcExpr = '';
     function toggleCalculator() {
-      const body = document.getElementById('calcBody');
+      const body = $('calcBody');
       const hidden = body.classList.toggle('hidden');
-      document.getElementById('calcToggleIcon').textContent = hidden ? '▲ Buka' : '▼ Tutup';
+      $('calcToggleIcon').textContent = hidden ? '▲ Buka' : '▼ Tutup';
       setTimeout(resizeWbCanvas, 50);
     }
-    function calcInput(v) { calcExpr += v; document.getElementById('calcDisplay').value = calcExpr || '0'; }
-    function calcClear() { calcExpr = ''; document.getElementById('calcDisplay').value = '0'; }
-    function calcBack() { calcExpr = calcExpr.slice(0, -1); document.getElementById('calcDisplay').value = calcExpr || '0'; }
+    function calcInput(v) { calcExpr += v; $('calcDisplay').value = calcExpr || '0'; }
+    function calcClear() { calcExpr = ''; $('calcDisplay').value = '0'; }
+    function calcBack() { calcExpr = calcExpr.slice(0, -1); $('calcDisplay').value = calcExpr || '0'; }
     function calcFunc(fn) {
       try {
         const v = Function('"use strict";return (' + (calcExpr || '0') + ')')();
         const r = fn === 'sq' ? v * v : Math.sqrt(v);
         calcExpr = String(+r.toFixed(4));
-        document.getElementById('calcDisplay').value = calcExpr;
-      } catch { calcExpr = ''; document.getElementById('calcDisplay').value = 'Error'; }
+        $('calcDisplay').value = calcExpr;
+      } catch { calcExpr = ''; $('calcDisplay').value = 'Error'; }
     }
     function calcEval() {
       if (!calcExpr) return;
       try {
         const r = Function('"use strict";return (' + calcExpr + ')')();
         calcExpr = String(+Number(r).toFixed(4));
-        document.getElementById('calcDisplay').value = calcExpr;
-      } catch { calcExpr = ''; document.getElementById('calcDisplay').value = 'Error'; }
+        $('calcDisplay').value = calcExpr;
+      } catch { calcExpr = ''; $('calcDisplay').value = 'Error'; }
     }
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 1024 && !document.getElementById('quizView').classList.contains('hidden')) {
-        resizeWbCanvas();
-        if (isSvgAnnotating) resizeSvgCanvas();
-      }
-    });
+    // =========================================================================
+    // 10. SAFE DOMContentLoaded INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      svgCanvas = $('svgCanvas');
+      svgCtx = svgCanvas.getContext('2d');
+      wbCanvas = $('wbCanvas');
+      wbCtx = wbCanvas.getContext('2d');
 
-    // Init Lobby on load
-    updateLobbyUI();
+      // SVG Annotation Events
+      ['mousedown', 'touchstart'].forEach(ev => svgCanvas.addEventListener(ev, e => {
+        if (!isSvgAnnotating) return;
+        e.preventDefault(); svgDrawing = true;
+        const p = getPos(svgCanvas, e);
+        svgCtx.beginPath(); svgCtx.moveTo(p.x, p.y);
+      }, { passive: false }));
+      ['mousemove', 'touchmove'].forEach(ev => svgCanvas.addEventListener(ev, e => {
+        if (!svgDrawing) return;
+        e.preventDefault();
+        const p = getPos(svgCanvas, e);
+        svgCtx.strokeStyle = '#facc15'; svgCtx.lineWidth = 2.6; svgCtx.lineCap = 'round';
+        svgCtx.lineTo(p.x, p.y); svgCtx.stroke();
+      }, { passive: false }));
+      ['mouseup', 'mouseleave', 'touchend'].forEach(ev => svgCanvas.addEventListener(ev, () => svgDrawing = false));
+
+      // Whiteboard Events
+      ['mousedown', 'touchstart'].forEach(ev => wbCanvas.addEventListener(ev, e => {
+        e.preventDefault(); pushWbHistory(); wbDrawing = true;
+        const p = getPos(wbCanvas, e);
+        wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y);
+      }, { passive: false }));
+      ['mousemove', 'touchmove'].forEach(ev => wbCanvas.addEventListener(ev, e => {
+        if (!wbDrawing) return;
+        e.preventDefault();
+        const p = getPos(wbCanvas, e);
+        wbCtx.lineCap = 'round';
+        if (wbTool === 'eraser') {
+          wbCtx.globalCompositeOperation = 'destination-out';
+          wbCtx.lineWidth = 18;
+          wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
+          wbCtx.globalCompositeOperation = 'source-over';
+        } else {
+          wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = 3;
+          wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
+        }
+      }, { passive: false }));
+      ['mouseup', 'mouseleave', 'touchend'].forEach(ev => wbCanvas.addEventListener(ev, () => {
+        if (wbDrawing) { wbDrawing = false; saveCurrentWb(); }
+      }));
+
+      // Math Symbol Bar
+      const SYMS = ['+','−','×','÷','=','²','³','√','π','°','⇒','(',')','/','x','y'];
+      $('mathSymbolBar').innerHTML = SYMS.map(s => `<button type="button" class="sym-btn" onclick="insSym('${s}')">${s}</button>`).join('');
+
+      // Escape key closes sidebar & modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSidebar();
+          closeConfirmModal();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024 && !$('quizView').classList.contains('hidden')) {
+          resizeWbCanvas();
+          if (isSvgAnnotating) resizeSvgCanvas();
+        }
+      });
+
+      // Init Lobby
+      updateLobbyUI();
+    });
   </script>
 </body>
 </html>
