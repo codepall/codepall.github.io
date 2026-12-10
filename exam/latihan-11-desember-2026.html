@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Latihan &amp; Simulasi Ujian — PJOK &amp; Bahasa Indonesia</title>
+<style>
+  /* =========================================================
+     1. DESIGN TOKENS — AUTO LIGHT / DARK MODE (NO TOGGLE)
+     ========================================================= */
+  :root {
+    color-scheme: light dark;
+    --bg-grad: linear-gradient(135deg, #e7eef9 0%, #dce7f8 48%, #eef2ff 100%);
+    --orb-1: rgba(59, 130, 246, 0.22);
+    --orb-2: rgba(14, 165, 233, 0.20);
+    --orb-3: rgba(99, 102, 241, 0.16);
+
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-bg-strong: rgba(255, 255, 255, 0.80);
+    --glass-bg-soft: rgba(255, 255, 255, 0.44);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-border-subtle: rgba(15, 23, 42, 0.10);
+    --glass-shadow: 0 18px 42px rgba(30, 58, 138, 0.10), 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-border: rgba(37, 99, 235, 0.38);
+
+    --ok: #059669;
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --ok-border: rgba(5, 150, 105, 0.44);
+
+    --err: #dc2626;
+    --err-bg: rgba(239, 68, 68, 0.12);
+    --err-border: rgba(220, 38, 38, 0.42);
+
+    --warn: #d97706;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: rgba(217, 119, 6, 0.45);
+
+    --svg-bg: rgba(255, 255, 255, 0.68);
+    --svg-stroke: #1e293b;
+    --svg-muted: #64748b;
+    --svg-grid: rgba(15, 23, 42, 0.14);
+    --svg-accent: #2563eb;
+    --svg-accent-2: #059669;
+    --svg-accent-3: #d97706;
+    --svg-accent-4: #7c3aed;
+
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 9px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-grad: linear-gradient(135deg, #0b1120 0%, #111c33 52%, #0f172a 100%);
+      --orb-1: rgba(59, 130, 246, 0.22);
+      --orb-2: rgba(20, 184, 166, 0.16);
+      --orb-3: rgba(129, 140, 248, 0.18);
+
+      --glass-bg: rgba(20, 30, 52, 0.64);
+      --glass-bg-strong: rgba(24, 36, 62, 0.84);
+      --glass-bg-soft: rgba(15, 23, 42, 0.50);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-subtle: rgba(255, 255, 255, 0.10);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.46), 0 2px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.48);
+
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-border: rgba(52, 211, 153, 0.48);
+
+      --err: #f87171;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --err-border: rgba(248, 113, 113, 0.48);
+
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.20);
+      --warn-border: rgba(251, 191, 36, 0.50);
+
+      --svg-bg: rgba(15, 23, 42, 0.58);
+      --svg-stroke: #e2e8f0;
+      --svg-muted: #94a3b8;
+      --svg-grid: rgba(255, 255, 255, 0.14);
+      --svg-accent: #60a5fa;
+      --svg-accent-2: #34d399;
+      --svg-accent-3: #fbbf24;
+      --svg-accent-4: #a78bfa;
+    }
+  }
+
+  /* =========================================================
+     2. RESET & BASE LAYER
+     ========================================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Isolated non-interactive background mesh */
+  .bg-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(74px);
+    opacity: 0.9;
+    pointer-events: none;
+    animation: floatOrb 20s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 42vw; height: 42vw; max-width: 520px; max-height: 520px; background: var(--orb-1); top: -10%; left: -8%; }
+  .orb-2 { width: 38vw; height: 38vw; max-width: 460px; max-height: 460px; background: var(--orb-2); bottom: -12%; right: -6%; animation-delay: -7s; }
+  .orb-3 { width: 30vw; height: 30vw; max-width: 360px; max-height: 360px; background: var(--orb-3); top: 36%; left: 50%; animation-delay: -13s; }
+  @keyframes floatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(22px, -20px, 0) scale(1.06); }
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-xl);
+  }
+  .glass-soft {
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--glass-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  button, select {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* =========================================================
+     3. LOBBY VIEW (UNIFIED CARD)
+     ========================================================= */
+  #lobbyView {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 14px;
+  }
+  .lobby-card {
+    width: 100%;
+    max-width: 780px;
+    padding: 30px 28px;
+  }
+  .lobby-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .lobby-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .lobby-title {
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .lobby-desc {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .sec-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-soft);
+    margin: 18px 0 9px;
+  }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .choice-card {
+    text-align: left;
+    padding: 15px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg-soft);
+    border: 1.5px solid var(--glass-border-subtle);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .choice-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+  .choice-card.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+  }
+  .choice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+  .choice-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .choice-sub {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.44;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .setting-item {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-soft);
+    border: 1px solid var(--glass-border-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .setting-lbl {
+    font-size: 0.80rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .toggle-btn {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.16s ease;
+  }
+  .toggle-btn.on {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+  .toggle-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-soft);
+    flex-shrink: 0;
+  }
+  .toggle-btn.on .toggle-dot {
+    background: var(--ok);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+  }
+  .level-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+    font-size: 0.84rem;
+    font-weight: 600;
+    outline: none;
+  }
+  .level-select:focus { border-color: var(--accent); }
+
+  .lobby-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .btn-start {
+    width: 100%;
+    padding: 14px 22px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.30);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  }
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(37, 99, 235, 0.38);
+    filter: brightness(1.04);
+  }
+  .btn-start .arrow-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .btn-start:hover .arrow-icon { transform: translateX(4px); }
+  .lobby-note {
+    font-size: 0.80rem;
+    color: var(--text-soft);
+    text-align: center;
+  }
+
+  /* =========================================================
+     4. EXAM VIEW — THIN FLOATING HEADER & RESPONSIVE 2-COL GRID
+     ========================================================= */
+  #examView {
+    padding: 10px 14px 40px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Thin, anti-collision floating header */
+  .exam-header {
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    padding: 6px 12px;
+    min-height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .hdr-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .hdr-subj {
+    font-size: 0.86rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hdr-mode {
+    font-size: 0.70rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hdr-btn {
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .hdr-btn:hover { border-color: var(--accent-border); }
+  .hdr-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-subtle);
+    font-size: 0.76rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .hdr-timer {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .hdr-timer.urgent {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err);
+  }
+  .hdr-exp {
+    border-radius: 999px;
+  }
+  .hdr-exp.on {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+  .hdr-finish {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  /* Desktop 2-column layout (>1024px) */
+  .exam-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Question Card */
+  .q-card {
+    padding: 24px 24px 22px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .badge-muted {
+    background: var(--glass-bg-strong);
+    color: var(--text-muted);
+    border-color: var(--glass-border-subtle);
+  }
+
+  .passage-box {
+    padding: 15px 17px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .passage-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .passage-body {
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--text-main);
+  }
+
+  .svg-box {
+    margin-bottom: 16px;
+    padding: 13px;
+    border-radius: var(--radius-md);
+    background: var(--svg-bg);
+    border: 1px solid var(--glass-border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .svg-box svg {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    display: block;
+  }
+  .svg-cap {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .q-text {
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.62;
+    margin-bottom: 18px;
+  }
+
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--glass-border-subtle);
+    background: var(--glass-bg-soft);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt-btn:hover { border-color: var(--accent-border); background: var(--glass-bg-strong); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); }
+  .opt-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .opt-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.83rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected .opt-key { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt-btn.wrong .opt-key { background: var(--err); color: #fff; border-color: var(--err); }
+  .opt-text {
+    font-size: 0.94rem;
+    line-height: 1.52;
+    padding-top: 2px;
+  }
+  .opt-exp {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--glass-border-subtle);
+    font-size: 0.84rem;
+    line-height: 1.50;
+    color: var(--text-muted);
+  }
+  .opt-exp-tag { font-weight: 800; margin-right: 5px; }
+  .opt-btn.correct .opt-exp-tag { color: var(--ok); }
+  .opt-btn.wrong .opt-exp-tag { color: var(--err); }
+
+  /* Anti-collision 3-column Question Footer */
+  .q-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-border-subtle);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .q-footer .btn-prev { justify-self: start; }
+  .q-footer .btn-flag { justify-self: center; }
+  .q-footer .btn-next { justify-self: end; }
+
+  .btn-nav, .btn-primary, .btn-flag, .btn-finish {
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: filter 0.14s ease, border-color 0.14s ease;
+  }
+  .btn-nav {
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+  }
+  .btn-nav:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-flag {
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-strong);
+    color: var(--text-muted);
+  }
+  .btn-flag.active {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn);
+  }
+  .btn-finish {
+    border: 1px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  /* Question Number Panel — Sticky Right Sidebar on Desktop */
+  .nav-panel {
+    position: sticky;
+    top: 68px;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .nav-title { font-size: 0.88rem; font-weight: 800; }
+  .nav-stats {
+    font-size: 0.76rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .num-btn {
+    aspect-ratio: 1 / 1;
+    min-height: 38px;
+    border-radius: 9px;
+    border: 1px solid var(--glass-border-subtle);
+    background: var(--glass-bg-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.14s ease, transform 0.12s ease;
+  }
+  .num-btn:hover { border-color: var(--accent-border); }
+  .num-btn.current {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .num-btn.answered {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .num-btn.is-ok {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+  .num-btn.is-err {
+    background: var(--err);
+    color: #fff;
+    border-color: var(--err);
+  }
+  .num-btn.flagged {
+    box-shadow: inset 0 0 0 2px var(--warn);
+  }
+  .nav-legend {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--glass-border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 0.73rem;
+    color: var(--text-soft);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border-subtle); }
+  .leg-dot.cur { background: var(--accent-soft); border-color: var(--accent); }
+  .leg-dot.ans { background: var(--accent); border-color: var(--accent); }
+  .leg-dot.ok { background: var(--ok); border-color: var(--ok); }
+  .leg-dot.err { background: var(--err); border-color: var(--err); }
+  .leg-dot.flg { background: var(--warn-bg); border-color: var(--warn); }
+
+  /* =========================================================
+     5. RESULT VIEW
+     ========================================================= */
+  #resultView {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 24px 14px 48px;
+  }
+  .res-card { padding: 28px 24px; }
+  .res-top { text-align: center; margin-bottom: 22px; }
+  .res-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: var(--accent-soft);
+    border: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .res-score { font-size: 2.15rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .res-score-lbl { font-size: 0.72rem; font-weight: 700; color: var(--text-soft); margin-top: 4px; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stat-box { padding: 12px 8px; text-align: center; }
+  .stat-val { font-size: 1.28rem; font-weight: 800; }
+  .stat-val.ok { color: var(--ok); }
+  .stat-val.err { color: var(--err); }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-soft); font-weight: 600; margin-top: 2px; }
+
+  .bd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .bd-card { padding: 15px; }
+  .bd-title { font-size: 0.86rem; font-weight: 800; margin-bottom: 11px; }
+  .bd-row { margin-bottom: 9px; }
+  .bd-row:last-child { margin-bottom: 0; }
+  .bd-meta { display: flex; justify-content: space-between; font-size: 0.80rem; font-weight: 600; margin-bottom: 4px; }
+  .bar-track { height: 8px; border-radius: 999px; background: var(--glass-border-subtle); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* =========================================================
+     6. GLASS MODAL (NO alert / confirm)
+     ========================================================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 22px;
+    background: var(--glass-bg-strong);
+  }
+  .modal-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .modal-msg { font-size: 0.90rem; color: var(--text-muted); margin-bottom: 18px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* =========================================================
+     7. RESPONSIVE BREAKPOINTS (ANTI-COLLISION GUARANTEED)
+     ========================================================= */
+  /* Tablet & Mobile (<= 1024px): 1 column, Question Number Panel ALWAYS at bottom */
+  @media (max-width: 1024px) {
+    .exam-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .nav-panel {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+    }
+    .num-grid {
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 8px;
+    }
+    .num-btn {
+      aspect-ratio: auto;
+      height: 40px;
+    }
+  }
+
+  /* Mobile (<= 640px): Compact header, zero overlap */
+  @media (max-width: 640px) {
+    .lobby-card { padding: 20px 16px; }
+    .choice-grid, .settings-grid, .bd-grid { grid-template-columns: 1fr; }
+    .res-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .q-card { padding: 18px 15px; }
+    .exam-header { padding: 6px 9px; gap: 6px; }
+    .hdr-mode { display: none; }
+    .hdr-btn, .hdr-pill { padding: 5px 9px; font-size: 12px; }
+    .hdr-subj { font-size: 13px; }
+  }
+
+  /* Narrow Mobile (<= 520px): Clean stacked/proportional footer buttons */
+  @media (max-width: 520px) {
+    .q-footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .q-footer .btn-flag {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      width: 100%;
+      justify-self: stretch;
+    }
+    .q-footer .btn-prev {
+      grid-column: 1;
+      grid-row: 2;
+      width: 100%;
+      justify-self: stretch;
+    }
+    .q-footer .btn-next {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      justify-self: stretch;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Isolated Decorative Liquid Glass Mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== LOBBY VIEW ==================== -->
+    <section id="lobbyView">
+      <div class="glass lobby-card">
+        <div class="lobby-header">
+          <div class="lobby-badge">Evaluasi Mandiri &bull; 100 Soal Pilihan Ganda</div>
+          <h1 class="lobby-title">Latihan &amp; Simulasi Ujian</h1>
+          <p class="lobby-desc">
+            Sarana latihan terstruktur dan simulasi ujian berbatas waktu untuk mata pelajaran PJOK serta Bahasa Indonesia berbasis teks bacaan.
+            Dilengkapi pembahasan langsung pada keempat opsi jawaban dan ringkasan evaluasi per topik.
+          </p>
+        </div>
+
+        <div class="sec-label">1. Pilih Mata Pelajaran</div>
+        <div class="choice-grid" id="subjectChoices">
+          <button type="button" class="choice-card active" data-subject="pjok">
+            <div class="choice-head">
+              <span>PJOK</span>
+              <span class="choice-pill">50 Soal &bull; 60 Menit</span>
+            </div>
+            <div class="choice-sub">Atletik, Kebugaran Jasmani, Bola Voli, Senam Lantai, dan Bola Basket.</div>
+          </button>
+          <button type="button" class="choice-card" data-subject="bindo">
+            <div class="choice-head">
+              <span>Bahasa Indonesia</span>
+              <span class="choice-pill">50 Soal &bull; 90 Menit</span>
+            </div>
+            <div class="choice-sub">Berbasis teks bacaan: Teks Deskripsi, Teks Diskusi, dan Teks Artikel Ilmiah.</div>
+          </button>
+        </div>
+
+        <div class="sec-label">2. Pilih Mode Pengerjaan</div>
+        <div class="choice-grid" id="modeChoices">
+          <button type="button" class="choice-card active" data-mode="practice">
+            <div class="choice-head">
+              <span>Mode Latihan</span>
+              <span class="choice-pill">Tanpa Timer</span>
+            </div>
+            <div class="choice-sub">Belajar santai tanpa batas waktu untuk mendalami konsep dan analisis setiap soal.</div>
+          </button>
+          <button type="button" class="choice-card" data-mode="exam">
+            <div class="choice-head">
+              <span>Mode Simulasi Ujian</span>
+              <span class="choice-pill" id="examDurationPill">Timer 60 Menit</span>
+            </div>
+            <div class="choice-sub">Hitung mundur otomatis sesuai durasi ujian dengan pengumpulan otomatis saat waktu habis.</div>
+          </button>
+        </div>
+
+        <div class="sec-label">3. Pengaturan &amp; Filter</div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-lbl">Pembahasan Langsung</div>
+            <button type="button" class="toggle-btn on" id="lobbyExpToggle">
+              <span id="lobbyExpText">ON (Aktif)</span>
+              <span class="toggle-dot"></span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Acak Urutan Soal</div>
+            <button type="button" class="toggle-btn on" id="lobbyShuffleQToggle">
+              <span id="lobbyShuffleQText">ON (Diacak)</span>
+              <span class="toggle-dot"></span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Acak Urutan Pilihan Ganda</div>
+            <button type="button" class="toggle-btn on" id="lobbyShuffleOptToggle">
+              <span id="lobbyShuffleOptText">ON (Diacak)</span>
+              <span class="toggle-dot"></span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Filter Level Kognitif</div>
+            <select class="level-select" id="levelFilter" aria-label="Filter Level Kognitif">
+              <option value="all">Semua Level (C1–C5)</option>
+              <option value="basic">Dasar (C1–C2)</option>
+              <option value="mid">Menengah (C3)</option>
+              <option value="hots">HOTS (C4–C5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <button type="button" class="btn-start" id="startBtn">
+            <span>Mulai Mengerjakan</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <div class="lobby-note" id="lobbyNote">Siap memuat 50 soal PJOK &bull; Opsi A–D diacak otomatis (Fisher-Yates).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM VIEW ==================== -->
+    <section id="examView" class="hidden">
+      <header class="glass exam-header" id="examHeader">
+        <div class="hdr-left">
+          <button type="button" class="hdr-btn" id="backLobbyBtn">&larr; Menu</button>
+          <span class="hdr-subj" id="hdrSubject">PJOK</span>
+          <span class="hdr-mode" id="hdrMode">Latihan</span>
+        </div>
+        <div class="hdr-right">
+          <span class="hdr-pill" id="hdrProgress">0/50</span>
+          <span class="hdr-pill hdr-timer hidden" id="timerPill">60:00</span>
+          <button type="button" class="hdr-btn hdr-exp on" id="hdrExpToggle">Pembahasan: ON</button>
+          <button type="button" class="hdr-btn hdr-finish" id="hdrFinishBtn">Selesai</button>
+        </div>
+      </header>
+
+      <div class="exam-layout">
+        <!-- Main Question Card -->
+        <main class="glass q-card" id="questionCard">
+          <div class="q-meta">
+            <span class="badge" id="qNumBadge">Soal 1</span>
+            <span class="badge badge-muted" id="qTopicBadge">Topik</span>
+            <span class="badge badge-muted" id="qLevelBadge">C2</span>
+          </div>
+
+          <div class="glass-soft passage-box hidden" id="qPassageBox">
+            <div class="passage-title" id="qPassageTitle">Teks Bacaan</div>
+            <div class="passage-body" id="qPassageBody"></div>
+          </div>
+
+          <div class="svg-box hidden" id="qSvgBox"></div>
+
+          <div class="q-text" id="qText"></div>
+
+          <div class="opt-list" id="optList"></div>
+
+          <div class="q-footer">
+            <button type="button" class="btn-nav btn-prev" id="prevBtn">&larr; Sebelumnya</button>
+            <button type="button" class="btn-flag" id="flagBtn">Ragu-ragu</button>
+            <button type="button" class="btn-primary btn-next" id="nextBtn">Selanjutnya &rarr;</button>
+          </div>
+        </main>
+
+        <!-- Question Number Panel: Sticky Right on Desktop (>1024px), Bottom Always Visible on Mobile (<=1024px) -->
+        <aside class="glass nav-panel" id="navPanel" aria-label="Daftar Nomor Soal">
+          <div class="nav-head">
+            <span class="nav-title">Daftar Nomor Soal</span>
+          </div>
+          <div class="nav-stats" id="navStats">0 / 50 dijawab &bull; 0 ragu-ragu</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="nav-legend">
+            <span class="leg-item"><span class="leg-dot cur"></span>Aktif</span>
+            <span class="leg-item"><span class="leg-dot ans"></span>Dijawab</span>
+            <span class="leg-item"><span class="leg-dot ok"></span>Benar</span>
+            <span class="leg-item"><span class="leg-dot err"></span>Salah</span>
+            <span class="leg-item"><span class="leg-dot flg"></span>Ragu</span>
+            <span class="leg-item"><span class="leg-dot"></span>Belum</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="glass res-card">
+        <div class="res-top">
+          <div class="res-ring">
+            <div class="res-score" id="resScore">0</div>
+            <div class="res-score-lbl">SKOR AKHIR</div>
+          </div>
+          <h2 style="font-size:1.42rem;font-weight:800;margin-bottom:6px;">Hasil Evaluasi Ujian</h2>
+          <p style="font-size:0.90rem;color:var(--text-muted);" id="resSummary"></p>
+        </div>
+
+        <div class="res-stats">
+          <div class="glass-soft stat-box">
+            <div class="stat-val ok" id="resCorrect">0</div>
+            <div class="stat-lbl">Benar</div>
+          </div>
+          <div class="glass-soft stat-box">
+            <div class="stat-val err" id="resWrong">0</div>
+            <div class="stat-lbl">Salah</div>
+          </div>
+          <div class="glass-soft stat-box">
+            <div class="stat-val" id="resBlank">0</div>
+            <div class="stat-lbl">Kosong</div>
+          </div>
+          <div class="glass-soft stat-box">
+            <div class="stat-val" id="resTime">00:00</div>
+            <div class="stat-lbl">Durasi</div>
+          </div>
+        </div>
+
+        <div class="bd-grid">
+          <div class="glass-soft bd-card">
+            <div class="bd-title">Akurasi per Topik Materi</div>
+            <div id="bdTopic"></div>
+          </div>
+          <div class="glass-soft bd-card">
+            <div class="bd-title">Akurasi per Level Kognitif</div>
+            <div id="bdLevel"></div>
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button type="button" class="btn-primary" id="reviewBtn">Tinjau Pembahasan</button>
+          <button type="button" class="btn-finish" id="retryBtn">Ulangi Latihan</button>
+          <button type="button" class="btn-nav" id="resLobbyBtn">Kembali ke Menu Awal</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Glass Confirmation Modal (Replaces alert/confirm) -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="glass modal-card">
+      <div class="modal-title" id="modalTitle">Konfirmasi</div>
+      <div class="modal-msg" id="modalMsg">Apakah Anda yakin ingin melanjutkan?</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-nav" id="modalCancelBtn">Batal</button>
+        <button type="button" class="btn-primary" id="modalOkBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* Sanitize any stray markdown asterisks */
+  function cleanHTML(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/\*\*([\s\S]*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*/g, "");
+  }
+
+  /* Pure Fisher-Yates Shuffle */
+  function shuffleFY(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function formatMMSS(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  /* =========================================================
+     14 ADAPTIVE INLINE SVG ILLUSTRATIONS
+     ========================================================= */
+  var SVGS = {
+    svg_start: {
+      cap: "Ilustrasi 3 variasi jarak balok start jongkok terhadap garis start",
+      svg: '<svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="10" y="10" width="500" height="160" rx="10" fill="none" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+        '<line x1="90" y1="22" x2="90" y2="160" stroke="var(--svg-accent)" stroke-width="3" stroke-dasharray="6,4"/>' +
+        '<text x="90" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">Garis Start</text>' +
+        '<text x="20" y="54" font-size="11" font-weight="700" fill="var(--svg-stroke)">Pendek</text>' +
+        '<line x1="90" y1="58" x2="480" y2="58" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+        '<rect x="175" y="46" width="22" height="12" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="225" y="46" width="22" height="12" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="315" y="55" font-size="10.5" fill="var(--svg-muted)">Jarak antar kaki dekat (25–30 cm)</text>' +
+        '<text x="20" y="102" font-size="11" font-weight="700" fill="var(--svg-stroke)">Menengah</text>' +
+        '<line x1="90" y1="106" x2="480" y2="106" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+        '<rect x="165" y="94" width="22" height="12" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="255" y="94" width="22" height="12" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="315" y="103" font-size="10.5" fill="var(--svg-muted)">Lutut belakang sejajar ujung kaki depan</text>' +
+        '<text x="20" y="148" font-size="11" font-weight="700" fill="var(--svg-stroke)">Panjang</text>' +
+        '<line x1="90" y1="152" x2="480" y2="152" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+        '<rect x="155" y="140" width="22" height="12" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="290" y="140" width="22" height="12" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="330" y="149" font-size="10.5" fill="var(--svg-muted)">Lutut belakang di belakang tumit depan</text>' +
+      '</svg>'
+    },
+    svg_estafet: {
+      cap: "Skema lintasan pergantian tongkat estafet 4 x 100 m (pra-zona 10 m dan zona tukar 20 m)",
+      svg: '<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="18" y="42" width="484" height="54" rx="8" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>' +
+        '<rect x="118" y="43" width="84" height="52" fill="var(--svg-accent-3)" fill-opacity="0.22"/>' +
+        '<rect x="202" y="43" width="182" height="52" fill="var(--svg-accent-2)" fill-opacity="0.24"/>' +
+        '<line x1="118" y1="32" x2="118" y2="108" stroke="var(--svg-accent-3)" stroke-width="2" stroke-dasharray="4,3"/>' +
+        '<line x1="202" y1="32" x2="202" y2="108" stroke="var(--svg-accent-2)" stroke-width="2.5"/>' +
+        '<line x1="384" y1="32" x2="384" y2="108" stroke="var(--svg-accent-2)" stroke-width="2.5"/>' +
+        '<text x="160" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)">Pra-Zona 10 m</text>' +
+        '<text x="293" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-stroke)">Zona Tukar (Wissel) 20 m</text>' +
+        '<text x="66" y="73" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Pelari Datang &rarr;</text>' +
+        '<text x="442" y="73" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Lanjut Lari &rarr;</text>' +
+        '<text x="260" y="130" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-muted)">Tongkat wajib berpindah tangan di dalam zona 20 m agar tidak diskualifikasi</text>' +
+      '</svg>'
+    },
+    svg_denyut: {
+      cap: "Grafik zona latihan denyut nadi berdasarkan persentase Denyut Nadi Maksimal (DNM = 220 - usia)",
+      svg: '<svg viewBox="0 0 520 170" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="38" y="22" width="444" height="102" rx="6" fill="none" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+        '<rect x="38" y="92" width="444" height="32" fill="var(--svg-accent)" fill-opacity="0.14"/>' +
+        '<rect x="38" y="45" width="444" height="47" fill="var(--svg-accent-2)" fill-opacity="0.22"/>' +
+        '<rect x="38" y="22" width="444" height="23" fill="var(--svg-accent-3)" fill-opacity="0.24"/>' +
+        '<text x="50" y="37" font-size="10.5" font-weight="700" fill="var(--svg-stroke)">85%–100% DNM : Zona Anaerobik / Kecepatan Maksimal</text>' +
+        '<text x="50" y="72" font-size="11.5" font-weight="800" fill="var(--svg-stroke)">60%–85% DNM : Zona Latihan Aerobik (Training Zone)</text>' +
+        '<text x="50" y="111" font-size="10.5" font-weight="600" fill="var(--svg-muted)">50%–60% DNM : Pemanasan / Pemulihan Ringan</text>' +
+        '<text x="260" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">Contoh Usia 15 Tahun: DNM = 205 bpm &bull; Training Zone = 123–174 bpm</text>' +
+      '</svg>'
+    },
+    svg_voli_lap: {
+      cap: "Lapangan bola voli (18 m x 9 m), garis serang 3 m, posisi pemain 1–6, dan rotasi searah jarum jam",
+      svg: '<svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="68" y="24" width="384" height="130" fill="none" stroke="var(--svg-stroke)" stroke-width="2.4"/>' +
+        '<line x1="260" y1="18" x2="260" y2="160" stroke="var(--svg-accent)" stroke-width="3.5"/>' +
+        '<line x1="196" y1="24" x2="196" y2="154" stroke="var(--svg-accent-3)" stroke-width="2" stroke-dasharray="5,4"/>' +
+        '<line x1="324" y1="24" x2="324" y2="154" stroke="var(--svg-accent-3)" stroke-width="2" stroke-dasharray="5,4"/>' +
+        '<text x="260" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-accent)">NET (Garis Tengah)</text>' +
+        '<text x="260" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)">Panjang 18 m &bull; Lebar 9 m &bull; Garis Serang 3 m dari Net</text>' +
+        '<circle cx="115" cy="128" r="14" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/><text x="115" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">1</text>' +
+        '<circle cx="225" cy="128" r="14" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/><text x="225" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">2</text>' +
+        '<circle cx="225" cy="89" r="14" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/><text x="225" y="93" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">3</text>' +
+        '<circle cx="225" cy="50" r="14" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/><text x="225" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">4</text>' +
+        '<circle cx="115" cy="50" r="14" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/><text x="115" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">5</text>' +
+        '<circle cx="115" cy="89" r="14" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/><text x="115" y="93" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">6</text>' +
+        '<text x="386" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)">Rotasi Searah</text>' +
+        '<text x="386" y="98" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Jarum Jam</text>' +
+        '<text x="386" y="114" text-anchor="middle" font-size="10" fill="var(--svg-accent)">(2 &rarr; 1 Servis)</text>' +
+      '</svg>'
+    },
+    svg_voli_net: {
+      cap: "Standar tinggi net bola voli putra (2,43 m) dan putri (2,24 m) lengkap dengan antena",
+      svg: '<svg viewBox="0 0 520 165" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="28" y1="142" x2="492" y2="142" stroke="var(--svg-stroke)" stroke-width="2"/>' +
+        '<rect x="70" y="32" width="6" height="110" fill="var(--svg-stroke)"/>' +
+        '<rect x="224" y="32" width="6" height="110" fill="var(--svg-stroke)"/>' +
+        '<rect x="76" y="36" width="148" height="34" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<line x1="88" y1="16" x2="88" y2="70" stroke="var(--svg-accent-3)" stroke-width="3"/>' +
+        '<line x1="212" y1="16" x2="212" y2="70" stroke="var(--svg-accent-3)" stroke-width="3"/>' +
+        '<text x="150" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-accent)">PUTRA : 2,43 m</text>' +
+        '<text x="150" y="118" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Antena 80 cm di atas net</text>' +
+        '<rect x="290" y="46" width="6" height="96" fill="var(--svg-stroke)"/>' +
+        '<rect x="444" y="46" width="6" height="96" fill="var(--svg-stroke)"/>' +
+        '<rect x="296" y="50" width="148" height="34" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/>' +
+        '<line x1="308" y1="28" x2="308" y2="84" stroke="var(--svg-accent-3)" stroke-width="3"/>' +
+        '<line x1="432" y1="28" x2="432" y2="84" stroke="var(--svg-accent-3)" stroke-width="3"/>' +
+        '<text x="370" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-accent-2)">PUTRI : 2,24 m</text>' +
+        '<text x="370" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Lebar jaring net 1,00 m</text>' +
+      '</svg>'
+    },
+    svg_senam_guling: {
+      cap: "Tahapan guling depan (forward roll): jongkok, dagu ke dada, tengkuk menyentuh matras, membulat, bangun jongkok",
+      svg: '<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="18" y="114" width="484" height="14" rx="5" fill="var(--svg-accent)" fill-opacity="0.22" stroke="var(--svg-accent)" stroke-width="1.5"/>' +
+        '<g fill="none" stroke="var(--svg-stroke)" stroke-width="2.4" stroke-linecap="round">' +
+          '<circle cx="66" cy="54" r="10"/><path d="M66 64 L62 92 L80 112 M62 92 L48 112 M64 74 L86 88"/>' +
+          '<circle cx="170" cy="80" r="10"/><path d="M170 90 Q158 102 146 88 L134 112 M174 92 L186 112"/>' +
+          '<circle cx="268" cy="96" r="10"/><path d="M258 88 Q242 62 276 70 Q296 78 284 104"/>' +
+          '<circle cx="366" cy="82" r="10"/><path d="M366 92 Q356 108 384 110 L394 90 M366 98 L386 96"/>' +
+          '<circle cx="456" cy="54" r="10"/><path d="M456 64 L452 92 L470 112 M452 92 L438 112 M454 74 L478 74"/>' +
+        '</g>' +
+        '<text x="66" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">1. Jongkok</text>' +
+        '<text x="166" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">2. Dagu ke Dada</text>' +
+        '<text x="268" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent)">3. Tengkuk</text>' +
+        '<text x="366" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">4. Membulat</text>' +
+        '<text x="456" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">5. Jongkok Akhir</text>' +
+      '</svg>'
+    },
+    svg_senam_lilin: {
+      cap: "Perbandingan titik tumpu Sikap Lilin (pundak/bahu) dan Kayang (kedua telapak tangan & kaki)",
+      svg: '<svg viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="20" y="128" width="215" height="12" rx="4" fill="var(--svg-accent)" fill-opacity="0.2"/>' +
+        '<rect x="285" y="128" width="215" height="12" rx="4" fill="var(--svg-accent-2)" fill-opacity="0.2"/>' +
+        '<g fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" stroke-linecap="round">' +
+          '<circle cx="98" cy="118" r="9"/><line x1="112" y1="124" x2="128" y2="124"/>' +
+          '<line x1="128" y1="124" x2="128" y2="30"/><path d="M128 124 L148 124 L134 86"/>' +
+          '<circle cx="352" cy="98" r="9"/><path d="M342 126 L346 88 Q390 50 436 92 L442 126"/>' +
+        '</g>' +
+        '<text x="128" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-accent)">SIKAP LILIN</text>' +
+        '<text x="128" y="154" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Tumpuan: Pundak/Bahu &amp; Siku</text>' +
+        '<text x="392" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-accent-2)">KAYANG</text>' +
+        '<text x="392" y="154" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Tumpuan: Kedua Tangan &amp; Kaki</text>' +
+      '</svg>'
+    },
+    svg_basket_lap: {
+      cap: "Standar lapangan bola basket FIBA (28 m x 15 m), garis 3 poin (6,75 m), dan area bersyarat (key)",
+      svg: '<svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="48" y="22" width="424" height="134" fill="none" stroke="var(--svg-stroke)" stroke-width="2.2"/>' +
+        '<line x1="260" y1="22" x2="260" y2="156" stroke="var(--svg-stroke)" stroke-width="1.8"/>' +
+        '<circle cx="260" cy="89" r="24" fill="none" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<rect x="48" y="61" width="76" height="56" fill="var(--svg-accent)" fill-opacity="0.18" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<rect x="396" y="61" width="76" height="56" fill="var(--svg-accent)" fill-opacity="0.18" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<path d="M48 36 L84 36 A64 53 0 0 1 84 142 L48 142" fill="none" stroke="var(--svg-accent-3)" stroke-width="2"/>' +
+        '<path d="M472 36 L436 36 A64 53 0 0 0 436 142 L472 142" fill="none" stroke="var(--svg-accent-3)" stroke-width="2"/>' +
+        '<text x="86" y="93" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-stroke)">Key (3 dtk)</text>' +
+        '<text x="434" y="93" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-stroke)">Key (3 dtk)</text>' +
+        '<text x="166" y="44" font-size="10" font-weight="700" fill="var(--svg-accent-3)">Garis 3 Poin (6,75 m)</text>' +
+        '<text x="260" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)">Panjang 28 m &bull; Lebar 15 m &bull; Tinggi Ring 3,05 m</text>' +
+      '</svg>'
+    },
+    svg_basket_layup: {
+      cap: "Urutan langkah Lay-Up sisi kanan: langkah kaki kanan, tumpu tolakan kaki kiri, angkat lutut kanan & lepaskan bola",
+      svg: '<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="26" y1="122" x2="494" y2="122" stroke="var(--svg-stroke)" stroke-width="2"/>' +
+        '<rect x="442" y="22" width="6" height="44" fill="var(--svg-stroke)"/>' +
+        '<line x1="418" y1="54" x2="442" y2="54" stroke="var(--svg-accent-3)" stroke-width="3"/>' +
+        '<circle cx="110" cy="110" r="14" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/><text x="110" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-stroke)">1. Ka</text>' +
+        '<circle cx="220" cy="110" r="14" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/><text x="220" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-stroke)">2. Ki</text>' +
+        '<path d="M220 94 Q315 24 422 48" fill="none" stroke="var(--svg-accent)" stroke-width="2.4" stroke-dasharray="5,4"/>' +
+        '<circle cx="330" cy="48" r="10" fill="var(--svg-accent-3)"/>' +
+        '<text x="110" y="142" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Langkah 1: Kanan</text>' +
+        '<text x="220" y="142" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Langkah 2: Tolak Kiri</text>' +
+        '<text x="360" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent)">Lepas Tangan Kanan ke Papan</text>' +
+      '</svg>'
+    },
+    svg_struktur_desk: {
+      cap: "Bagan struktur Teks Deskripsi: Identifikasi, Deskripsi Bagian, dan Simpulan/Kesan",
+      svg: '<svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="20" y="34" width="140" height="44" rx="10" fill="var(--svg-accent)" fill-opacity="0.18" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<text x="90" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">1. IDENTIFIKASI</text>' +
+        '<text x="90" y="69" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Nama &amp; Lokasi Objek</text>' +
+        '<line x1="160" y1="56" x2="188" y2="56" stroke="var(--svg-stroke)" stroke-width="2"/>' +
+        '<rect x="190" y="34" width="140" height="44" rx="10" fill="var(--svg-accent-2)" fill-opacity="0.18" stroke="var(--svg-accent-2)" stroke-width="1.8"/>' +
+        '<text x="260" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">2. DESKRIPSI BAGIAN</text>' +
+        '<text x="260" y="69" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Rincian Pancaindra</text>' +
+        '<line x1="330" y1="56" x2="358" y2="56" stroke="var(--svg-stroke)" stroke-width="2"/>' +
+        '<rect x="360" y="34" width="140" height="44" rx="10" fill="var(--svg-accent-4)" fill-opacity="0.18" stroke="var(--svg-accent-4)" stroke-width="1.8"/>' +
+        '<text x="430" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">3. SIMPULAN</text>' +
+        '<text x="430" y="69" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Kesan Umum Penulis</text>' +
+      '</svg>'
+    },
+    svg_struktur_diskusi: {
+      cap: "Bagan alur struktur Teks Diskusi yang berimbang (Isu, Argumen Pro & Kontra, Simpulan/Solusi)",
+      svg: '<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="185" y="10" width="150" height="32" rx="8" fill="var(--svg-accent)" fill-opacity="0.2" stroke="var(--svg-accent)" stroke-width="1.8"/>' +
+        '<text x="260" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-stroke)">1. ISU / MASALAH</text>' +
+        '<line x1="220" y1="42" x2="145" y2="64" stroke="var(--svg-stroke)" stroke-width="1.6"/>' +
+        '<line x1="300" y1="42" x2="375" y2="64" stroke="var(--svg-stroke)" stroke-width="1.6"/>' +
+        '<rect x="55" y="64" width="170" height="32" rx="8" fill="var(--svg-accent-2)" fill-opacity="0.2" stroke="var(--svg-accent-2)" stroke-width="1.8"/>' +
+        '<text x="140" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">2a. ARGUMEN PRO</text>' +
+        '<rect x="295" y="64" width="170" height="32" rx="8" fill="var(--svg-accent-3)" fill-opacity="0.2" stroke="var(--svg-accent-3)" stroke-width="1.8"/>' +
+        '<text x="380" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">2b. ARGUMEN KONTRA</text>' +
+        '<line x1="145" y1="96" x2="220" y2="112" stroke="var(--svg-stroke)" stroke-width="1.6"/>' +
+        '<line x1="375" y1="96" x2="300" y2="112" stroke="var(--svg-stroke)" stroke-width="1.6"/>' +
+        '<rect x="165" y="110" width="190" height="32" rx="8" fill="var(--svg-accent-4)" fill-opacity="0.2" stroke="var(--svg-accent-4)" stroke-width="1.8"/>' +
+        '<text x="260" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-stroke)">3. SIMPULAN / SOLUSI</text>' +
+      '</svg>'
+    },
+    svg_grafik_literasi: {
+      cap: "Grafik tren persentase kebiasaan membaca buku cetak vs bacaan digital remaja (2022–2025)",
+      svg: '<svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="54" y1="20" x2="54" y2="138" stroke="var(--svg-stroke)" stroke-width="1.8"/>' +
+        '<line x1="54" y1="138" x2="482" y2="138" stroke="var(--svg-stroke)" stroke-width="1.8"/>' +
+        '<rect x="90" y="84" width="26" height="54" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="120" y="70" width="26" height="68" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="118" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-stroke)">2022</text>' +
+        '<text x="103" y="79" text-anchor="middle" font-size="9.5" fill="var(--svg-accent)">45%</text>' +
+        '<text x="133" y="65" text-anchor="middle" font-size="9.5" fill="var(--svg-accent-2)">57%</text>' +
+        '<rect x="190" y="90" width="26" height="48" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="220" y="58" width="26" height="80" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="218" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-stroke)">2023</text>' +
+        '<text x="203" y="85" text-anchor="middle" font-size="9.5" fill="var(--svg-accent)">40%</text>' +
+        '<text x="233" y="53" text-anchor="middle" font-size="9.5" fill="var(--svg-accent-2)">67%</text>' +
+        '<rect x="290" y="94" width="26" height="44" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="320" y="48" width="26" height="90" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="318" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-stroke)">2024</text>' +
+        '<text x="303" y="89" text-anchor="middle" font-size="9.5" fill="var(--svg-accent)">37%</text>' +
+        '<text x="333" y="43" text-anchor="middle" font-size="9.5" fill="var(--svg-accent-2)">75%</text>' +
+        '<rect x="390" y="98" width="26" height="40" rx="3" fill="var(--svg-accent)"/>' +
+        '<rect x="420" y="36" width="26" height="102" rx="3" fill="var(--svg-accent-2)"/>' +
+        '<text x="418" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-stroke)">2025</text>' +
+        '<text x="403" y="93" text-anchor="middle" font-size="9.5" fill="var(--svg-accent)">33%</text>' +
+        '<text x="433" y="31" text-anchor="middle" font-size="9.5" fill="var(--svg-accent-2)">85%</text>' +
+        '<rect x="145" y="164" width="10" height="10" rx="2" fill="var(--svg-accent)"/><text x="160" y="173" font-size="10" fill="var(--svg-muted)">Buku Cetak</text>' +
+        '<rect x="255" y="164" width="10" height="10" rx="2" fill="var(--svg-accent-2)"/><text x="270" y="173" font-size="10" fill="var(--svg-muted)">Bacaan Digital</text>' +
+      '</svg>'
+    },
+    svg_grafik_tidur: {
+      cap: "Grafik hubungan durasi tidur malam remaja (jam) terhadap rata-rata skor fokus belajar (0–100)",
+      svg: '<svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="58" y1="20" x2="58" y2="136" stroke="var(--svg-stroke)" stroke-width="1.8"/>' +
+        '<line x1="58" y1="136" x2="476" y2="136" stroke="var(--svg-stroke)" stroke-width="1.8"/>' +
+        '<polyline fill="none" stroke="var(--svg-accent)" stroke-width="3" points="105,108 185,88 265,64 345,38 425,44"/>' +
+        '<circle cx="105" cy="108" r="5" fill="var(--svg-accent)"/><text x="105" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)">58</text>' +
+        '<circle cx="185" cy="88" r="5" fill="var(--svg-accent)"/><text x="185" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)">69</text>' +
+        '<circle cx="265" cy="64" r="5" fill="var(--svg-accent)"/><text x="265" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)">79</text>' +
+        '<circle cx="345" cy="38" r="6" fill="var(--svg-accent-2)"/><text x="345" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-accent-2)">91 (Optimal)</text>' +
+        '<circle cx="425" cy="44" r="5" fill="var(--svg-accent)"/><text x="425" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)">88</text>' +
+        '<text x="105" y="152" text-anchor="middle" font-size="10" fill="var(--svg-muted)">5 jam</text>' +
+        '<text x="185" y="152" text-anchor="middle" font-size="10" fill="var(--svg-muted)">6 jam</text>' +
+        '<text x="265" y="152" text-anchor="middle" font-size="10" fill="var(--svg-muted)">7 jam</text>' +
+        '<text x="345" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent-2)">8 jam</text>' +
+        '<text x="425" y="152" text-anchor="middle" font-size="10" fill="var(--svg-muted)">9 jam</text>' +
+      '</svg>'
+    },
+    svg_grafik_plastik: {
+      cap: "Diagram komposisi pengelolaan sampah plastik sekali pakai di 12 sekolah percontohan (%)",
+      svg: '<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg">' +
+        '<text x="260" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-stroke)">Komposisi Pengelolaan Sampah Plastik Sekolah (Total 100%)</text>' +
+        '<rect x="34" y="42" width="180" height="40" rx="4" fill="var(--svg-accent-2)"/>' +
+        '<rect x="218" y="42" width="158" height="40" rx="4" fill="var(--svg-accent)"/>' +
+        '<rect x="380" y="42" width="106" height="40" rx="4" fill="var(--svg-accent-3)"/>' +
+        '<text x="124" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">40% Daur Ulang</text>' +
+        '<text x="297" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">35% Wadah Guna Ulang</text>' +
+        '<text x="433" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">25% TPA</text>' +
+        '<text x="260" y="110" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Total 75% sampah plastik berhasil dicegah sebelum berakhir di TPA.</text>' +
+        '<text x="260" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent)">Sumber: Simulasi Laporan Audit Sampah Sekolah, 2025</text>' +
+      '</svg>'
+    }
+  };
+
+  /* =========================================================
+     PASSAGES FOR BAHASA INDONESIA (9 RICH PASSAGES)
+     ========================================================= */
+  var PASSAGES = {
+    p_desk1: {
+      title: "Teks Bacaan 1 — Teluk Kiluan di Pagi Hari",
+      body: "Teluk Kiluan terletak di ujung selatan Provinsi Lampung dan dikenal sebagai salah satu perairan paling tenang di pesisir Sumatra. Saat fajar menyingsing, permukaan air laut yang biru kehijauan berkilau bagai hamparan kaca raksasa yang memantulkan cahaya keemasan. Di sisi timur, bukit karang berlumut berdiri kokoh menjaga teluk, sementara debur ombak kecil menyapa bibir pantai berpasir putih halus. Aroma garam laut bercampur wangi pepohonan kelapa langsung terasa sejuk menyentuh wajah. Setiap pagi, kawanan lumba-lumba hidung botol kerap melompat lincah di tengah teluk, meninggalkan kesan damai yang sulit dilupakan oleh setiap pengunjung."
+    },
+    p_desk2: {
+      title: "Teks Bacaan 2 — Museum Batik Nusantara",
+      body: "Museum Batik Nusantara merupakan bangunan bersejarah bergaya kolonial yang berdiri megah di pusat kota. Fasad depannya dihiasi pilar-pilar putih menjulang dengan jendela kayu jati berukir motif parang. Memasuki ruang pamer utama, pengunjung disambut aroma khas malam batik yang hangat serta pencahayaan temaram yang menyorot ratusan lembar kain tulis dari berbagai daerah. Setiap lemari kaca menampilkan rincian motif, tahun pembuatan, serta alat canting tembaga yang masih terawat rapi. Melalui koleksi dan ruang belajarnya, museum ini menjadi penjaga ingatan panjang warisan budaya bangsa."
+    },
+    p_desk3: {
+      title: "Teks Bacaan 3 — Taman Kota Lembah Hijau",
+      body: "Taman Kota Lembah Hijau adalah ruang terbuka publik seluas empat hektare yang terletak di jantung kawasan permukiman. Di bagian tengah taman terdapat danau buatan berair jernih yang dikelilingi jalur lari berbahan karet empuk. Pohon trembesi berdaun rimbun memayungi bangku-bangku kayu di sepanjang tepi danau sehingga udara siang tetap terasa sejuk. Gemericik air mancur berpadu dengan kicau burung gereja menciptakan suasana teduh di tengah hiruk-pikuk kendaraan kota. Tak heran jika taman ini selalu menjadi ruang temu favorit warga lintas generasi."
+    },
+    p_disk1: {
+      title: "Teks Bacaan 4 — Penggunaan Kecerdasan Buatan (AI) dalam Pembelajaran",
+      body: "Kehadiran kecerdasan buatan (AI) generatif di ruang belajar memicu perdebatan hangat di kalangan pendidik dan pelajar. Kelompok pendukung menilai bahwa AI dapat menjadi tutor pribadi yang cepat membantu siswa memahami konsep sulit, menyusun latihan soal, serta memperluas referensi belajar. Namun, kelompok penentang mengkhawatirkan ketergantungan berlebihan yang dapat menumpulkan daya nalar kritis dan memicu plagiarisme tugas. Oleh karena itu, penggunaan AI di sekolah sebaiknya diatur secara bijak dengan pendampingan guru agar teknologi tetap berfungsi sebagai alat bantu berpikir, bukan pengganti proses belajar."
+    },
+    p_disk2: {
+      title: "Teks Bacaan 5 — Kebijakan Pembatasan Ponsel di Ruang Kelas",
+      body: "Wacana pelarangan penggunaan ponsel pribadi selama jam pelajaran terus menjadi sorotan publik. Sebagian orang tua dan guru mendukung kebijakan ini karena notifikasi media sosial terbukti sering memecah konsentrasi siswa saat menyimak materi. Akan tetapi, pihak yang kurang sepakat berpendapat bahwa ponsel justru diperlukan untuk mengakses kamus digital, simulasi interaktif, serta komunikasi darurat dengan keluarga. Sebagai jalan tengah, sekolah dapat menerapkan sistem loker ponsel selama jam pelajaran reguler dan hanya mengizinkan penggunaannya saat ada instruksi pembelajaran berbasis digital."
+    },
+    p_disk3: {
+      title: "Teks Bacaan 6 — Penerapan Kantin Tanpa Plastik Sekali Pakai",
+      body: "Kebijakan kantin bebas plastik sekali pakai mulai diterapkan di sejumlah satuan pendidikan untuk menekan timbulan sampah harian. Para pendukung menegaskan bahwa membawa wadah makan dan botol minum sendiri mampu memangkas limbah plastik hingga lebih dari separuh serta menumbuhkan kebiasaan ramah lingkungan sejak dini. Sementara itu, sebagian pengelola kantin mengeluhkan bertambahnya waktu antrean dan biaya pengadaan peralatan makan yang dapat dicuci ulang. Meskipun demikian, transisi bertahap disertai fasilitas tempat cuci wadah yang memadai diyakini dapat menyelaraskan kenyamanan warga sekolah dengan kelestarian lingkungan."
+    },
+    p_ilm1: {
+      title: "Teks Bacaan 7 — Pergeseran Pola Literasi Digital Remaja",
+      body: "Survei literasi tahun 2022 hingga 2025 menunjukkan pergeseran nyata pada media baca yang dipilih kalangan remaja usia 13–18 tahun. Berdasarkan data observasi terhadap 1.200 responden, proporsi pembaca bacaan digital meningkat konsisten dari 57% pada tahun 2022 menjadi 85% pada tahun 2025, sedangkan pembaca buku cetak menurun dari 45% menjadi 33%. Pengumpulan data dilakukan melalui kuesioner terstruktur dan pencatatan log bacaan selama enam bulan. Temuan ini mengindikasikan bahwa aksesibilitas gawai memperluas jangkauan bahan bacaan, tetapi tetap memerlukan penguatan keterampilan verifikasi informasi agar pembaca tidak terjebak disinformasi."
+    },
+    p_ilm2: {
+      title: "Teks Bacaan 8 — Hubungan Durasi Tidur Malam dengan Fokus Belajar",
+      body: "Kualitas tidur malam memegang peranan vital dalam konsolidasi memori dan fungsi kognitif remaja. Penelitian kuasi-eksperimental terhadap 300 siswa sekolah menengah mencatat bahwa peserta dengan durasi tidur 5 jam per malam hanya memperoleh skor fokus rata-rata 58, sedangkan peserta yang tidur 8 jam mencapai skor optimal 91. Menariknya, durasi tidur 9 jam justru menunjukkan sedikit penurunan skor menjadi 88 akibat rasa kantuk berkepanjangan pada pagi hari. Peneliti menyimpulkan bahwa menjaga durasi tidur ideal 8 jam serta membatasi paparan layar gawai sebelum tidur sangat relevan untuk mendukung capaian akademik."
+    },
+    p_ilm3: {
+      title: "Teks Bacaan 9 — Efektivitas Pengelolaan Sampah Plastik Berbasis Sekolah",
+      body: "Audit lingkungan di 12 sekolah percontohan pada tahun 2025 mengevaluasi efektivitas program pengelolaan sampah plastik terpadu. Metode penelitian menggunakan penimbangan sampah harian selama satu semester sebelum dan sesudah program berjalan. Hasil pengukuran memperlihatkan bahwa 40% sampah plastik berhasil disalurkan ke bank sampah untuk didaur ulang, 35% berhasil dicegah melalui penggunaan wadah guna ulang, dan hanya 25% residu yang berakhir di Tempat Pemrosesan Akhir (TPA). Data objektif tersebut membuktikan bahwa kolaborasi warga sekolah mampu mendorong praktik ekonomi sirkular secara nyata."
+    }
+  };
+
+  /* =========================================================
+     BANK SOAL: 50 PJOK + 50 BAHASA INDONESIA = 100 SOAL UTUH
+     Format: [topic, level, text, [[opt, exp], ...], correctIdx, passageId, svgId]
+     ========================================================= */
+  var BANK_SOAL = {
+    pjok: [
+      /* ATLETIK (10) */
+      ["Atletik","C2","Perhatikan ilustrasi variasi start jongkok. Pada aba-aba <strong>Siap</strong>, posisi tubuh pelari jarak pendek yang tepat adalah ....",[
+        ["Pinggul diangkat sedikit lebih tinggi dari bahu dengan berat badan condong ke depan","Benar. Posisi pinggul lebih tinggi dari bahu menciptakan sudut dorong optimal saat tolakan pertama."],
+        ["Pinggul diturunkan menempel pada tumit kaki belakang agar otot paha rileks","Pengecoh. Menurunkan pinggul ke tumit menghilangkan tegangan elastis otot sehingga start menjadi lambat."],
+        ["Kedua lengan diangkat lepas dari lintasan agar siap langsung mengayun cepat","Pengecoh. Pada aba-aba Siap kedua tangan masih wajib bertumpu di belakang garis start."],
+        ["Pandangan diarahkan lurus ke garis finis sejauh 100 meter di depan","Pengecoh. Pandangan seharusnya diarahkan ke lintasan sekitar 1–2 meter di depan agar leher tetap rileks."]
+      ],0,null,"svg_start"],
+      ["Atletik","C1","Berdasarkan ilustrasi start jongkok, ciri khas <strong>start menengah (medium start)</strong> terletak pada posisi lutut kaki belakang yang sejajar dengan ....",[
+        ["Ujung jari kaki depan saat posisi berlutut","Benar. Pada start menengah, lutut kaki belakang diletakkan sejajar ujung kaki depan sehingga seimbang antara dorongan dan frekuensi langkah."],
+        ["Tumit kaki depan dengan jarak sangat rapat","Pengecoh. Posisi lutut sejajar tumit atau sangat dekat merupakan ciri start pendek (bunch start)."],
+        ["Garis start tepat di antara kedua ibu jari tangan","Pengecoh. Tidak ada teknik start jongkok yang meletakkan lutut tepat di garis start."],
+        ["Bagian belakang tumit kaki depan dengan jarak sangat jauh","Pengecoh. Posisi lutut jauh di belakang tumit kaki depan merupakan ciri start panjang (elongated start)."]
+      ],0,null,"svg_start"],
+      ["Atletik","C3","Saat mendekati garis finis pada lari jarak pendek 100 meter, teknik paling efektif yang dianjurkan agar waktu tempuh lebih cepat adalah ....",[
+        ["Mencondongkan dada ke depan tanpa mengurangi kecepatan lari","Benar. Bagian tubuh yang dihitung menyentuh bidang vertikal garis finis adalah torso (dada), bukan kepala atau tangan."],
+        ["Melompat setinggi mungkin tepat satu meter sebelum garis finis","Pengecoh. Melompat justru memperlambat gerak horizontal di udara dan berisiko mencederai pergelangan kaki."],
+        ["Menjulurkan kedua lengan lurus ke depan sambil memperlambat langkah","Pengecoh. Lengan tidak dihitung sebagai bagian penentu finis dan memperlambat langkah merugikan catatan waktu."],
+        ["Menoleh ke samping untuk memastikan posisi pelari lawan sebelum finis","Pengecoh. Menoleh mengganggu keseimbangan sumbu tubuh dan mengurangi kecepatan lari."]
+      ],0,null,null],
+      ["Atletik","C2","Perhatikan skema lintasan lari estafet 4 x 100 m. Apabila pelari penerima menerima tongkat saat sudah melewati garis akhir <strong>zona tukar 20 meter</strong>, konsekuensi peraturannya adalah ....",[
+        ["Regu dinyatakan diskualifikasi karena pergantian terjadi di luar zona sah","Benar. Peraturan atletik mewajibkan tongkat berpindah tangan sepenuhnya di dalam zona tukar sepanjang 20 meter."],
+        ["Regu tetap melanjutkan lomba dengan tambahan penalti waktu dua detik","Pengecoh. Dalam lari estafet tidak dikenal penalti waktu untuk pelanggaran zona tukar."],
+        ["Pelari wajib mundur kembali ke zona tukar untuk mengulang serah terima","Pengecoh. Mengulang serah terima setelah melewati batas zona tetap melanggar aturan lintasan."],
+        ["Pelari penerima diberi peringatan lisan oleh juri lintasan tanpa sanksi","Pengecoh. Pelanggaran batas zona tukar berujung diskualifikasi langsung, bukan sekadar peringatan."]
+      ],0,null,"svg_estafet"],
+      ["Atletik","C3","Pada nomor lari estafet 4 x 100 meter, teknik penerimaan tongkat yang paling banyak digunakan oleh pelari cepat adalah <strong>cara nonvisual</strong> karena ....",[
+        ["Pelari penerima tidak perlu menoleh ke belakang sehingga kecepatan maksimal terjaga","Benar. Pada estafet sprint 4 x 100 m, menjaga kecepatan penuh tanpa menoleh sangat menentukan catatan waktu."],
+        ["Pelari pemberi dapat melempar tongkat dari jarak dua meter ke tangan penerima","Pengecoh. Tongkat estafet dilarang dilempar; harus diberikan langsung dari tangan ke tangan."],
+        ["Pelari penerima berdiri diam di ujung zona tukar sambil melihat pemberi","Pengecoh. Berdiri diam sambil melihat adalah ciri teknik lambat dan bertentangan dengan esensi nonvisual."],
+        ["Tongkat estafet berukuran lebih pendek dibandingkan nomor 4 x 400 meter","Pengecoh. Ukuran dan berat tongkat estafet standar sama untuk semua nomor estafet."]
+      ],0,null,"svg_estafet"],
+      ["Atletik","C2","Urutan empat fase gerakan yang benar dalam cabang olahraga <strong>lompat jauh</strong> adalah ....",[
+        ["Awalan, tolakan, melayang di udara, dan mendarat","Benar. Keempat fase tersebut berurutan secara biomekanis dari membangun kecepatan horizontal hingga pendaratan."],
+        ["Tolakan, awalan, melayang di udara, dan mendarat","Pengecoh. Tolakan tidak mungkin dilakukan sebelum pelompat mengambil awalan."],
+        ["Awalan, melayang di udara, tolakan, dan mendarat","Pengecoh. Fase melayang hanya terjadi setelah kaki melakukan tolakan di papan tumpu."],
+        ["Awalan, tolakan, mendarat, dan melayang di udara","Pengecoh. Mendarat merupakan fase terakhir setelah melayang di udara."]
+      ],0,null,null],
+      ["Atletik","C4","Seorang atlet lompat jauh memiliki kecepatan awalan sangat baik, tetapi hasil lompatannya selalu pendek karena ia jatuh terduduk ke belakang saat mendarat. Perbaikan teknik pendaratan yang paling tepat adalah ....",[
+        ["Mendarat dengan kedua tumit bersamaan lalu segera mendorong badan dan lengan ke depan","Benar. Mendorong berat badan ke depan mencegah bekas jatuhan tangan atau pinggul di belakang tumit yang merugikan pengukuran."],
+        ["Mendarat menggunakan satu kaki terlebih dahulu agar tubuh mudah berputar","Pengecoh. Mendarat dengan satu kaki meningkatkan risiko cedera lutut dan tidak stabil."],
+        ["Menahan kedua tangan di belakang pinggul untuk menopang tubuh saat menyentuh pasir","Pengecoh. Tangan yang menyentuh pasir di belakang tumit akan menjadi titik ukur terdekat sehingga jarak lompatan berkurang."],
+        ["Meluruskan kedua lutut secara kaku saat menyentuh bak pasir","Pengecoh. Lutut yang kaku tidak meredam benturan dan membuat tubuh terpental ke belakang."]
+      ],0,null,null],
+      ["Atletik","C2","Perbedaan mendasar antara gerakan <strong>menolak</strong> pada tolak peluru dengan gerakan melempar adalah ....",[
+        ["Peluru didorong dari samping leher menggunakan kekuatan bahu dan ekstensi lengan","Benar. Tolak peluru wajib didorong dari dekat leher/dagu tanpa ayunan ke belakang bahu."],
+        ["Peluru diayunkan jauh ke belakang kepala sebelum dilepaskan ke udara","Pengecoh. Mengayun peluru ke belakang kepala termasuk gerakan melempar yang dilarang."],
+        ["Peluru dilepaskan dengan kedua tangan secara bersamaan dari depan dada","Pengecoh. Tolak peluru dilakukan menggunakan satu tangan saja."],
+        ["Peluru dijatuhkan ke tanah terlebih dahulu sebelum dipantulkan ke sektor lempar","Pengecoh. Peluru harus melayang langsung dari tangan menuju sektor pendaratan."]
+      ],0,null,null],
+      ["Atletik","C3","Dalam tolak peluru gaya membelakangi (<strong>gaya O'Brien</strong>), tujuan utama posisi awal membelakangi sektor tolakan adalah ....",[
+        ["Memperpanjang lintasan dorong peluru sehingga impuls dan daya ledak lebih besar","Benar. Posisi membelakangi memberi ruang luncur dan putaran pinggul lebih panjang untuk menghasilkan tenaga maksimal."],
+        ["Memudahkan atlet melihat garis batas sektor pendaratan secara langsung","Pengecoh. Saat membelakangi sektor, pandangan justru tidak mengarah ke sektor pendaratan."],
+        ["Mengurangi beban peluru pada pergelangan tangan sebelum menolak","Pengecoh. Berat peluru tetap sama; gaya O'Brien bertujuan memaksimalkan momentum."],
+        ["Mencegah kaki atlet menyentuh bagian dalam lingkaran tolak peluru","Pengecoh. Kaki atlet memang harus berada di dalam lingkaran selama melakukan tolakan."]
+      ],0,null,null],
+      ["Atletik","C5","Seorang atlet tolak peluru berhasil menolak sejauh 14,5 meter di dalam sektor sah, tetapi setelah peluru mendarat ia keluar lingkaran melalui bagian depan balok penahan. Keputusan juri yang tepat adalah ....",[
+        ["Tolakan dinyatakan tidak sah (diskualifikasi) karena keluar melalui separuh bagian depan lingkaran","Benar. Setelah peluru mendarat, atlet wajib keluar melalui separuh bagian belakang lingkaran."],
+        ["Tolakan tetap sah karena peluru sudah mendarat lebih dahulu di sektor yang benar","Pengecoh. Aturan keluar lingkaran tetap berlaku meskipun peluru sudah mendarat."],
+        ["Atlet diberi kesempatan mengulang tolakan tanpa mengurangi jatah percobaan","Pengecoh. Pelanggaran keluar lingkaran dihitung sebagai percobaan gagal, bukan diulang gratis."],
+        ["Jarak tolakan dikurangi satu meter sebagai bentuk penalti administratif","Pengecoh. Tidak ada sistem pengurangan jarak dalam peraturan tolak peluru."]
+      ],0,null,null],
+
+      /* KEBUGARAN JASMANI (10) */
+      ["Kebugaran Jasmani","C2","Komponen kebugaran jasmani yang menggambarkan kemampuan jantung, paru-paru, dan pembuluh darah menyuplai oksigen ke otot selama aktivitas berdurasi lama disebut ....",[
+        ["Daya tahan kardiorespirasi (cardiorespiratory endurance)","Benar. Daya tahan kardiorespirasi adalah fondasi kerja aerobik jangka panjang."],
+        ["Daya ledak otot (muscular power)","Pengecoh. Daya ledak adalah kombinasi kekuatan dan kecepatan dalam waktu sangat singkat."],
+        ["Kelentukan sendi (flexibility)","Pengecoh. Kelentukan berkaitan dengan luas ruang gerak persendian."],
+        ["Kelincahan tubuh (agility)","Pengecoh. Kelincahan adalah kemampuan mengubah arah gerak secara cepat tanpa kehilangan keseimbangan."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C3","Perhatikan grafik zona latihan denyut nadi. Jika seorang siswa berusia 15 tahun ingin melatih <strong>daya tahan aerobik</strong> pada zona latihan 60%–85% DNM, rentang denyut nadi latihannya per menit adalah ....",[
+        ["123 hingga 174 denyut per menit","Benar. DNM = 220 - 15 = 205 bpm. Maka 60% x 205 = 123 bpm dan 85% x 205 = 174,25 bpm."],
+        ["90 hingga 120 denyut per menit","Pengecoh. Rentang 90–120 bpm masih berada di bawah 60% DNM (zona pemanasan ringan)."],
+        ["180 hingga 205 denyut per menit","Pengecoh. Rentang 180–205 bpm berada di zona anaerobik maksimal (di atas 85% DNM)."],
+        ["100 hingga 140 denyut per menit","Pengecoh. Batas bawah dan atas tersebut tidak sesuai hasil perhitungan 60%–85% dari 205 bpm."]
+      ],0,null,"svg_denyut"],
+      ["Kebugaran Jasmani","C2","Dalam prinsip latihan <strong>FITT</strong> (Frequency, Intensity, Time, Type), ketentuan berolahraga aerobik sebanyak 3 hingga 5 kali dalam seminggu merujuk pada komponen ....",[
+        ["Frequency (frekuensi latihan)","Benar. Frequency mengatur seberapa sering latihan dilakukan dalam kurun waktu satu minggu."],
+        ["Intensity (intensitas latihan)","Pengecoh. Intensity mengatur seberapa berat beban atau persentase denyut nadi saat berlatih."],
+        ["Time (durasi latihan)","Pengecoh. Time mengatur lama waktu latihan pada setiap sesi, misalnya 30–45 menit."],
+        ["Type (jenis latihan)","Pengecoh. Type menentukan bentuk aktivitas fisik seperti lari, renang, atau bersepeda."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C2","Latihan lari bolak-balik memindahkan benda pada jarak 4 x 10 meter (<strong>shuttle run</strong>) secara spesifik digunakan untuk mengukur dan melatih ....",[
+        ["Kelincahan (agility)","Benar. Shuttle run menuntut perubahan arah cepat secara berulang tanpa kehilangan keseimbangan."],
+        ["Kelentukan otot punggung (flexibility)","Pengecoh. Kelentukan punggung diukur menggunakan tes sit and reach."],
+        ["Kekuatan otot lengan (arm strength)","Pengecoh. Kekuatan otot lengan dilatih dan diukur melalui push-up atau pull-up."],
+        ["Keseimbangan statis (static balance)","Pengecoh. Keseimbangan statis diukur dengan berdiri satu kaki (stork stand)."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C3","Seorang siswa rutin melakukan latihan <strong>push-up</strong> dengan posisi tubuh lurus dari kepala hingga tumit. Kelompok otot utama yang berkembang melalui latihan tersebut adalah ....",[
+        ["Otot dada (pektoralis), bahu depan (deltoid), dan lengan belakang (trisep)","Benar. Gerakan mendorong tubuh pada push-up bertumpu utama pada otot dada, bahu depan, dan trisep."],
+        ["Otot betis (gastroknemius) dan otot paha belakang (hamstring)","Pengecoh. Otot betis dan paha belakang terutama dilatih melalui lari, lompat, atau squat."],
+        ["Otot punggung atas dan otot lengan depan (bisep)","Pengecoh. Otot punggung atas dan bisep lebih dominan bekerja pada gerakan menarik seperti pull-up."],
+        ["Otot leher dan pergelangan kaki","Pengecoh. Leher dan pergelangan kaki bukan penggerak utama pada latihan push-up."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C2","Prinsip latihan <strong>overload</strong> (beban berlebih secara bertahap) dalam program kebugaran jasmani memiliki arti bahwa ....",[
+        ["Beban latihan ditingkatkan sedikit di atas ambang kebiasaan tubuh agar terjadi adaptasi","Benar. Tanpa peningkatan beban bertahap, tubuh berhenti beradaptasi dan kebugaran menjadi stagnan."],
+        ["Latihan harus dilakukan hingga atlet mengalami kelelahan ekstrem setiap hari","Pengecoh. Kelelahan ekstrem tanpa pemulihan justru menyebabkan overtraining dan cedera."],
+        ["Beban latihan dipertahankan selalu sama sepanjang tahun agar otot aman","Pengecoh. Beban yang selalu sama hanya bersifat pemeliharaan, bukan peningkatan kapasitas."],
+        ["Latihan kekuatan langsung dimulai dari beban terberat tanpa pemanasan","Pengecoh. Memulai langsung dari beban terberat melanggar prinsip progresif dan keselamatan."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C4","Mengapa fase <strong>pendinginan (cooling down)</strong> selama 5–10 menit sangat penting dilakukan setelah latihan intensitas tinggi?",[
+        ["Menurunkan denyut jantung secara bertahap dan membantu sirkulasi darah balik agar tidak terjadi pusing","Benar. Pendinginan mencegah penumpukan darah di tungkai (blood pooling) dan mempercepat pemulihan otot."],
+        ["Meningkatkan suhu inti tubuh agar pembakaran kalori berlangsung dua kali lebih cepat","Pengecoh. Pendinginan justru bertujuan menurunkan suhu tubuh secara perlahan."],
+        ["Mempercepat penumpukan asam laktat di otot supaya otot tampak lebih besar","Pengecoh. Pendinginan justru membantu pembersihan sisa metabolisme termasuk asam laktat."],
+        ["Menggantikan kebutuhan konsumsi air minum setelah berolahraga","Pengecoh. Rehidrasi tetap wajib dilakukan dan tidak bisa digantikan oleh pendinginan."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C3","Tes lari multitahap (<strong>Bleep Test</strong>) atau lari 12 menit (Cooper Test) digunakan oleh pelatih olahraga untuk memperkirakan kapasitas ....",[
+        ["VO2Max sebagai indikator daya tahan jantung dan paru-paru","Benar. Kedua tes tersebut merupakan instrumen standar lapangan untuk mengestimasi VO2Max."],
+        ["Kecepatan reaksi start pada jarak 30 meter","Pengecoh. Kecepatan start diukur dengan tes sprint jarak pendek 30–60 meter."],
+        ["Kekuatan genggaman tangan menggunakan dinamometer","Pengecoh. Kekuatan genggaman diukur memakai handgrip dynamometer."],
+        ["Kelentukan sendi panggul dan tulang belakang","Pengecoh. Kelentukan sendi panggul diukur melalui tes sit and reach."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C4","Dalam menyusun program <strong>circuit training</strong> berisi 6 pos latihan, strategi penyusunan urutan pos yang paling tepat untuk mencegah kelelahan lokal terlalu cepat adalah ....",[
+        ["Menyelang-nyeling kelompok otot berbeda antarpos, misalnya tubuh atas, tubuh bawah, lalu otot inti","Benar. Pergantian kelompok otot memberi waktu pulih parsial bagi otot sebelumnya sambil menjaga denyut jantung tetap tinggi."],
+        ["Mengelompokkan seluruh latihan otot lengan pada pos 1 hingga pos 4 secara berurutan","Pengecoh. Melatih satu kelompok otot berurutan memicu kelelahan lokal dini dan menurunkan kualitas teknik."],
+        ["Menghilangkan jeda istirahat sama sekali agar seluruh pos selesai dalam dua menit","Pengecoh. Tanpa jeda terukur, risiko kesalahan postur dan cedera meningkat tajam."],
+        ["Menempatkan peregangan statis lama di antara setiap pos latihan beban","Pengecoh. Peregangan statis terlalu lama di tengah sirkuit menurunkan suhu otot dan daya ledak."]
+      ],0,null,null],
+      ["Kebugaran Jasmani","C5","Seorang siswa ingin meningkatkan skor tes <strong>sit-up</strong> 60 detik sekaligus memperbaiki postur duduknya yang sering membungkuk. Kombinasi latihan rumah paling efektif dan aman adalah ....",[
+        ["Plank, crunch terkontrol, dan latihan penguatan otot punggung atas secara rutin 3 kali seminggu","Benar. Penguatan otot inti (core) dan punggung atas bekerja sinergis menstabilkan tulang belakang serta meningkatkan daya tahan perut."],
+        ["Melakukan sit-up cepat dengan menghentak leher sebanyak 200 kali setiap malam","Pengecoh. Menghentak leher berisiko mencederai tulang leher dan latihan setiap hari tanpa jeda menghambat pemulihan."],
+        ["Hanya melakukan lari jarak jauh tanpa latihan penguatan otot perut maupun punggung","Pengecoh. Lari jarak jauh baik untuk jantung, tetapi tidak secara spesifik menguatkan otot perut dan punggung atas."],
+        ["Menahan napas selama melakukan gerakan perut agar tekanan rongga perut maksimal","Pengecoh. Menahan napas berisiko meningkatkan tekanan darah mendadak; pernapasan harus tetap teratur."]
+      ],0,null,null],
+
+      /* BOLA VOLI (10) */
+      ["Bola Voli","C1","Perhatikan ilustrasi lapangan bola voli. Ukuran standar panjang dan lebar lapangan bola voli internasional adalah ....",[
+        ["Panjang 18 meter dan lebar 9 meter dengan garis serang 3 meter dari net","Benar. Lapangan voli berukuran 18 m x 9 m, terbagi dua kotak 9 m x 9 m dengan garis serang 3 m."],
+        ["Panjang 28 meter dan lebar 15 meter dengan garis serang 6 meter","Pengecoh. Ukuran 28 m x 15 m adalah standar lapangan bola basket FIBA."],
+        ["Panjang 20 meter dan lebar 10 meter dengan garis serang 4 meter","Pengecoh. Ukuran tersebut tidak sesuai regulasi resmi FIVB."],
+        ["Panjang 16 meter dan lebar 8 meter dengan garis serang 2 meter","Pengecoh. Ukuran tersebut lebih kecil dari standar lapangan bola voli indoor."]
+      ],0,null,"svg_voli_lap"],
+      ["Bola Voli","C1","Berdasarkan ilustrasi tinggi net bola voli, standar ketinggian net resmi untuk kategori <strong>putra</strong> dan <strong>putri</strong> secara berurutan adalah ....",[
+        ["2,43 meter untuk putra dan 2,24 meter untuk putri","Benar. Standar FIVB menetapkan tinggi net senior putra 2,43 m dan putri 2,24 m."],
+        ["2,24 meter untuk putra dan 2,43 meter untuk putri","Pengecoh. Angka tersebut terbalik antara kategori putra dan putri."],
+        ["2,50 meter untuk putra dan 2,30 meter untuk putri","Pengecoh. Ketinggian tersebut melebihi standar resmi FIVB."],
+        ["2,35 meter untuk putra dan 2,15 meter untuk putri","Pengecoh. Ketinggian tersebut berada di bawah standar resmi senior."]
+      ],0,null,"svg_voli_net"],
+      ["Bola Voli","C2","Perhatikan diagram rotasi lapangan bola voli. Ketika tim penerima servis berhasil memenangkan reli dan merebut hak servis, seluruh pemain wajib melakukan rotasi satu posisi ke arah ....",[
+        ["Searah jarum jam sehingga pemain posisi 2 berpindah ke posisi 1 untuk melakukan servis","Benar. Rotasi bola voli selalu searah jarum jam: 2 ke 1, 1 ke 6, 6 ke 5, 5 ke 4, 4 ke 3, dan 3 ke 2."],
+        ["Berlawanan arah jarum jam sehingga pemain posisi 6 berpindah ke posisi 1","Pengecoh. Rotasi berlawanan jarum jam melanggar aturan posisi resmi bola voli."],
+        ["Bebas bertukar tempat sesuai keinginan kapten sebelum peluit servis berbunyi","Pengecoh. Posisi saat servis harus mengikuti urutan rotasi resmi agar tidak terkena fault posisi."],
+        ["Maju lurus dari barisan belakang langsung ke barisan depan tanpa memutar","Pengecoh. Rotasi dilakukan memutar, bukan sekadar tukar baris depan dan belakang."]
+      ],0,null,"svg_voli_lap"],
+      ["Bola Voli","C2","Kesalahan paling umum saat melakukan <strong>passing bawah</strong> yang mengakibatkan bola melambung ke belakang kepala sendiri adalah ....",[
+        ["Mengayunkan kedua lengan terlalu tinggi melebihi bahu dengan siku tertekuk","Benar. Ayunan melewati bahu mengarahkan bidang pantul lengan ke belakang, bukan ke depan atas."],
+        ["Menekuk kedua lutut sedikit saat menunggu datangnya bola","Pengecoh. Menekuk lutut justru merupakan sikap siap yang benar untuk mendorong bola."],
+        ["Merapatkan kedua lengan lurus ke depan bawah sebelum kontak bola","Pengecoh. Merapatkan dan meluruskan lengan adalah teknik dasar passing bawah yang tepat."],
+        ["Mengenakan bola tepat pada bagian lengan bawah di atas pergelangan tangan","Pengecoh. Bagian lengan bawah di atas pergelangan merupakan titik perkenaan ideal."]
+      ],0,null,null],
+      ["Bola Voli","C3","Pada teknik <strong>passing atas</strong>, posisi jari-jari tangan yang tepat saat menerima dan mendorong bola adalah ....",[
+        ["Jari-jari terbuka lentur membentuk mangkuk di atas dahi dengan dorongan dari ruas jari dan ekstensi siku","Benar. Kontak bola pada ujung ruas jari yang lentur menghasilkan umpan akurat tanpa pelanggaran double."],
+        ["Telapak tangan dirapatkan datar lalu memukul bola keras ke atas","Pengecoh. Memukul dengan telapak tangan membuat arah bola liar dan rawan pelanggaran."],
+        ["Bola ditangkap terlebih dahulu di depan dada lalu dilemparkan ke arah spiker","Pengecoh. Menangkap atau menahan bola termasuk pelanggaran carrying (held ball)."],
+        ["Kedua tangan mengepal rapat di depan wajah untuk menahan laju bola","Pengecoh. Tangan mengepal tidak mampu mengontrol arah umpan atas secara presisi."]
+      ],0,null,null],
+      ["Bola Voli","C2","Peran khusus pemain <strong>libero</strong> dalam permainan bola voli yang membedakannya dari pemain lain adalah ....",[
+        ["Spesialis pertahanan barisan belakang yang memakai seragam berbeda dan tidak boleh melakukan smash di atas tinggi net","Benar. Libero bebas keluar-masuk menggantikan pemain belakang, tetapi dilarang menyerang di atas bibir net dan dilarang melakukan blok."],
+        ["Penyerang utama di posisi 4 yang memiliki hak melakukan servis dua kali berturut-turut","Pengecoh. Penyerang posisi 4 adalah outside hitter, bukan libero."],
+        ["Satu-satunya pemain yang diperbolehkan menyentuh net saat melakukan blocking","Pengecoh. Tidak ada pemain yang boleh menyentuh pita atas net saat aksi bermain."],
+        ["Kapten tim yang bertugas mengatur rotasi sekaligus menjadi pengumpan utama di depan net","Pengecoh. Libero tidak boleh menjadi kapten tim atau melakukan umpan atas dari dalam zona serang untuk dismash di atas net."]
+      ],0,null,null],
+      ["Bola Voli","C2","Dalam sistem perhitungan skor <strong>rally point</strong> bola voli modern, satu set reguler (set 1 hingga set 4) dimenangkan oleh tim yang lebih dahulu mencapai ....",[
+        ["25 poin dengan selisih minimal 2 poin dari lawan","Benar. Jika skor imbang 24–24 (deuce), permainan dilanjutkan hingga salah satu tim unggul 2 poin."],
+        ["15 poin dengan selisih minimal 1 poin dari lawan","Pengecoh. Skor 15 poin (tetap dengan selisih 2 poin) hanya berlaku pada set penentuan (set ke-5)."],
+        ["21 poin dengan sistem pindah bola tanpa poin bagi penerima servis","Pengecoh. Sistem 21 poin berlaku pada bulu tangkis, bukan bola voli."],
+        ["30 poin mutlak tanpa perlu selisih dua poin","Pengecoh. Bola voli tidak membatasi skor maksimal 30 pada set reguler."]
+      ],0,null,null],
+      ["Bola Voli","C3","Urutan tahapan gerakan yang benar dalam melakukan serangan <strong>smash (spike)</strong> bola voli adalah ....",[
+        ["Langkah awalan, tolakan dua kaki, melayang dan memukul bola di titik tertinggi, lalu mendarat mengeper","Benar. Mendarat dengan kedua kaki mengeper meredam beban lutut sekaligus menjaga keseimbangan agar tidak menyentuh net."],
+        ["Melompat di tempat tanpa awalan lalu memukul bola saat tubuh mulai turun","Pengecoh. Memukul saat tubuh turun mengurangi sudut tajam dan kekuatan smash."],
+        ["Berlari lurus hingga melewati garis tengah di bawah net sebelum memukul bola","Pengecoh. Melewati garis tengah dan mengganggu lawan merupakan pelanggaran."],
+        ["Menolak dengan satu kaki seperti lay-up basket lalu mendarat dengan lutut terkunci","Pengecoh. Smash voli umumnya bertumpu dua kaki untuk tinggi vertikal maksimal dan mendarat mengeper."]
+      ],0,null,null],
+      ["Bola Voli","C4","Saat melakukan <strong>blocking</strong> terhadap smash keras lawan, posisi kedua telapak tangan dan jari yang paling efektif adalah ....",[
+        ["Jari-jari dibuka lebar dan ditegangkan sedikit condong masuk ke bidang lawan tanpa menyentuh net","Benar. Mencondongkan tangan melewati bidang atas net menutup ruang pantul agar bola jatuh langsung ke area lawan."],
+        ["Kedua telapak tangan dirapatkan ke belakang agar bola memantul ke arah lapangan sendiri","Pengecoh. Tangan condong ke belakang membuat bola terpantul masuk ke area sendiri (block out)."],
+        ["Mata dipejamkan saat melompat agar tidak terkejut oleh kecepatan bola smash","Pengecoh. Blocker harus tetap membuka mata mengikuti arah bola dan ayunan lengan spiker."],
+        ["Melompat lebih dahulu dua detik sebelum pengumpan lawan melepaskan bola","Pengecoh. Melompat terlalu awal membuat blocker sudah turun saat spiker memukul bola."]
+      ],0,null,null],
+      ["Bola Voli","C5","Tim Anda tertinggal 22–23 pada set keempat karena blok ganda lawan selalu rapat menjaga penyerang posisi 4. Keputusan taktis paling cerdas bagi seorang <strong>setter</strong> adalah ....",[
+        ["Memberikan umpan cepat (quick) kepada middle blocker di posisi 3 atau umpan balik ke posisi 2 yang hanya dijaga satu blocker","Benar. Mengalihkan serangan memecah fokus blok ganda lawan sehingga tercipta celah tembak lebih terbuka."],
+        ["Tetap memaksakan umpan tinggi melambung ke posisi 4 agar penyerang melatih mentalnya","Pengecoh. Umpan tinggi ke area yang dijaga rapat memudahkan lawan mencetak poin blok."],
+        ["Langsung mendorong bola pelan ke tengah lapangan lawan tanpa melompat setiap kali menerima bola","Pengecoh. Bola pelan mudah dibaca libero lawan untuk membangun serangan balik."],
+        ["Meminta libero melompat melakukan smash keras dari garis depan net","Pengecoh. Libero melanggar aturan jika melakukan serangan di atas ketinggian net."]
+      ],0,null,null],
+
+      /* SENAM LANTAI (10) */
+      ["Senam Lantai","C1","Perhatikan ilustrasi tahapan guling depan. Bagian tubuh yang pertama kali menyentuh matras saat melakukan <strong>guling depan (forward roll)</strong> yang aman adalah ....",[
+        ["Tengkuk (punggung bagian atas dekat bahu) dengan dagu menempel di dada","Benar. Menempelkan dagu ke dada melindungi tulang leher sehingga tubuh berguling mulus di atas tengkuk."],
+        ["Ubun-ubun kepala sebagai titik tumpu utama seluruh berat badan","Pengecoh. Bertumpu pada ubun-ubun berisiko tinggi mencederai tulang leher."],
+        ["Dahi bagian depan sambil mendongakkan kepala ke atas","Pengecoh. Mendongakkan kepala membuat punggung lurus dan gagal membulat."],
+        ["Kedua siku ditekuk tajam menancap langsung ke matras","Pengecoh. Tumpuan awal menggunakan kedua telapak tangan, bukan siku."]
+      ],0,null,"svg_senam_guling"],
+      ["Senam Lantai","C2","Perhatikan ilustrasi sikap lilin dan kayang. Titik tumpuan utama berat badan pada gerakan <strong>sikap lilin</strong> berada pada ....",[
+        ["Pundak atau bahu bagian atas dibantu kedua tangan yang menopang pinggang","Benar. Pundak menjadi landasan kokoh sementara kedua siku bertumpu di matras menopang pinggang agar tungkai lurus vertikal."],
+        ["Ujung kepala dan kedua telapak kaki secara bersamaan","Pengecoh. Pada sikap lilin kedua kaki diangkat lurus ke atas, bukan menumpu di matras."],
+        ["Kedua telapak tangan lurus ke bawah seperti posisi handstand","Pengecoh. Tumpuan kedua telapak tangan dengan tubuh terbalik adalah handstand."],
+        ["Tulang ekor dan punggung bagian bawah","Pengecoh. Punggung bawah justru terangkat ke atas saat sikap lilin dilakukan dengan benar."]
+      ],0,null,"svg_senam_lilin"],
+      ["Senam Lantai","C2","Pada gerakan <strong>guling belakang (backward roll)</strong>, posisi kedua telapak tangan sebelum pinggul bergulir melewati kepala harus ....",[
+        ["Diletakkan di samping telinga dengan telapak menghadap ke atas agar siap mendorong matras","Benar. Dorongan kuat kedua tangan di samping telinga memberi ruang bagi leher dan membantu tubuh bangkit ke posisi jongkok."],
+        ["Diluruskan ke depan lutut sepanjang gerakan hingga selesai","Pengecoh. Tangan yang tetap di depan tidak dapat menopang beban tubuh saat melewati bahu."],
+        ["Disilangkan di depan dada untuk menjaga keseimbangan","Pengecoh. Menyilangkan tangan di dada membuat beban tubuh menumpu penuh pada leher."],
+        ["Diletakkan di belakang punggung untuk menahan pinggul","Pengecoh. Posisi tangan di belakang punggung menghambat putaran badan ke belakang."]
+      ],0,null,null],
+      ["Senam Lantai","C3","Untuk membantu teman yang baru belajar melakukan gerakan <strong>kayang</strong> dari posisi tidur telentang, posisi penolong yang paling tepat dan aman adalah ....",[
+        ["Berdiri atau berlutut di samping tubuh pelaku sambil menopang bagian punggung/pinggangnya saat diangkat","Benar. Menopang pinggang dari samping menjaga kestabilan tulang belakang dan mencegah pelaku jatuh mendadak."],
+        ["Berdiri tepat di atas kepala pelaku sambil menarik kedua lengannya ke belakang","Pengecoh. Menarik lengan dari depan kepala berisiko mencederai sendi bahu."],
+        ["Menekan lutut pelaku sekuat mungkin ke arah matras","Pengecoh. Menekan lutut tidak membantu mengangkat pinggul dan menghambat keseimbangan kaki."],
+        ["Mendorong perut pelaku dari bawah menggunakan satu kaki","Pengecoh. Bantuan senam lantai wajib menggunakan kedua tangan secara terkontrol, bukan kaki."]
+      ],0,null,"svg_senam_lilin"],
+      ["Senam Lantai","C2","Gerakan senam lantai yang dilakukan dengan memutar tubuh ke samping menyerupai roda berputar, bertumpu secara bergantian pada tangan kiri, tangan kanan, kaki kanan, dan kaki kiri disebut ....",[
+        ["Meroda (cartwheel)","Benar. Meroda merupakan gerakan rotasi lateral dengan tumpuan tangan dan kaki secara bergantian dalam satu garis lurus."],
+        ["Guling lenting (neckspring)","Pengecoh. Guling lenting adalah gerakan melenting ke depan menggunakan lecutan tungkai."],
+        ["Lompat harimau (tiger sprong)","Pengecoh. Lompat harimau adalah variasi guling depan yang diawali tolakan melayang."],
+        ["Berdiri dengan kepala (headstand)","Pengecoh. Headstand merupakan gerakan keseimbangan statis bertumpu pada kepala dan kedua tangan."]
+      ],0,null,null],
+      ["Senam Lantai","C3","Pada gerakan <strong>headstand</strong> (berdiri dengan kepala), posisi titik tumpu kepala dan kedua telapak tangan di atas matras harus membentuk ....",[
+        ["Segitiga sama sisi agar bidang tumpu stabil dan seimbang","Benar. Pola segitiga sama sisi antara dahi/kepala bagian atas dan kedua telapak tangan menciptakan basis keseimbangan paling kokoh."],
+        ["Satu garis lurus sejajar bahu agar tubuh mudah berguling ke depan","Pengecoh. Posisi satu garis lurus sangat tidak stabil dan membuat tubuh mudah roboh ke depan atau belakang."],
+        ["Jarak sangat rapat hingga kedua telapak tangan menempel di telinga","Pengecoh. Basis tumpuan terlalu sempit menyulitkan kontrol keseimbangan tubuh."],
+        ["Posisi satu tangan di depan kepala dan satu tangan di belakang kepala","Pengecoh. Tumpuan asimetris merusak keseimbangan sumbu tubuh."]
+      ],0,null,null],
+      ["Senam Lantai","C4","Mengapa gerakan <strong>guling lenting (neckspring)</strong> memerlukan lecutan serentak kedua tungkai ke depan atas tepat saat punggung bagian atas menyentuh matras?",[
+        ["Untuk menghasilkan momentum dorong ke atas depan sehingga tubuh dapat melenting dan mendarat berdiri","Benar. Kombinasi lecutan tungkai dan tolakan kedua tangan mengubah energi rotasi menjadi daya lenting."],
+        ["Agar tubuh berhenti diam dalam posisi sikap lilin selama lima detik","Pengecoh. Guling lenting adalah gerak dinamis berkelanjutan, bukan berhenti statis."],
+        ["Untuk memperlambat putaran tubuh agar kepala dapat menumpu lebih lama","Pengecoh. Memperlambat putaran justru membuat tubuh gagal melenting dan jatuh terduduk."],
+        ["Agar kedua kaki mendarat terpisah lebar ke arah samping kanan dan kiri","Pengecoh. Pendaratan guling lenting dilakukan dengan kedua kaki rapat dan lutut mengeper."]
+      ],0,null,null],
+      ["Senam Lantai","C3","Seorang siswa berlatih <strong>handstand</strong>, tetapi tubuhnya selalu langsung jatuh kembali ke arah posisi awal tolakan sebelum sempat tegak. Penyebab dan perbaikan paling tepat adalah ....",[
+        ["Ayunan kaki penolak terlalu lemah; perbaiki dengan ayunan tungkai lebih bertenaga hingga pinggul tepat di atas bahu","Benar. Jika pinggul belum mencapai garis vertikal bahu, gravitasi langsung menarik tubuh kembali ke titik awal."],
+        ["Kedua siku terlalu lurus; perbaiki dengan menekuk kedua siku hingga dagu menyentuh matras","Pengecoh. Pada handstand kedua lengan justru harus lurus dan terkunci kuat menopang tubuh."],
+        ["Jari-jari tangan dibuka; perbaiki dengan mengepalkan kedua tangan di matras","Pengecoh. Jari-jari yang terbuka lebar justru penting untuk mengontrol keseimbangan."],
+        ["Pandangan mengarah ke sela-sela tangan; perbaiki dengan menundukkan kepala penuh ke dada","Pengecoh. Pandangan memang diarahkan ke titik di antara kedua tangan agar tubuh stabil."]
+      ],0,null,null],
+      ["Senam Lantai","C4","Fungsi utama penggunaan <strong>matras senam</strong> dengan ketebalan dan kepadatan standar dalam latihan senam lantai adalah ....",[
+        ["Meredam gaya benturan saat pendaratan atau berguling sehingga meminimalkan risiko cedera sendi dan tulang","Benar. Matras menyerap energi kinetik benturan tanpa membuat tumpuan menjadi terlalu empuk atau goyah."],
+        ["Menambah ketinggian pantulan tubuh seperti alat trampolin","Pengecoh. Matras senam lantai dirancang untuk meredam benturan, bukan memantulkan seperti trampolin."],
+        ["Membuat permukaan menjadi licin agar gerakan meroda lebih cepat","Pengecoh. Permukaan licin justru berbahaya karena menyebabkan tangan dan kaki tergelincir."],
+        ["Menggantikan kebutuhan pemanasan otot sebelum berlatih","Pengecoh. Pemanasan tetap wajib dilakukan untuk menyiapkan otot dan persendian."]
+      ],0,null,null],
+      ["Senam Lantai","C5","Saat merancang rangkaian tiga gerakan senam lantai yang mengalir mulus untuk ujian praktik, urutan kombinasi yang paling logis secara transisi posisi akhir ke posisi awal berikutnya adalah ....",[
+        ["Guling depan berakhir jongkok, lanjut berdiri lalu meroda, dan diakhiri sikap lilin dari posisi tidur telentang","Benar. Transisi jongkok ke berdiri untuk meroda lalu turun ke sikap lilin mengalir natural tanpa jeda canggung."],
+        ["Sikap lilin langsung melompat menjadi lompat harimau tanpa berdiri","Pengecoh. Lompat harimau membutuhkan awalan lari dan tolakan kaki, tidak mungkin dimulai langsung dari sikap lilin."],
+        ["Kayang langsung dilanjutkan lari cepat 20 meter di atas matras tunggal","Pengecoh. Matras tunggal tidak cukup panjang untuk lari 20 meter dan transisinya tidak aman."],
+        ["Handstand langsung menjatuhkan punggung datar ke matras tanpa menekuk kepala","Pengecoh. Menjatuhkan punggung datar dari handstand sangat berbahaya bagi tulang belakang."]
+      ],0,null,null],
+
+      /* BOLA BASKET (10) */
+      ["Bola Basket","C1","Perhatikan ilustrasi lapangan bola basket FIBA. Ukuran panjang dan lebar lapangan standar internasional serta tinggi ring dari lantai adalah ....",[
+        ["Panjang 28 meter, lebar 15 meter, dan tinggi ring 3,05 meter","Benar. Regulasi FIBA menetapkan lapangan 28 m x 15 m dengan tinggi ring 3,05 m (10 kaki)."],
+        ["Panjang 18 meter, lebar 9 meter, dan tinggi ring 2,43 meter","Pengecoh. Ukuran tersebut merupakan dimensi lapangan dan net bola voli putra."],
+        ["Panjang 32 meter, lebar 18 meter, dan tinggi ring 3,50 meter","Pengecoh. Ukuran tersebut lebih besar dari standar resmi FIBA maupun NBA."],
+        ["Panjang 24 meter, lebar 12 meter, dan tinggi ring 2,80 meter","Pengecoh. Ukuran tersebut di bawah standar resmi bola basket."]
+      ],0,null,"svg_basket_lap"],
+      ["Bola Basket","C2","Dalam pertandingan bola basket, sistem perolehan angka yang berlaku untuk lemparan bebas (free throw), tembakan di dalam garis lengkung, dan tembakan di luar garis 6,75 meter secara berurutan adalah ....",[
+        ["1 poin, 2 poin, dan 3 poin","Benar. Free throw bernilai 1 poin, field goal di dalam busur bernilai 2 poin, dan di luar busur 6,75 m bernilai 3 poin."],
+        ["2 poin, 3 poin, dan 4 poin","Pengecoh. Bola basket resmi tidak memiliki tembakan bernilai 4 poin."],
+        ["1 poin, 1 poin, dan 2 poin","Pengecoh. Tembakan lapangan di dalam busur bernilai 2 poin, bukan 1 poin."],
+        ["1 poin, 3 poin, dan 2 poin","Pengecoh. Nilai tembakan di dalam dan di luar garis 3 poin terbalik."]
+      ],0,null,"svg_basket_lap"],
+      ["Bola Basket","C2","Tujuan utama memilih teknik operan pantul (<strong>bounce pass</strong>) saat menghadapi pemain bertahan yang bertubuh tinggi dan mengangkat kedua tangannya adalah ....",[
+        ["Menghindari jangkauan tangan lawan di atas dengan memantulkan bola melewati celah bawah menuju rekan","Benar. Bounce pass memanfaatkan ruang bawah di sekitar pinggang/lutut lawan yang sulit dijangkau tangan yang terangkat."],
+        ["Melambungkan bola setinggi mungkin melewati papan pantul ring lawan","Pengecoh. Operan melambung tinggi di atas kepala adalah overhead pass atau lob pass."],
+        ["Memperlambat tempo permainan agar waktu 24 detik cepat habis","Pengecoh. Bounce pass tetap dilakukan cepat dan tajam, bukan untuk mengulur waktu."],
+        ["Memudahkan lawan merebut bola di tengah lapangan","Pengecoh. Justru sebaliknya, bounce pass melindungi bola dari intersepsi."]
+      ],0,null,null],
+      ["Bola Basket","C2","Dalam permainan bola basket, gerakan <strong>pivot</strong> dilakukan dengan cara ....",[
+        ["Memutar badan ke segala arah dengan satu kaki tetap menjadi poros di lantai sementara kaki lain melangkah","Benar. Pivot berguna melindungi bola dari rebutan lawan dan membuka sudut operan atau tembakan."],
+        ["Melangkah tiga langkah berturut-turut tanpa memantulkan bola ke lantai","Pengecoh. Melangkah lebih dari batas langkah tanpa dribble adalah pelanggaran travelling."],
+        ["Memantulkan bola menggunakan kedua tangan secara bersamaan","Pengecoh. Memantulkan bola dengan dua tangan bersamaan adalah pelanggaran double dribble."],
+        ["Melompat setinggi mungkin lalu mendarat kembali sebelum melepaskan bola","Pengecoh. Melompat dan mendarat kembali dengan bola di tangan termasuk travelling."]
+      ],0,null,null],
+      ["Bola Basket","C3","Perhatikan ilustrasi lay-up sisi kanan. Urutan langkah kaki dan tolakan yang benar sebelum melepaskan bola dengan tangan kanan adalah ....",[
+        ["Melangkah kaki kanan, disusul kaki kiri sebagai tumpuan tolakan, sambil mengangkat lutut kanan dan melepaskan bola","Benar. Tolakan kaki kiri memberi keseimbangan dan ketinggian optimal saat tangan kanan mengarahkan bola ke papan pantul."],
+        ["Melangkah kaki kiri, lalu kaki kanan sebagai tolakan, sambil melepaskan bola dengan kedua tangan dari bawah","Pengecoh. Lay-up sisi kanan bertolak dengan kaki kiri dan dilepaskan satu tangan kanan agar jangkauan maksimal."],
+        ["Berhenti total di garis tiga poin lalu melempar bola lurus ke ring","Pengecoh. Itu merupakan tembakan jarak jauh, bukan lay-up."],
+        ["Melangkah empat langkah cepat sambil memegang bola di atas kepala","Pengecoh. Empat langkah tanpa dribble melanggar aturan travelling."]
+      ],0,null,"svg_basket_layup"],
+      ["Bola Basket","C3","Prinsip menembak bola basket yang dikenal dengan akronim <strong>BEEF</strong> (Balance, Eyes, Elbow, Follow-through) menekankan bahwa posisi siku (Elbow) saat menembak harus ....",[
+        ["Lurus sejajar mengarah ke ring tepat di bawah bola, tidak melebar ke samping","Benar. Siku yang lurus di bawah bola menjaga lintasan tembakan tetap lurus dan konsisten."],
+        ["Dilebarkan sejauh mungkin ke samping agar dorongan bola lebih keras","Pengecoh. Siku melebar membuat arah tembakan mudah melenceng ke kiri atau kanan."],
+        ["Ditekuk menempel erat ke perut sebelum bola dilemparkan","Pengecoh. Posisi bola seharusnya di atas bahu/dahi, bukan menempel di perut."],
+        ["Lurus terkunci tanpa menekuk pergelangan tangan saat bola lepas","Pengecoh. Follow-through justru memerlukan lecutan pergelangan tangan ke bawah agar bola berputar balik (backspin)."]
+      ],0,null,null],
+      ["Bola Basket","C2","Seorang pemain penyerang berdiri diam di dalam area bersyarat (<strong>key / paint area</strong>) lawan selama lebih dari 3 detik saat timnya menguasai bola. Pelanggaran yang terjadi adalah ....",[
+        ["Three-second violation (pelanggaran 3 detik)","Benar. Pemain penyerang dilarang berada di dalam area bersyarat lawan lebih dari 3 detik berturut-turut saat timnya menguasai bola."],
+        ["Twenty-four second violation (pelanggaran 24 detik)","Pengecoh. Pelanggaran 24 detik terjadi jika tim gagal menembak mengenai ring dalam batas waktu serangan."],
+        ["Backcourt violation (pelanggaran backball)","Pengecoh. Backcourt terjadi jika bola yang sudah melewati garis tengah dikembalikan ke area pertahanan sendiri."],
+        ["Personal foul (pelanggaran kontak fisik)","Pengecoh. Personal foul terjadi akibat kontak fisik ilegal terhadap lawan."]
+      ],0,null,"svg_basket_lap"],
+      ["Bola Basket","C4","Mengapa dalam melakukan <strong>dribbling</strong> yang efektif, pemain dianjurkan memantulkan bola dengan ujung jari (bukan telapak tangan) dan pandangan mengarah ke depan?",[
+        ["Ujung jari memberi kontrol arah dan kecepatan bola lebih presisi, sementara pandangan ke depan memudahkan membaca posisi rekan dan lawan","Benar. Kontrol jari menjaga bola tidak mudah lepas dan visi lapangan membuka peluang operan cepat."],
+        ["Memantulkan dengan telapak tangan melanggar aturan resmi permainan bola basket","Pengecoh. Memantul dengan telapak tangan tidak langsung pelanggaran, tetapi sangat tidak efektif dan mudah direbut."],
+        ["Pandangan ke depan membuat pantulan bola selalu melambung di atas kepala","Pengecoh. Pantulan dribble ideal justru setinggi pinggang atau lebih rendah saat dijaga ketat."],
+        ["Ujung jari menghasilkan bunyi pantulan lebih keras untuk menakuti lawan","Pengecoh. Tujuan teknik dribble adalah kontrol dan keamanan bola, bukan bunyi pantulan."]
+      ],0,null,null],
+      ["Bola Basket","C4","Keunggulan utama pola pertahanan <strong>man-to-man defense</strong> dibandingkan <strong>zone defense</strong> adalah ....",[
+        ["Setiap pemain bertahan memiliki tanggung jawab jelas menjaga satu lawan sehingga efektif menekan penembak jitu jarak jauh","Benar. Man-to-man menutup ruang tembak perimeter lawan secara rapat dibandingkan zone yang menyisakan celah di luar busur."],
+        ["Pemain bertahan tidak perlu banyak berlari sehingga sangat menghemat stamina","Pengecoh. Justru zone defense yang relatif lebih hemat stamina dibanding man-to-man."],
+        ["Seluruh lima pemain bertahan cukup berdiri berkumpul di bawah ring","Pengecoh. Berkumpul di bawah ring adalah bentuk pertahanan area sempit, bukan man-to-man."],
+        ["Pemain bertahan diperbolehkan melakukan kontak badan keras tanpa terkena foul","Pengecoh. Aturan pelanggaran kontak fisik berlaku sama pada semua pola pertahanan."]
+      ],0,null,null],
+      ["Bola Basket","C5","Sisa waktu pertandingan tinggal 8 detik dan tim Anda tertinggal 2 poin. Lawan menerapkan pertahanan ketat di dalam area 2 poin (paint area). Strategi serangan paling efektif untuk membalikkan keadaan adalah ....",[
+        ["Menarik pertahanan lawan ke dalam lewat penetrasi cepat lalu mengumpan keluar (kick-out) kepada penembak 3 poin yang bebas","Benar. Strategi drive-and-kick memaksa penjaga membantu ke dalam sehingga penembak 3 poin mendapat ruang terbuka untuk unggul 1 poin."],
+        ["Memperlambat dribble di tengah lapangan hingga detik ke-1 lalu menembak dari jarak 15 meter","Pengecoh. Tembakan spekulatif dari tengah lapangan memiliki persentase masuk sangat rendah."],
+        ["Memaksakan lay-up menabrak tiga pemain bertahan tinggi di bawah ring","Pengecoh. Menabrak tiga penjaga sangat berisiko terkena blok atau pelanggaran offensive foul."],
+        ["Melakukan operan bolak-balik di area pertahanan sendiri untuk menunggu lawan kelelahan","Pengecoh. Waktu hanya tersisa 8 detik sehingga tim harus segera menyerang."]
+      ],0,null,null]
+    ],
+
+    bindo: [
+      /* TEKS DESKRIPSI (17) */
+      ["Teks Deskripsi","C1","Berdasarkan Teks Bacaan 1, objek utama yang digambarkan oleh penulis adalah ....",[
+        ["Keindahan alam Teluk Kiluan di Provinsi Lampung pada pagi hari","Benar. Seluruh rincian paragraf memusatkan perhatian pada panorama Teluk Kiluan saat fajar."],
+        ["Proses migrasi tahunan lumba-lumba di Samudra Hindia","Pengecoh. Lumba-lumba hanya disebut sebagai salah satu rincian daya tarik teluk."],
+        ["Sejarah terbentuknya bukit karang di pesisir selatan Sumatra","Pengecoh. Teks tidak membahas sejarah geologis terbentuknya karang."],
+        ["Kehidupan sehari-hari nelayan tradisional di Provinsi Lampung","Pengecoh. Aktivitas nelayan tidak disinggung dalam teks bacaan."]
+      ],0,"p_desk1",null],
+      ["Teks Deskripsi","C2","Perhatikan bagan struktur Teks Deskripsi. Kalimat pertama pada Teks Bacaan 1 (<em>Teluk Kiluan terletak di ujung selatan Provinsi Lampung dan dikenal sebagai salah satu perairan paling tenang di pesisir Sumatra</em>) termasuk bagian ....",[
+        ["Identifikasi (gambaran umum)","Benar. Bagian identifikasi memperkenalkan nama objek, lokasi, dan gambaran umum sebelum masuk ke rincian."],
+        ["Deskripsi bagian","Pengecoh. Deskripsi bagian memuat perincian fisik seperti warna air, bukit karang, dan aroma laut."],
+        ["Simpulan atau kesan","Pengecoh. Simpulan berada di bagian penutup teks."],
+        ["Orientasi konflik","Pengecoh. Orientasi konflik merupakan struktur teks narasi/cerpen, bukan teks deskripsi."]
+      ],0,"p_desk1","svg_struktur_desk"],
+      ["Teks Deskripsi","C3","Penggunaan majas pada frasa <em>permukaan air laut yang biru kehijauan berkilau bagai hamparan kaca raksasa</em> adalah ....",[
+        ["Majas simile (perumpamaan)","Benar. Pembandingan langsung menggunakan kata pembanding eksplisit 'bagai' merupakan ciri khas majas simile."],
+        ["Majas hiperbola","Pengecoh. Hiperbola melebih-lebihkan kenyataan secara ekstrem, sedangkan kalimat ini fokus pada perumpamaan dengan kata 'bagai'."],
+        ["Majas ironi","Pengecoh. Ironi adalah sindiran halus dengan makna berkebalikan."],
+        ["Majas litotes","Pengecoh. Litotes merendahkan diri secara berlebihan."]
+      ],0,"p_desk1",null],
+      ["Teks Deskripsi","C2","Frasa <em>debur ombak kecil menyapa bibir pantai</em> pada Teks Bacaan 1 menggunakan majas ....",[
+        ["Personifikasi","Benar. Ombak (benda mati) diberi sifat manusiawi yaitu 'menyapa'."],
+        ["Metafora","Pengecoh. Metafora membandingkan dua hal secara langsung tanpa sifat insani yang menonjol."],
+        ["Repetisi","Pengecoh. Tidak ada pengulangan kata yang sama berturut-turut."],
+        ["Antitesis","Pengecoh. Tidak ada pasangan kata yang saling berlawanan makna."]
+      ],0,"p_desk1",null],
+      ["Teks Deskripsi","C2","Kalimat <em>Aroma garam laut bercampur wangi pepohonan kelapa langsung terasa sejuk menyentuh wajah</em> memadukan dua jenis citraan (imaji), yaitu ....",[
+        ["Citraan penciuman dan citraan perabaan","Benar. 'Aroma garam laut/wangi pepohonan' merangsang indra penciuman, sedangkan 'sejuk menyentuh wajah' merangsang indra perabaan."],
+        ["Citraan penglihatan dan citraan pendengaran","Pengecoh. Kalimat tersebut tidak menonjolkan warna/bentuk maupun bunyi."],
+        ["Citraan pengecapan dan citraan gerak","Pengecoh. Tidak ada rasa lidah atau gerakan fisik yang digambarkan pada kalimat itu."],
+        ["Citraan pendengaran dan citraan perabaan","Pengecoh. Tidak terdapat unsur bunyi dalam kalimat tersebut."]
+      ],0,"p_desk1",null],
+      ["Teks Deskripsi","C4","Sudut pandang yang dibangun penulis dalam Teks Bacaan 1 agar pembaca seolah-olah ikut hadir di Teluk Kiluan adalah ....",[
+        ["Sudut pandang pengamat langsung yang menghadirkan detail pancaindra secara berurutan","Benar. Penulis memandu indra penglihatan, pendengaran, penciuman, dan perabaan pembaca secara hidup."],
+        ["Sudut pandang aku sebagai tokoh utama yang berkonflik dengan alam","Pengecoh. Tidak ada kata ganti 'aku' maupun konflik tokoh dalam teks."],
+        ["Sudut pandang peneliti statistik yang hanya memaparkan angka kedalaman laut","Pengecoh. Teks tidak memuat angka statistik atau data laboratorium."],
+        ["Sudut pandang instruksional yang memberikan langkah-langkah berenang","Pengecoh. Teks bukan teks prosedur melainkan deskripsi suasana."]
+      ],0,"p_desk1",null],
+      ["Teks Deskripsi","C2","Fungsi kalimat penutup pada Teks Bacaan 2 (<em>Melalui koleksi dan ruang belajarnya, museum ini menjadi penjaga ingatan panjang warisan budaya bangsa</em>) dalam struktur teks deskripsi adalah ....",[
+        ["Simpulan atau kesan umum penulis terhadap objek yang dideskripsikan","Benar. Kalimat penutup merangkum nilai penting dan kesan mendalam terhadap Museum Batik Nusantara."],
+        ["Identifikasi lokasi geografis museum secara rinci","Pengecoh. Lokasi museum sudah disebutkan pada kalimat pertama."],
+        ["Deskripsi bagian mengenai bahan pembuat jendela kayu jati","Pengecoh. Rincian jendela kayu jati berada pada kalimat kedua."],
+        ["Argumen kontra terhadap pengelolaan museum daerah","Pengecoh. Teks deskripsi tidak memuat argumen kontra."]
+      ],0,"p_desk2","svg_struktur_desk"],
+      ["Teks Deskripsi","C2","Kelompok <strong>kata konkret</strong> (kata yang merujuk pada benda nyata yang dapat diamati pancaindra) pada Teks Bacaan 2 adalah ....",[
+        ["Pilar putih, jendela kayu jati, kain tulis, dan canting tembaga","Benar. Seluruh kata tersebut merujuk pada wujud fisik nyata yang dapat dilihat dan disentuh."],
+        ["Warisan budaya, ingatan panjang, dan sejarah bangsa","Pengecoh. Kata-kata tersebut bersifat abstrak karena tidak berwujud fisik langsung."],
+        ["Bersejarah, megah, hangat, dan temaram","Pengecoh. Kelompok kata tersebut merupakan kata sifat (adjektiva), bukan kata benda konkret."],
+        ["Memasuki, disambut, menyorot, dan menampilkan","Pengecoh. Kelompok kata tersebut merupakan kata kerja (verba)."]
+      ],0,"p_desk2",null],
+      ["Teks Deskripsi","C3","Kalimat <em>pengunjung disambut aroma khas malam batik yang hangat serta pencahayaan temaram</em> memanfaatkan jenis pencitraan ....",[
+        ["Penciuman, perabaan, dan penglihatan","Benar. 'Aroma malam batik' (penciuman), 'hangat' (perabaan), dan 'pencahayaan temaram' (penglihatan)."],
+        ["Pendengaran dan pengecapan","Pengecoh. Tidak ada unsur suara maupun rasa makanan pada kalimat tersebut."],
+        ["Gerak dan pendengaran","Pengecoh. Tidak terdapat deskripsi bunyi dalam kalimat tersebut."],
+        ["Pengecapan dan penglihatan","Pengecoh. Tidak ada unsur cita rasa lidah."]
+      ],0,"p_desk2",null],
+      ["Teks Deskripsi","C4","Makna ungkapan metaforis <em>penjaga ingatan panjang warisan budaya bangsa</em> pada Teks Bacaan 2 adalah ....",[
+        ["Tempat pelestarian artefak budaya agar sejarah dan nilai tradisi tetap dikenal lintas generasi","Benar. Ungkapan tersebut menegaskan peran museum sebagai pelestari memori kolektif budaya."],
+        ["Petugas keamanan museum yang berjaga selama dua puluh empat jam penuh","Pengecoh. Makna tersebut terlalu harfiah dan tidak menangkap makna kiasan."],
+        ["Gedung penyimpanan arsip keuangan pemerintah kolonial","Pengecoh. Museum tersebut menyimpan koleksi batik, bukan arsip keuangan."],
+        ["Pabrik pembuatan kain batik modern berskala ekspor","Pengecoh. Museum berfungsi sebagai ruang pamer dan edukasi, bukan pabrik ekspor."]
+      ],0,"p_desk2",null],
+      ["Teks Deskripsi","C5","Seorang siswa ingin menyunting kalimat <em>Fasad depannya dihiasi pilar-pilar putih menjulang</em> pada Teks Bacaan 2 agar lebih efektif tanpa pleonasme. Alasan dan perbaikan paling tepat adalah ....",[
+        ["Kata 'fasad' sudah bermakna tampak depan bangunan sehingga kata 'depannya' mubazir; perbaiki menjadi 'Fasad bangunan dihiasi pilar-pilar putih menjulang'","Benar. Menghilangkan kata 'depannya' menghilangkan pengulangan makna (pleonasme) sehingga kalimat menjadi efektif."],
+        ["Kata 'pilar-pilar' salah karena tidak boleh diulang; ubah menjadi 'satu pilar putih'","Pengecoh. Pengulangan 'pilar-pilar' justru tepat untuk menyatakan jumlah jamak."],
+        ["Kata 'menjulang' tidak cocok untuk pilar; ubah menjadi 'berbaring putih'","Pengecoh. 'Menjulang' tepat untuk menggambarkan pilar yang tinggi menjulang ke atas."],
+        ["Kata 'dihiasi' harus diubah menjadi 'menghiasi' tanpa mengubah posisi subjek","Pengecoh. Mengubah menjadi aktif tanpa menukar subjek membuat kalimat tidak logis."]
+      ],0,"p_desk2",null],
+      ["Teks Deskripsi","C1","Berdasarkan Teks Bacaan 3, fasilitas yang mengelilingi danau buatan di bagian tengah Taman Kota Lembah Hijau adalah ....",[
+        ["Jalur lari berbahan karet empuk","Benar. Teks secara eksplisit menyebutkan danau buatan dikelilingi jalur lari berbahan karet empuk."],
+        ["Lapangan sepak bola berumput sintetis","Pengecoh. Lapangan sepak bola tidak disebutkan dalam teks bacaan."],
+        ["Deretan kios kuliner tradisional","Pengecoh. Kios kuliner tidak terdapat dalam rincian teks."],
+        ["Kolam renang umum berskala olimpiade","Pengecoh. Yang ada adalah danau buatan, bukan kolam renang."]
+      ],0,"p_desk3",null],
+      ["Teks Deskripsi","C2","Penggunaan kata sifat (adjektiva) yang berfungsi memperjelas kualitas fisik objek pada Teks Bacaan 3 ditunjukkan oleh deretan kata ....",[
+        ["Jernih, empuk, rimbun, sejuk, dan teduh","Benar. Seluruh kata tersebut menerangkan sifat atau keadaan objek secara konkret."],
+        ["Danau, jalur, pohon, bangku, dan burung","Pengecoh. Deretan tersebut merupakan kata benda (nomina)."],
+        ["Dikelilingi, memayungi, berpadu, dan menciptakan","Pengecoh. Deretan tersebut merupakan kata kerja (verba)."],
+        ["Di, yang, sehingga, dan dengan","Pengecoh. Deretan tersebut merupakan kata tugas (preposisi dan konjungsi)."]
+      ],0,"p_desk3",null],
+      ["Teks Deskripsi","C2","Kalimat <em>Gemericik air mancur berpadu dengan kicau burung gereja menciptakan suasana teduh</em> menonjolkan citraan ....",[
+        ["Pendengaran (auditif)","Benar. Kata 'gemericik' dan 'kicau' secara langsung menghadirkan sensasi bunyi bagi pembaca."],
+        ["Penciuman (olfaktori)","Pengecoh. Tidak ada aroma atau bau yang digambarkan dalam kalimat tersebut."],
+        ["Pengecapan (gustatori)","Pengecoh. Tidak ada rasa manis, asin, atau pahit dalam kalimat tersebut."],
+        ["Perabaan semata tanpa unsur bunyi","Pengecoh. Fokus utama kalimat terletak pada perpaduan dua suara alam."]
+      ],0,"p_desk3",null],
+      ["Teks Deskripsi","C3","Struktur <strong>Deskripsi Bagian</strong> pada Teks Bacaan 3 ditunjukkan oleh kalimat ....",[
+        ["Kalimat kedua hingga keempat yang merinci danau, jalur lari, pohon trembesi, serta suara air mancur","Benar. Deskripsi bagian merinci komponen-komponen ruang dan suasana taman secara detail."],
+        ["Kalimat pertama saja yang menyebut nama dan luas taman","Pengecoh. Kalimat pertama merupakan bagian identifikasi."],
+        ["Kalimat kelima saja yang memuat kesan taman sebagai ruang temu favorit","Pengecoh. Kalimat kelima merupakan bagian simpulan/kesan."],
+        ["Seluruh kalimat kecuali kalimat kedua","Pengecoh. Kalimat kedua justru merupakan awal rincian bagian tengah taman."]
+      ],0,"p_desk3",null],
+      ["Teks Deskripsi","C4","Mengapa penulis menggunakan kata kerja <em>memayungi</em> pada kalimat <em>Pohon trembesi berdaun rimbun memayungi bangku-bangku kayu</em>?",[
+        ["Untuk menggambarkan dahan dan daun pohon yang melebar melindungi bangku dari terik matahari secara visual","Benar. Pilihan diksi 'memayungi' memberi efek citraan visual sekaligus personifikasi yang sejuk."],
+        ["Untuk menunjukkan bahwa pengelola taman memasang payung plastik di atas setiap pohon","Pengecoh. 'Memayungi' digunakan secara kiasan, bukan berarti ada payung plastik."],
+        ["Untuk menjelaskan bahwa pohon trembesi akan ditebang pada musim hujan","Pengecoh. Tidak ada informasi penebangan pohon dalam teks."],
+        ["Untuk membandingkan tinggi bangku kayu dengan tinggi gedung bertingkat","Pengecoh. Kalimat tersebut tidak membandingkan bangku dengan gedung."]
+      ],0,"p_desk3",null],
+      ["Teks Deskripsi","C5","Jika Anda diminta menambahkan satu kalimat deskripsi bagian yang padu pada Teks Bacaan 3 untuk menggambarkan suasana sore hari, kalimat yang paling selaras gaya bahasanya adalah ....",[
+        ["Menjelang senja, cahaya jingga matahari memantul lembut di permukaan danau sambil mengiringi langkah santai para pengunjung","Benar. Kalimat ini kaya citraan visual, konkret, dan menyatu dengan suasana teduh taman."],
+        ["Oleh karena itu, pemerintah kota harus segera menaikkan tarif parkir di sekitar taman","Pengecoh. Kalimat tersebut bernada persuasif/argumentatif, bukan deskriptif."],
+        ["Menurut data tahun lalu, jumlah pengunjung taman meningkat sebesar 14,5 persen","Pengecoh. Kalimat statistik tersebut lebih cocok untuk teks artikel ilmiah atau laporan."],
+        ["Pertama-tama, belilah tiket masuk di loket utama sebelum menuju tepi danau","Pengecoh. Kalimat perintah tersebut merupakan ciri teks prosedur."]
+      ],0,"p_desk3",null],
+
+      /* TEKS DISKUSI (17) */
+      ["Teks Diskusi","C1","Perhatikan bagan struktur Teks Diskusi dan Teks Bacaan 4. Isu aktual yang menjadi pokok pembahasan pada Teks Bacaan 4 adalah ....",[
+        ["Perdebatan mengenai penggunaan kecerdasan buatan (AI) generatif dalam kegiatan pembelajaran","Benar. Kalimat pertama langsung memaparkan topik kontroversial tersebut sebagai bagian Isu."],
+        ["Larangan total penggunaan komputer di seluruh laboratorium sekolah","Pengecoh. Teks membahas AI generatif, bukan larangan komputer."],
+        ["Cara membuat program kecerdasan buatan menggunakan bahasa pemrograman","Pengecoh. Teks tidak berisi panduan teknis pemrograman."],
+        ["Sejarah perkembangan internet sejak dekade 1990-an","Pengecoh. Sejarah internet tidak dibahas dalam bacaan."]
+      ],0,"p_disk1","svg_struktur_diskusi"],
+      ["Teks Diskusi","C2","Argumen pendukung (<strong>Pro</strong>) terhadap penggunaan AI dalam pembelajaran pada Teks Bacaan 4 adalah ....",[
+        ["AI dapat berperan sebagai tutor pribadi yang cepat membantu memahami konsep sulit dan memperluas referensi belajar","Benar. Pernyataan tersebut memaparkan manfaat positif AI bagi siswa."],
+        ["AI dapat memicu ketergantungan berlebihan dan menumpulkan daya nalar kritis","Pengecoh. Pernyataan ini merupakan argumen penentang (Kontra)."],
+        ["AI sebaiknya diatur secara bijak dengan pendampingan guru di kelas","Pengecoh. Pernyataan ini merupakan simpulan/solusi jalan tengah."],
+        ["AI menggantikan sepenuhnya peran seluruh guru mata pelajaran di sekolah","Pengecoh. Teks justru menolak anggapan AI sebagai pengganti proses belajar."]
+      ],0,"p_disk1",null],
+      ["Teks Diskusi","C2","Konjungsi pertentangan yang digunakan untuk menghubungkan argumen Pro dengan argumen Kontra pada Teks Bacaan 4 adalah ....",[
+        ["Namun","Benar. Kata 'Namun' di awal kalimat ketiga menandai peralihan dari sudut pandang pendukung ke sudut pandang penentang."],
+        ["Oleh karena itu","Pengecoh. 'Oleh karena itu' merupakan konjungsi penyimpul/sebab-akibat."],
+        ["Serta","Pengecoh. 'Serta' merupakan konjungsi penambahan (aditif)."],
+        ["Agar","Pengecoh. 'Agar' merupakan konjungsi tujuan."]
+      ],0,"p_disk1",null],
+      ["Teks Diskusi","C3","Penggunaan kata modalitas <strong>sebaiknya</strong> pada kalimat penutup Teks Bacaan 4 berfungsi untuk ....",[
+        ["Menyampaikan saran atau rekomendasi jalan tengah yang moderat dan tidak memaksa","Benar. Kata modalitas 'sebaiknya' lazim dipakai pada bagian simpulan teks diskusi untuk menawarkan solusi bijak."],
+        ["Menunjukkan kepastian hukum yang bersifat mutlak dan mengikat","Pengecoh. Kepastian mutlak biasanya ditandai kata 'wajib' atau 'harus mutlak'."],
+        ["Menyatakan keraguan penulis terhadap kebenaran data penelitian","Pengecoh. Keraguan ditandai kata 'mungkin' atau 'barangkali'."],
+        ["Menghubungkan dua klausa yang memiliki makna setara","Pengecoh. Fungsi penghubung klausa adalah tugas konjungsi, bukan modalitas."]
+      ],0,"p_disk1",null],
+      ["Teks Diskusi","C4","Makna istilah <strong>plagiarisme</strong> dalam konteks penyalahgunaan AI pada Teks Bacaan 4 adalah ....",[
+        ["Tindakan mengambil atau mengakui hasil tulisan mesin/pihak lain sebagai karya sendiri tanpa proses berpikir dan sitasi yang jujur","Benar. Plagiarisme melanggar integritas akademik karena meniadakan keaslian karya siswa."],
+        ["Kebiasaan membaca referensi dari berbagai buku perpustakaan secara bersamaan","Pengecoh. Membaca banyak referensi justru dianjurkan selama diolah dan disitasi dengan benar."],
+        ["Proses menyunting kesalahan ejaan menggunakan kamus bahasa resmi","Pengecoh. Menyunting ejaan bukanlah plagiarisme."],
+        ["Kerja sama kelompok dalam mempresentasikan hasil praktikum di depan kelas","Pengecoh. Kolaborasi resmi yang disetujui guru bukan plagiarisme."]
+      ],0,"p_disk1",null],
+      ["Teks Diskusi","C5","Mengapa bagian penutup Teks Bacaan 4 dianggap memenuhi kaidah <strong>Simpulan/Solusi</strong> yang ideal dalam Teks Diskusi?",[
+        ["Karena menawarkan jalan tengah yang mengakomodasi manfaat teknologi sekaligus meminimalkan risikonya lewat pendampingan guru","Benar. Teks diskusi yang objektif tidak memihak ekstrem, melainkan merumuskan solusi seimbang."],
+        ["Karena memihak sepenuhnya pada kelompok penentang dan melarang AI selamanya","Pengecoh. Teks tidak melarang AI selamanya."],
+        ["Karena menghapus seluruh argumen penentang agar pembaca setuju memakai AI","Pengecoh. Teks tetap menyajikan argumen kontra secara proporsional."],
+        ["Karena tidak memberikan rekomendasi apa pun kepada pembaca","Pengecoh. Teks memberikan rekomendasi jelas berupa pengaturan bijak dan pendampingan guru."]
+      ],0,"p_disk1","svg_struktur_diskusi"],
+      ["Teks Diskusi","C1","Berdasarkan Teks Bacaan 5, alasan utama sebagian orang tua dan guru mendukung pembatasan ponsel di kelas adalah ....",[
+        ["Notifikasi media sosial terbukti sering memecah konsentrasi siswa saat menyimak materi","Benar. Gangguan fokus akibat notifikasi menjadi argumen Pro utama dalam teks."],
+        ["Harga ponsel pintar terlalu mahal bagi sebagian besar siswa","Pengecoh. Aspek harga ponsel tidak dibahas dalam teks bacaan."],
+        ["Ponsel tidak dapat digunakan untuk membuka kamus digital","Pengecoh. Teks justru menyebut ponsel bisa dipakai mengakses kamus digital."],
+        ["Jaringan internet di lingkungan sekolah selalu mengalami gangguan","Pengecoh. Gangguan jaringan tidak disebutkan dalam teks."]
+      ],0,"p_disk2",null],
+      ["Teks Diskusi","C2","Kalimat yang memuat <strong>argumen penentang (Kontra)</strong> terhadap kebijakan larangan ponsel pada Teks Bacaan 5 adalah ....",[
+        ["Pihak yang kurang sepakat berpendapat bahwa ponsel justru diperlukan untuk mengakses kamus digital, simulasi interaktif, serta komunikasi darurat","Benar. Kalimat tersebut memaparkan alasan mengapa pelarangan total ponsel dianggap kurang tepat."],
+        ["Wacana pelarangan penggunaan ponsel pribadi selama jam pelajaran terus menjadi sorotan publik","Pengecoh. Kalimat tersebut merupakan bagian Isu."],
+        ["Sebagian orang tua dan guru mendukung kebijakan ini karena notifikasi memecah konsentrasi","Pengecoh. Kalimat tersebut merupakan argumen pendukung (Pro)."],
+        ["Sekolah dapat menerapkan sistem loker ponsel selama jam pelajaran reguler","Pengecoh. Kalimat tersebut merupakan simpulan/solusi."]
+      ],0,"p_disk2",null],
+      ["Teks Diskusi","C2","Konjungsi pertentangan yang menandai peralihan sudut pandang pada Teks Bacaan 5 adalah ....",[
+        ["Akan tetapi","Benar. 'Akan tetapi' merupakan konjungsi antarkalimat yang menyatakan pertentangan langsung."],
+        ["Karena","Pengecoh. 'Karena' adalah konjungsi sebab."],
+        ["Serta","Pengecoh. 'Serta' adalah konjungsi penggabungan."],
+        ["Sebagai","Pengecoh. 'Sebagai' adalah preposisi penanda peran atau fungsi."]
+      ],0,"p_disk2",null],
+      ["Teks Diskusi","C3","Solusi jalan tengah yang ditawarkan pada bagian simpulan Teks Bacaan 5 adalah ....",[
+        ["Menyediakan loker ponsel saat pelajaran reguler dan mengizinkannya hanya saat ada instruksi pembelajaran digital","Benar. Solusi ini menjaga fokus belajar sekaligus tetap membuka ruang pemanfaatan teknologi edukatif."],
+        ["Menyita seluruh ponsel siswa selama satu semester penuh tanpa pengecualian","Pengecoh. Penyitaan satu semester tidak disebutkan dan bersifat ekstrem."],
+        ["Membiarkan siswa membuka media sosial kapan saja selama tidak bersuara","Pengecoh. Hal tersebut bertentangan dengan tujuan menjaga konsentrasi belajar."],
+        ["Menghapus seluruh mata pelajaran berbasis komputer di sekolah","Pengecoh. Teks tidak menyarankan penghapusan pembelajaran digital."]
+      ],0,"p_disk2",null],
+      ["Teks Diskusi","C4","Kata kerja evaluatif <em>terbukti</em> pada kalimat <em>notifikasi media sosial terbukti sering memecah konsentrasi siswa</em> berfungsi untuk ....",[
+        ["Menguatkan bobot argumen pendukung seolah-olah didasarkan pada kenyataan yang teramati","Benar. Kata evaluatif seperti 'terbukti', 'penting', dan 'efektif' digunakan untuk menilai dan memperkuat posisi argumen."],
+        ["Menyatakan ketidakpastian penulis terhadap pendapat orang tua","Pengecoh. Kata 'terbukti' justru menunjukkan keyakinan, bukan ketidakpastian."],
+        ["Membandingkan dua jenis aplikasi media sosial yang berbeda","Pengecoh. Tidak ada perbandingan antaraplikasi dalam kalimat tersebut."],
+        ["Menunjukkan urutan waktu terjadinya peristiwa di kelas","Pengecoh. Urutan waktu ditandai konjungsi temporal seperti 'kemudian' atau 'setelah itu'."]
+      ],0,"p_disk2",null],
+      ["Teks Diskusi","C2","Isu utama yang diangkat dalam Teks Bacaan 6 adalah ....",[
+        ["Penerapan kebijakan kantin tanpa plastik sekali pakai di satuan pendidikan","Benar. Kalimat pertama secara jelas memperkenalkan kebijakan tersebut sebagai isu diskusi."],
+        ["Kenaikan harga makanan pokok di kantin sekolah","Pengecoh. Harga makanan pokok tidak menjadi topik teks."],
+        ["Pelarangan siswa membawa bekal makanan dari rumah","Pengecoh. Teks justru mendorong siswa membawa wadah makan sendiri."],
+        ["Pembangunan gedung kantin bertingkat di tengah kota","Pengecoh. Pembangunan gedung tidak dibahas dalam teks."]
+      ],0,"p_disk3",null],
+      ["Teks Diskusi","C2","Keluhan sebagian pengelola kantin mengenai bertambahnya waktu antrean dan biaya peralatan makan cuci ulang pada Teks Bacaan 6 termasuk bagian ....",[
+        ["Argumen penentang (Kontra)","Benar. Pernyataan tersebut memaparkan kendala dan sisi keberatan terhadap kebijakan kantin tanpa plastik."],
+        ["Argumen pendukung (Pro)","Pengecoh. Argumen pendukung membahas pengurangan limbah plastik dan kebiasaan ramah lingkungan."],
+        ["Isu atau pengenalan masalah","Pengecoh. Isu berada pada kalimat pertama."],
+        ["Simpulan atau rekomendasi","Pengecoh. Simpulan berada pada kalimat terakhir."]
+      ],0,"p_disk3",null],
+      ["Teks Diskusi","C3","Pasangan konjungsi pertentangan yang terdapat secara berurutan pada Teks Bacaan 6 adalah ....",[
+        ["Sementara itu dan Meskipun demikian","Benar. 'Sementara itu' memperkenalkan sisi kontra, sedangkan 'Meskipun demikian' mengantar pada simpulan/solusi."],
+        ["Untuk dan Serta","Pengecoh. 'Untuk' menyatakan tujuan dan 'serta' menyatakan penambahan."],
+        ["Bahwa dan Hingga","Pengecoh. 'Bahwa' adalah konjungsi penjelas dan 'hingga' menyatakan batas."],
+        ["Dengan dan Sejak","Pengecoh. Keduanya merupakan preposisi, bukan konjungsi pertentangan."]
+      ],0,"p_disk3",null],
+      ["Teks Diskusi","C4","Mengapa fasilitas tempat cuci wadah yang memadai menjadi kunci penting pada simpulan Teks Bacaan 6?",[
+        ["Karena menjawab langsung kendala antrean dan kebersihan peralatan cuci ulang yang dikeluhkan pengelola kantin","Benar. Solusi yang baik dalam teks diskusi harus merespons keberatan pihak kontra secara konkret."],
+        ["Karena mewajibkan seluruh siswa membeli wadah plastik baru setiap hari","Pengecoh. Hal itu justru bertentangan dengan tujuan pengurangan plastik."],
+        ["Karena menghapus seluruh peran pengelola kantin di sekolah","Pengecoh. Pengelola kantin tetap beroperasi dengan dukungan fasilitas."],
+        ["Karena menambah jumlah sampah kemasan sekali pakai di lingkungan sekolah","Pengecoh. Tujuannya justru menekan sampah sekali pakai."]
+      ],0,"p_disk3",null],
+      ["Teks Diskusi","C4","Ciri utama yang membedakan <strong>Teks Diskusi</strong> dari Teks Eksposisi biasa adalah ....",[
+        ["Teks Diskusi menyajikan minimal dua sudut pandang berlawanan (Pro dan Kontra) secara berimbang sebelum menyimpulkan","Benar. Keseimbangan antara argumen pendukung dan penentang adalah identitas utama teks diskusi."],
+        ["Teks Diskusi hanya boleh memuat satu pendapat penulis tanpa sudut pandang lain","Pengecoh. Menyajikan satu sisi pendapat untuk meyakinkan pembaca adalah ciri teks eksposisi."],
+        ["Teks Diskusi selalu ditulis dalam bentuk dialog percakapan antar tokoh fiksi","Pengecoh. Teks diskusi akademik ditulis dalam paragraf ekspositoris, bukan naskah drama."],
+        ["Teks Diskusi dilarang menggunakan konjungsi pertentangan","Pengecoh. Konjungsi pertentangan justru menjadi ciri kebahasaan wajib teks diskusi."]
+      ],0,"p_disk3","svg_struktur_diskusi"],
+      ["Teks Diskusi","C5","Seorang penulis ingin menambahkan satu kalimat argumen pendukung (Pro) yang kuat pada Teks Bacaan 6. Kalimat yang paling tepat dan koheren adalah ....",[
+        ["Selain mengurangi volume sampah, penggunaan wadah guna ulang juga menekan biaya belanja kemasan plastik harian bagi pedagang kantin dalam jangka panjang","Benar. Kalimat ini memperkuat sisi Pro secara logis dan relevan dengan konteks ekonomi kantin."],
+        ["Namun, siswa sering lupa membawa botol minum sehingga terpaksa tidak minum seharian","Pengecoh. Kalimat tersebut merupakan argumen kontra, bukan pro."],
+        ["Kemarin saya membeli es teh menggunakan gelas plastik di dekat halte bus","Pengecoh. Kalimat pengalaman pribadi tersebut tidak relevan dengan diskusi kebijakan kantin."],
+        ["Plastik ditemukan pertama kali pada abad kesembilan belas di Eropa","Pengecoh. Fakta sejarah umum tersebut tidak memperkuat argumen kebijakan kantin."]
+      ],0,"p_disk3",null],
+
+      /* TEKS ARTIKEL ILMIAH (16) */
+      ["Teks Artikel Ilmiah","C1","Perhatikan grafik dan Teks Bacaan 7. Persentase pembaca <strong>bacaan digital</strong> remaja pada tahun 2025 mencapai ....",[
+        ["85%","Benar. Baik grafik batang maupun Teks Bacaan 7 mencatat proporsi pembaca bacaan digital tahun 2025 sebesar 85%."],
+        ["33%","Pengecoh. Angka 33% adalah persentase pembaca buku cetak pada tahun 2025."],
+        ["57%","Pengecoh. Angka 57% adalah persentase pembaca bacaan digital pada tahun 2022."],
+        ["75%","Pengecoh. Angka 75% adalah persentase pembaca bacaan digital pada tahun 2024."]
+      ],0,"p_ilm1","svg_grafik_literasi"],
+      ["Teks Artikel Ilmiah","C2","Gagasan pokok yang paling tepat merangkum isi Teks Bacaan 7 adalah ....",[
+        ["Terjadi pergeseran nyata pola membaca remaja dari buku cetak ke media digital sepanjang 2022–2025 yang perlu diimbangi keterampilan verifikasi informasi","Benar. Gagasan pokok ini mencakup tren data sekaligus implikasi utamanya."],
+        ["Buku cetak sudah dilarang beredar di seluruh perpustakaan sekolah sejak 2022","Pengecoh. Teks tidak menyebut adanya pelarangan buku cetak."],
+        ["Kuesioner terstruktur merupakan satu-satunya metode penelitian sosial","Pengecoh. Metode pengumpulan data hanya bagian pendukung, bukan gagasan pokok."],
+        ["Remaja usia 13–18 tahun tidak lagi menyukai kegiatan membaca dalam bentuk apa pun","Pengecoh. Data justru menunjukkan minat baca digital meningkat hingga 85%."]
+      ],0,"p_ilm1","svg_grafik_literasi"],
+      ["Teks Artikel Ilmiah","C2","Kalimat <em>Pengumpulan data dilakukan melalui kuesioner terstruktur dan pencatatan log bacaan selama enam bulan</em> pada Teks Bacaan 7 termasuk bagian struktur artikel ilmiah berupa ....",[
+        ["Metode penelitian","Benar. Bagian metode menjelaskan instrumen, teknik pengumpulan data, dan durasi observasi."],
+        ["Pengantar atau latar belakang","Pengecoh. Pengantar memperkenalkan topik umum di awal teks."],
+        ["Simpulan akhir","Pengecoh. Simpulan merangkum temuan dan rekomendasi di akhir teks."],
+        ["Daftar pustaka","Pengecoh. Daftar pustaka berisi rincian sumber rujukan."]
+      ],0,"p_ilm1",null],
+      ["Teks Artikel Ilmiah","C3","Makna kosakata teknis <strong>disinformasi</strong> pada kalimat terakhir Teks Bacaan 7 adalah ....",[
+        ["Informasi palsu atau menyesatkan yang sengaja disebarkan untuk mengelabui pembaca","Benar. Dalam literasi digital, disinformasi merujuk pada informasi keliru yang diproduksi secara sengaja."],
+        ["Berita ilmiah yang diterbitkan oleh jurnal resmi universitas","Pengecoh. Jurnal resmi menyajikan informasi terverifikasi, bukan disinformasi."],
+        ["Pengurangan jumlah halaman pada buku cetak versi ringkas","Pengecoh. Ringkasan buku disebut ikhtisar atau abridgement, bukan disinformasi."],
+        ["Kecepatan unduh dokumen digital melalui jaringan nirkabel","Pengecoh. Istilah tersebut berkaitan dengan bandwidth, bukan disinformasi."]
+      ],0,"p_ilm1",null],
+      ["Teks Artikel Ilmiah","C4","Berdasarkan grafik Teks Bacaan 7, selisih persentase antara pembaca bacaan digital (85%) dan pembaca buku cetak (33%) pada tahun 2025 adalah ....",[
+        ["52 poin persentase","Benar. Perhitungan 85% dikurangi 33% menghasilkan selisih tepat 52 poin persentase."],
+        ["42 poin persentase","Pengecoh. Hasil pengurangan 85 - 33 bukan 42."],
+        ["28 poin persentase","Pengecoh. Angka 28 merupakan kenaikan pembaca digital dari 2022 (57%) ke 2025 (85%)."],
+        ["12 poin persentase","Pengecoh. Angka 12 merupakan selisih tahun 2022 (57% - 45%) atau penurunan buku cetak (45% - 33%)."]
+      ],0,"p_ilm1","svg_grafik_literasi"],
+      ["Teks Artikel Ilmiah","C1","Perhatikan grafik dan Teks Bacaan 8. Durasi tidur malam yang menghasilkan <strong>skor fokus belajar paling optimal</strong> (91) adalah ....",[
+        ["8 jam per malam","Benar. Grafik garis mencapai titik puncak tertinggi (skor 91) pada durasi tidur 8 jam."],
+        ["5 jam per malam","Pengecoh. Durasi 5 jam menghasilkan skor terendah yaitu 58."],
+        ["7 jam per malam","Pengecoh. Durasi 7 jam menghasilkan skor 79, masih di bawah 8 jam."],
+        ["9 jam per malam","Pengecoh. Durasi 9 jam justru sedikit menurun menjadi skor 88."]
+      ],0,"p_ilm2","svg_grafik_tidur"],
+      ["Teks Artikel Ilmiah","C2","Manakah pernyataan berikut yang merupakan <strong>fakta berbasis data</strong> sesuai Teks Bacaan 8?",[
+        ["Peserta dengan durasi tidur 5 jam per malam memperoleh skor fokus rata-rata 58","Benar. Pernyataan ini memuat angka hasil pengukuran objektif dari penelitian."],
+        ["Siswa yang tidur siang pasti selalu menjadi juara kelas","Pengecoh. Pernyataan tersebut berupa opini berlebihan yang tidak ada dalam teks."],
+        ["Tidur 9 jam merupakan kebiasaan paling buruk bagi seluruh manusia","Pengecoh. Pernyataan tersebut berupa opini subjektif; teks hanya menyebut sedikit penurunan skor menjadi 88."],
+        ["Gawai sebaiknya tidak dijual kepada pelajar di bawah usia 18 tahun","Pengecoh. Pernyataan tersebut berupa opini kebijakan di luar data teks."]
+      ],0,"p_ilm2",null],
+      ["Teks Artikel Ilmiah","C3","Kosakata teknis <strong>konsolidasi memori</strong> pada kalimat pertama Teks Bacaan 8 memiliki makna ....",[
+        ["Proses pemantapan dan penyimpanan ingatan jangka pendek menjadi ingatan jangka panjang di otak","Benar. Tidur malam berperan vital menstabilkan informasi yang dipelajari pada siang hari."],
+        ["Penghapusan seluruh data pelajaran lama agar otak menjadi kosong","Pengecoh. Konsolidasi justru memperkuat penyimpanan memori, bukan menghapusnya."],
+        ["Penggabungan dua perusahaan teknologi pembuat perangkat tidur","Pengecoh. Makna tersebut adalah konsolidasi bisnis, tidak sesuai konteks kognitif."],
+        ["Pengukuran kecepatan membaca teks dalam satu menit","Pengecoh. Itu berkaitan dengan kecepatan membaca, bukan konsolidasi memori."]
+      ],0,"p_ilm2",null],
+      ["Teks Artikel Ilmiah","C4","Berdasarkan grafik dan Teks Bacaan 8, mengapa hubungan antara durasi tidur dan skor fokus belajar <strong>tidak bersifat naik terus-menerus tanpa batas</strong>?",[
+        ["Karena setelah mencapai puncak optimal di 8 jam (skor 91), tidur berlebih 9 jam justru menurunkan skor menjadi 88 akibat rasa kantuk berkepanjangan","Benar. Pola kurva menunjukkan titik optimum, bukan kenaikan linear tanpa batas."],
+        ["Karena tidur 5 jam dan tidur 8 jam menghasilkan skor fokus yang sama persis","Pengecoh. Skor 5 jam (58) sangat jauh berbeda dengan 8 jam (91)."],
+        ["Karena penelitian hanya melibatkan 5 orang siswa sehingga datanya acak","Pengecoh. Penelitian melibatkan 300 siswa dengan pola data yang terukur."],
+        ["Karena skor fokus selalu turun setiap kali durasi tidur ditambah satu jam","Pengecoh. Dari 5 jam hingga 8 jam, skor fokus justru meningkat konsisten."]
+      ],0,"p_ilm2","svg_grafik_tidur"],
+      ["Teks Artikel Ilmiah","C4","Ciri <strong>objektivitas teks ilmiah</strong> yang tampak jelas pada Teks Bacaan 8 adalah ....",[
+        ["Menyajikan hasil pengukuran terukur pada 300 responden tanpa memakai kata ganti emosional atau prasangka pribadi","Benar. Artikel ilmiah bertumpu pada data empiris, bahasa baku, dan sudut pandang objektif."],
+        ["Menggunakan banyak majas hiperbola dan seruan emosional untuk memengaruhi pembaca","Pengecoh. Bahasa emosional dan hiperbola bertentangan dengan kaidah ilmiah."],
+        ["Menyembunyikan fakta penurunan skor pada durasi tidur 9 jam","Pengecoh. Peneliti justru melaporkan penurunan skor tersebut secara jujur dan transparan."],
+        ["Mengandalkan cerita pengalaman pribadi penulis saat begadang","Pengecoh. Teks tidak menggunakan anekdot pribadi."]
+      ],0,"p_ilm2",null],
+      ["Teks Artikel Ilmiah","C1","Berdasarkan diagram dan Teks Bacaan 9, total persentase sampah plastik yang <strong>berhasil dicegah agar tidak berakhir di TPA</strong> (gabungan daur ulang dan wadah guna ulang) adalah ....",[
+        ["75%","Benar. Gabungan 40% daur ulang dan 35% wadah guna ulang menghasilkan total 75%."],
+        ["40%","Pengecoh. Angka 40% hanya mencakup porsi daur ulang ke bank sampah."],
+        ["35%","Pengecoh. Angka 35% hanya mencakup porsi pencegahan melalui wadah guna ulang."],
+        ["25%","Pengecoh. Angka 25% adalah residu yang masih berakhir di TPA."]
+      ],0,"p_ilm3","svg_grafik_plastik"],
+      ["Teks Artikel Ilmiah","C2","Metode penelitian yang digunakan dalam audit lingkungan pada Teks Bacaan 9 adalah ....",[
+        ["Penimbangan sampah harian selama satu semester sebelum dan sesudah program berjalan","Benar. Kalimat kedua secara eksplisit menjelaskan teknik pengukuran berbasis penimbangan harian."],
+        ["Wawancara mendalam terhadap petugas kebersihan kota selama dua hari","Pengecoh. Teks tidak menyebutkan metode wawancara dua hari."],
+        ["Penyebaran angket daring kepada masyarakat umum di luar sekolah","Pengecoh. Audit dilakukan langsung di 12 sekolah percontohan melalui penimbangan."],
+        ["Analisis citra satelit terhadap luas Tempat Pemrosesan Akhir","Pengecoh. Citra satelit tidak digunakan dalam penelitian ini."]
+      ],0,"p_ilm3",null],
+      ["Teks Artikel Ilmiah","C3","Konsep <strong>ekonomi sirkular</strong> pada kalimat terakhir Teks Bacaan 9 bermakna ....",[
+        ["Sistem pengelolaan sumber daya yang meminimalkan limbah melalui pengurangan, penggunaan ulang, dan daur ulang berkelanjutan","Benar. Ekonomi sirkular menjaga material tetap berputar produktif alih-alih langsung dibuang ke TPA."],
+        ["Sistem jual beli barang sekali pakai yang langsung dibuang setelah dipakai","Pengecoh. Pola ambil-pakai-buang disebut ekonomi linear, bukan sirkular."],
+        ["Kebijakan menaikkan pajak sampah secara rutin setiap akhir tahun","Pengecoh. Ekonomi sirkular berfokus pada siklus material, bukan semata pajak."],
+        ["Perdagangan barang impor antarnegara menggunakan mata uang tunggal","Pengecoh. Konsep tersebut tidak berkaitan dengan pengelolaan limbah."]
+      ],0,"p_ilm3",null],
+      ["Teks Artikel Ilmiah","C4","Relevansi nyata dari temuan Teks Bacaan 9 bagi sekolah-sekolah lain di Indonesia adalah ....",[
+        ["Model kombinasi bank sampah dan penggunaan wadah guna ulang dapat direplikasi untuk menekan volume sampah plastik sekolah secara terukur","Benar. Keberhasilan menekan 75% sampah ke TPA menjadi bukti empiris yang dapat diterapkan di sekolah lain."],
+        ["Sekolah tidak perlu lagi menyediakan tempat sampah karena seluruh plastik hilang sendiri","Pengecoh. Pemilahan dan tempat sampah justru diperlukan untuk menyalurkan 40% daur ulang."],
+        ["Program pengelolaan sampah hanya berhasil jika dilakukan tanpa melibatkan siswa","Pengecoh. Teks menegaskan keberhasilan dicapai lewat kolaborasi seluruh warga sekolah."],
+        ["Penggunaan wadah guna ulang tidak berpengaruh sama sekali terhadap pengurangan residu TPA","Pengecoh. Wadah guna ulang berkontribusi besar sebesar 35%."]
+      ],0,"p_ilm3","svg_grafik_plastik"],
+      ["Teks Artikel Ilmiah","C5","Manakah suntingan <strong>kalimat efektif</strong> yang paling tepat untuk memperbaiki kalimat tidak baku berikut: <em>Di dalam audit lingkungan itu membuktikan bahwa sebanyak 25% residu plastik masih dibuang ke TPA</em>?",[
+        ["Audit lingkungan itu membuktikan bahwa 25% residu plastik masih dibuang ke TPA","Benar. Menghilangkan preposisi 'Di dalam' di awal kalimat memunculkan subjek yang jelas serta menghapus kata mubazir 'sebanyak'."],
+        ["Di dalam audit lingkungan itu telah membuktikan bahwa 25% residu masih dibuang","Pengecoh. Penggunaan 'Di dalam' sebelum kata kerja aktif membuat kalimat kehilangan subjek."],
+        ["Audit lingkungan itu dibuktikan bahwa sebanyak 25% residu plastik dibuang ke TPA","Pengecoh. Struktur pasif 'dibuktikan bahwa' tidak tepat secara gramatikal."],
+        ["Bahwa audit lingkungan itu membuktikan sebanyak 25% residu dibuang ke TPA","Pengecoh. Mengawali kalimat utama dengan konjungsi 'Bahwa' membuat kalimat tidak memiliki induk kalimat."]
+      ],0,"p_ilm3",null],
+      ["Teks Artikel Ilmiah","C5","Apabila sebuah sekolah ingin menguji keberhasilan program pengurangan plastik secara ilmiah seperti pada Teks Bacaan 9, langkah awal paling krusial sebelum program dimulai adalah ....",[
+        ["Melakukan pengukuran data dasar (baseline) berat sampah plastik harian sebelum program diterapkan sebagai pembanding objektif","Benar. Tanpa data sebelum program (pre-test), efektivitas penurunan sampah tidak dapat dibuktikan secara ilmiah."],
+        ["Langsung mengumumkan program berhasil sebesar 80% pada hari pertama peluncuran","Pengecoh. Klaim tanpa pengukuran bertentangan dengan prinsip objektivitas ilmiah."],
+        ["Menimbang sampah hanya satu kali pada hari libur sekolah","Pengecoh. Pengukuran pada hari libur tidak mewakili aktivitas harian warga sekolah."],
+        ["Mencatat perkiraan jumlah sampah berdasarkan ingatan siswa di akhir semester","Pengecoh. Perkiraan berdasarkan ingatan bersifat subjektif dan tidak akurat."]
+      ],0,"p_ilm3",null]
+    ]
+  };
+
+  /* =========================================================
+     APPLICATION STATE
+     ========================================================= */
+  var META = {
+    pjok: { title: "PJOK", durationMin: 60 },
+    bindo: { title: "Bahasa Indonesia", durationMin: 90 }
+  };
+
+  var state = {
+    subject: "pjok",
+    mode: "practice",
+    showExp: true,
+    shuffleQ: true,
+    shuffleOpt: true,
+    levelFilter: "all",
+    questions: [],
+    currentIndex: 0,
+    answers: {},
+    flagged: {},
+    finished: false,
+    timerId: null,
+    remainingSec: 3600,
+    startTimeMs: 0,
+    elapsedSec: 0,
+    modalAction: null
+  };
+
+  function matchLevel(lvl, filter) {
+    if (filter === "all") return true;
+    if (filter === "basic") return lvl === "C1" || lvl === "C2";
+    if (filter === "mid") return lvl === "C3";
+    if (filter === "hots") return lvl === "C4" || lvl === "C5";
+    return true;
+  }
+
+  function rotateEven(opts, idx) {
+    var shift = (idx * 3 + 1) % opts.length;
+    return opts.slice(shift).concat(opts.slice(0, shift));
+  }
+
+  function updateLobbyNote() {
+    var raw = BANK_SOAL[state.subject] || [];
+    var count = raw.filter(function (q) { return matchLevel(q[1], state.levelFilter); }).length;
+    $("examDurationPill").textContent = "Timer " + META[state.subject].durationMin + " Menit";
+    var optStr = state.shuffleOpt ? "Opsi A\u2013D diacak (Fisher-Yates)" : "Urutan opsi tetap (kunci merata A\u2013D)";
+    $("lobbyNote").textContent = "Siap memuat " + count + " soal " + META[state.subject].title + " \u2022 " + optStr + ".";
+  }
+
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function scrollToQuestionTop() {
+    var card = $("questionCard");
+    var hdr = $("examHeader");
+    if (!card) return;
+    var offset = (hdr ? hdr.offsetHeight : 48) + 18;
+    var y = card.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
+  function startSession() {
+    var raw = BANK_SOAL[state.subject] || [];
+    var filtered = raw.filter(function (q) { return matchLevel(q[1], state.levelFilter); });
+    if (filtered.length === 0) filtered = raw.slice();
+
+    var built = filtered.map(function (item, idx) {
+      var opts = item[3].map(function (o, oi) {
+        return { text: o[0], exp: o[1], isCorrect: oi === item[4] };
+      });
+      return {
+        id: state.subject + "_" + idx,
+        topic: item[0],
+        level: item[1],
+        text: item[2],
+        options: state.shuffleOpt ? shuffleFY(opts) : rotateEven(opts, idx),
+        passageId: item[5] || null,
+        svgId: item[6] || null
+      };
+    });
+
+    state.questions = state.shuffleQ ? shuffleFY(built) : built;
+    state.currentIndex = 0;
+    state.answers = {};
+    state.flagged = {};
+    state.finished = false;
+    state.startTimeMs = Date.now();
+    state.elapsedSec = 0;
+
+    stopTimer();
+    if (state.mode === "exam") {
+      state.remainingSec = META[state.subject].durationMin * 60;
+      $("timerPill").classList.remove("hidden", "urgent");
+      $("timerPill").textContent = formatMMSS(state.remainingSec);
+      state.timerId = setInterval(function () {
+        state.remainingSec--;
+        $("timerPill").textContent = formatMMSS(state.remainingSec);
+        if (state.remainingSec <= 300) $("timerPill").classList.add("urgent");
+        if (state.remainingSec <= 0) {
+          stopTimer();
+          finishExam();
+        }
+      }, 1000);
+    } else {
+      $("timerPill").classList.add("hidden");
+    }
+
+    $("lobbyView").classList.add("hidden");
+    $("resultView").classList.add("hidden");
+    $("examView").classList.remove("hidden");
+
+    syncHeaderExp();
+    renderQuestion();
+    renderNavGrid();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function syncHeaderExp() {
+    var btn = $("hdrExpToggle");
+    btn.classList.toggle("on", state.showExp);
+    btn.textContent = state.showExp ? "Pembahasan: ON" : "Pembahasan: OFF";
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.currentIndex];
+    if (!q) return;
+
+    $("hdrSubject").textContent = META[state.subject].title;
+    $("hdrMode").textContent = state.mode === "exam" ? "Simulasi" : "Latihan";
+    $("hdrFinishBtn").textContent = state.finished ? "Hasil" : "Selesai";
+
+    $("qNumBadge").textContent = "Soal " + (state.currentIndex + 1) + " / " + state.questions.length;
+    $("qTopicBadge").textContent = q.topic;
+    $("qLevelBadge").textContent = "Level " + q.level;
+
+    if (q.passageId && PASSAGES[q.passageId]) {
+      $("qPassageBox").classList.remove("hidden");
+      $("qPassageTitle").innerHTML = cleanHTML(PASSAGES[q.passageId].title);
+      $("qPassageBody").innerHTML = cleanHTML(PASSAGES[q.passageId].body);
+    } else {
+      $("qPassageBox").classList.add("hidden");
+    }
+
+    if (q.svgId && SVGS[q.svgId]) {
+      $("qSvgBox").classList.remove("hidden");
+      $("qSvgBox").innerHTML = SVGS[q.svgId].svg + '<div class="svg-cap">' + cleanHTML(SVGS[q.svgId].cap) + '</div>';
+    } else {
+      $("qSvgBox").classList.add("hidden");
+      $("qSvgBox").innerHTML = "";
+    }
+
+    $("qText").innerHTML = cleanHTML((state.currentIndex + 1) + ". " + q.text);
+
+    var optList = $("optList");
+    optList.innerHTML = "";
+    var letters = ["A", "B", "C", "D"];
+    var chosen = state.answers[q.id];
+    var hasChosen = typeof chosen === "number";
+    var reveal = (hasChosen || state.finished) && state.showExp;
+
+    q.options.forEach(function (opt, oi) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (reveal) {
+        if (opt.isCorrect) btn.classList.add("correct");
+        else if (chosen === oi) btn.classList.add("wrong");
+      } else if (chosen === oi) {
+        btn.classList.add("selected");
+      }
+
+      var html = '<div class="opt-top"><span class="opt-key">' + letters[oi] + '</span><span class="opt-text">' + cleanHTML(opt.text) + '</span></div>';
+      if (reveal) {
+        var tag = opt.isCorrect ? "Benar:" : (chosen === oi ? "Pilihan Anda (Salah):" : "Pengecoh:");
+        html += '<div class="opt-exp"><span class="opt-exp-tag">' + tag + '</span>' + cleanHTML(opt.exp) + '</div>';
+      }
+      btn.innerHTML = html;
+
+      btn.addEventListener("click", function () {
+        if (state.finished) return;
+        state.answers[q.id] = oi;
+        renderQuestion();
+        renderNavGrid();
+
+        if (state.showExp && window.innerWidth <= 1024) {
+          setTimeout(function () {
+            var okEl = optList.querySelector(".opt-btn.correct");
+            if (okEl) okEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      });
+
+      optList.appendChild(btn);
+    });
+
+    $("prevBtn").disabled = state.currentIndex === 0;
+    $("nextBtn").disabled = state.currentIndex === state.questions.length - 1;
+
+    var isFlagged = !!state.flagged[q.id];
+    $("flagBtn").classList.toggle("active", isFlagged);
+    $("flagBtn").textContent = isFlagged ? "Ditandai Ragu" : "Ragu-ragu";
+  }
+
+  function renderNavGrid() {
+    var grid = $("numGrid");
+    grid.innerHTML = "";
+    var answeredCount = 0;
+    var flaggedCount = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "num-btn";
+      btn.textContent = idx + 1;
+
+      var chosen = state.answers[q.id];
+      var hasChosen = typeof chosen === "number";
+      if (hasChosen) answeredCount++;
+      if (state.flagged[q.id]) flaggedCount++;
+
+      if (idx === state.currentIndex) btn.classList.add("current");
+      if (state.flagged[q.id]) btn.classList.add("flagged");
+      if (hasChosen) {
+        if (state.showExp || state.finished) {
+          btn.classList.add(q.options[chosen].isCorrect ? "is-ok" : "is-err");
+        } else {
+          btn.classList.add("answered");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        goToQuestion(idx);
+      });
+      grid.appendChild(btn);
+    });
+
+    $("hdrProgress").textContent = answeredCount + "/" + state.questions.length;
+    $("navStats").textContent = answeredCount + " / " + state.questions.length + " dijawab \u2022 " + flaggedCount + " ragu-ragu";
+  }
+
+  function goToQuestion(idx) {
+    if (idx < 0 || idx >= state.questions.length) return;
+    state.currentIndex = idx;
+    renderQuestion();
+    renderNavGrid();
+    scrollToQuestionTop();
+  }
+
+  function finishExam() {
+    stopTimer();
+    if (!state.finished) {
+      state.elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      state.finished = true;
+    }
+
+    var total = state.questions.length;
+    var ok = 0, err = 0, blank = 0;
+    var byTopic = {}, byLevel = {};
+
+    state.questions.forEach(function (q) {
+      if (!byTopic[q.topic]) byTopic[q.topic] = { ok: 0, tot: 0 };
+      if (!byLevel[q.level]) byLevel[q.level] = { ok: 0, tot: 0 };
+      byTopic[q.topic].tot++;
+      byLevel[q.level].tot++;
+
+      var chosen = state.answers[q.id];
+      if (typeof chosen !== "number") {
+        blank++;
+      } else if (q.options[chosen].isCorrect) {
+        ok++;
+        byTopic[q.topic].ok++;
+        byLevel[q.level].ok++;
+      } else {
+        err++;
+      }
+    });
+
+    var score = total > 0 ? Math.round((ok / total) * 100) : 0;
+    $("resScore").textContent = score;
+    $("resCorrect").textContent = ok;
+    $("resWrong").textContent = err;
+    $("resBlank").textContent = blank;
+    $("resTime").textContent = formatMMSS(state.elapsedSec);
+    $("resSummary").textContent = META[state.subject].title + " (" + (state.mode === "exam" ? "Simulasi Ujian" : "Mode Latihan") + ") \u2022 " + ok + " benar dari " + total + " soal.";
+
+    renderBreakdown("bdTopic", byTopic);
+    renderBreakdown("bdLevel", byLevel);
+
+    $("examView").classList.add("hidden");
+    $("resultView").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderBreakdown(elId, mapObj) {
+    var box = $(elId);
+    box.innerHTML = "";
+    Object.keys(mapObj).sort().forEach(function (key) {
+      var d = mapObj[key];
+      var pct = d.tot > 0 ? Math.round((d.ok / d.tot) * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "bd-row";
+      row.innerHTML =
+        '<div class="bd-meta"><span>' + cleanHTML(key) + '</span><span>' + d.ok + '/' + d.tot + ' (' + pct + '%)</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+      box.appendChild(row);
+    });
+  }
+
+  function openModal(title, msg, onConfirm) {
+    $("modalTitle").textContent = title;
+    $("modalMsg").textContent = msg;
+    state.modalAction = onConfirm;
+    $("confirmModal").classList.remove("hidden");
+  }
+  function closeModal() {
+    $("confirmModal").classList.add("hidden");
+    state.modalAction = null;
+  }
+
+  function initApp() {
+    $("subjectChoices").addEventListener("click", function (e) {
+      var card = e.target.closest(".choice-card");
+      if (!card) return;
+      state.subject = card.getAttribute("data-subject");
+      $("subjectChoices").querySelectorAll(".choice-card").forEach(function (c) {
+        c.classList.toggle("active", c === card);
+      });
+      updateLobbyNote();
+    });
+
+    $("modeChoices").addEventListener("click", function (e) {
+      var card = e.target.closest(".choice-card");
+      if (!card) return;
+      state.mode = card.getAttribute("data-mode");
+      $("modeChoices").querySelectorAll(".choice-card").forEach(function (c) {
+        c.classList.toggle("active", c === card);
+      });
+    });
+
+    $("lobbyExpToggle").addEventListener("click", function () {
+      state.showExp = !state.showExp;
+      this.classList.toggle("on", state.showExp);
+      $("lobbyExpText").textContent = state.showExp ? "ON (Aktif)" : "OFF (Sembunyi)";
+    });
+
+    $("lobbyShuffleQToggle").addEventListener("click", function () {
+      state.shuffleQ = !state.shuffleQ;
+      this.classList.toggle("on", state.shuffleQ);
+      $("lobbyShuffleQText").textContent = state.shuffleQ ? "ON (Diacak)" : "OFF (Urut)";
+    });
+
+    $("lobbyShuffleOptToggle").addEventListener("click", function () {
+      state.shuffleOpt = !state.shuffleOpt;
+      this.classList.toggle("on", state.shuffleOpt);
+      $("lobbyShuffleOptText").textContent = state.shuffleOpt ? "ON (Diacak)" : "OFF (Tetap)";
+      updateLobbyNote();
+    });
+
+    $("levelFilter").addEventListener("change", function () {
+      state.levelFilter = this.value;
+      updateLobbyNote();
+    });
+
+    $("startBtn").addEventListener("click", startSession);
+
+    $("hdrExpToggle").addEventListener("click", function () {
+      state.showExp = !state.showExp;
+      syncHeaderExp();
+      renderQuestion();
+      renderNavGrid();
+    });
+
+    $("backLobbyBtn").addEventListener("click", function () {
+      if (state.finished) {
+        stopTimer();
+        $("examView").classList.add("hidden");
+        $("lobbyView").classList.remove("hidden");
+        return;
+      }
+      openModal("Kembali ke Menu Awal?", "Progres pengerjaan pada sesi ini akan direset jika Anda kembali ke menu awal.", function () {
+        stopTimer();
+        $("examView").classList.add("hidden");
+        $("lobbyView").classList.remove("hidden");
+      });
+    });
+
+    $("hdrFinishBtn").addEventListener("click", function () {
+      if (state.finished) {
+        finishExam();
+        return;
+      }
+      var answered = Object.keys(state.answers).length;
+      var total = state.questions.length;
+      var msg = answered < total
+        ? "Anda baru menjawab " + answered + " dari " + total + " soal. Yakin ingin mengumpulkan sekarang?"
+        : "Seluruh " + total + " soal telah dijawab. Kumpulkan untuk melihat hasil evaluasi?";
+      openModal("Kumpulkan Jawaban?", msg, finishExam);
+    });
+
+    $("prevBtn").addEventListener("click", function () { goToQuestion(state.currentIndex - 1); });
+    $("nextBtn").addEventListener("click", function () { goToQuestion(state.currentIndex + 1); });
+
+    $("flagBtn").addEventListener("click", function () {
+      var q = state.questions[state.currentIndex];
+      if (!q || state.finished) return;
+      state.flagged[q.id] = !state.flagged[q.id];
+      renderQuestion();
+      renderNavGrid();
+    });
+
+    $("reviewBtn").addEventListener("click", function () {
+      state.showExp = true;
+      syncHeaderExp();
+      $("resultView").classList.add("hidden");
+      $("examView").classList.remove("hidden");
+      goToQuestion(0);
+    });
+
+    $("retryBtn").addEventListener("click", startSession);
+
+    $("resLobbyBtn").addEventListener("click", function () {
+      stopTimer();
+      $("resultView").classList.add("hidden");
+      $("lobbyView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    $("modalCancelBtn").addEventListener("click", closeModal);
+    $("modalOkBtn").addEventListener("click", function () {
+      var fn = state.modalAction;
+      closeModal();
+      if (typeof fn === "function") fn();
+    });
+    $("confirmModal").addEventListener("click", function (e) {
+      if (e.target === $("confirmModal")) closeModal();
+    });
+
+    updateLobbyNote();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>
