@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Latihan Soal SAS Ganjil — Kelas 9</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            body: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inisialisasi Tema Sebelum Render -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('sas_portal_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-body antialiased min-h-screen transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER PORTAL                                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-sans font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white truncate">
+            Pusat Latihan Soal SAS Ganjil
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Kelas 9 • Tahun Pelajaran 2026/2027
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-schedule" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300 dark:hover:bg-indigo-900/70 border border-indigo-200/80 dark:border-indigo-800/80 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>Lihat Jadwal</span>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-5">
+
+    <!-- =================================================================== -->
+    <!-- BAR FILTER & RINGKASAN STATUS                                       -->
+    <!-- =================================================================== -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Status Soal">
+        <button type="button" data-filter="ALL" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">
+          Semua Hari
+        </button>
+        <button type="button" data-filter="AVAILABLE" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">
+          Soal Tersedia
+        </button>
+        <button type="button" data-filter="UNAVAILABLE" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">
+          Belum Tersedia
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span><strong id="stat-available-count">0</strong> Paket Tersedia</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          <span><strong id="stat-unavailable-count">0</strong> Belum Tersedia</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GRID KARTU HARI UJIAN                                               -->
+    <!-- =================================================================== -->
+    <section id="exam-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite"></section>
+
+    <!-- State Kosong Jika Filter Tidak Cocok -->
+    <div id="empty-filter-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center">
+      <p class="font-sans font-bold text-slate-700 dark:text-slate-200">Tidak ada hari ujian yang sesuai dengan filter ini.</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih filter Semua Hari untuk menampilkan seluruh daftar ujian.</p>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: NOTIFIKASI SOAL TIDAK DITEMUKAN                              -->
+  <!-- ===================================================================== -->
+  <div id="not-found-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="nf-modal-title">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="p-5 sm:p-6">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="nf-modal-title" class="font-sans font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
+              Soal Tidak Ditemukan
+            </h3>
+            <p id="nf-modal-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Latihan soal untuk jadwal ini belum tersedia.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex justify-end">
+          <button id="btn-close-nf-modal" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TABEL JADWAL RINGKAS (5 HARI, TANPA SESI & NAMA SEKOLAH)     -->
+  <!-- ===================================================================== -->
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sched-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="sched-modal-title" class="font-sans font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
+            Jadwal SAS Ganjil Kelas 9
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Tahun Pelajaran 2026/2027
+          </p>
+        </div>
+        <button id="btn-close-schedule" type="button" aria-label="Tutup jadwal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <th class="py-2.5 px-3 border-b border-r border-slate-200 dark:border-slate-700 text-center w-16">Hari</th>
+                <th class="py-2.5 px-3 border-b border-r border-slate-200 dark:border-slate-700">Tanggal</th>
+                <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">Mata Pelajaran</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- KONFIGURASI DATA & LOGIKA PORTAL                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI DATA UJIAN (MUDAH DIEDIT)
+    //    - Default: properti `link` mencakup semua mapel pada hari tersebut.
+    //    - Jika link terpisah per mapel, gunakan `subjectLinks` (menimpa `link`).
+    //    - Link kosong ("") otomatis terbaca "Soal Tidak Ditemukan".
+    // =========================================================================
+    const EXAM_DATA = [
+      {
+        dayNumber: 1,
+        dayLabel: "Hari 1",
+        dateLabel: "Selasa, 8 Desember 2026",
+        dateISO: "2026-12-08",
+        link: "",
+        subjects: ["IPA", "Bahasa Inggris"],
+        subjectLinks: {
+          "IPA": "ipa-kelas-9.html",
+          "Bahasa Inggris": ""
+        }
+      },
+      {
+        dayNumber: 2,
+        dayLabel: "Hari 2",
+        dateLabel: "Rabu, 9 Desember 2026",
+        dateISO: "2026-12-09",
+        link: "latihan-8-desember-2026.html",
+        subjects: ["PKN", "Informatika", "Bahasa Jawa"]
+      },
+      {
+        dayNumber: 3,
+        dayLabel: "Hari 3",
+        dateLabel: "Kamis, 10 Desember 2026",
+        dateISO: "2026-12-10",
+        link: "latihan-9-desember-2026.html",
+        subjects: ["IPS", "Seni Budaya", "Pendidikan Agama"]
+      },
+      {
+        dayNumber: 4,
+        dayLabel: "Hari 4",
+        dateLabel: "Jumat, 11 Desember 2026",
+        dateISO: "2026-12-11",
+        link: "",
+        subjects: ["Matematika"]
+      },
+      {
+        dayNumber: 5,
+        dayLabel: "Hari 5",
+        dateLabel: "Sabtu, 12 Desember 2026",
+        dateISO: "2026-12-12",
+        link: "",
+        subjects: ["Bahasa Indonesia", "PJOK"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. HELPER DETEKSI LINK & TANGGAL PERANGKAT
+    // =========================================================================
+    function isNotFoundLink(url) {
+      if (!url || typeof url !== "string") return true;
+      const normalized = url.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+      return normalized === ""; // link kosong = soal belum tersedia
+    }
+
+    function getLocalDateISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getDateStatus(dateISO) {
+      const todayISO = getLocalDateISO(0);
+      const tomorrowISO = getLocalDateISO(1);
+      if (dateISO === todayISO) return "TODAY";
+      if (dateISO === tomorrowISO) return "TOMORROW";
+      if (dateISO < todayISO) return "PAST";
+      return "UPCOMING";
+    }
+
+    // =========================================================================
+    // 3. STATE FILTER & RINGKASAN HITUNG
+    // =========================================================================
+    let currentFilter = "ALL"; // "ALL" | "AVAILABLE" | "UNAVAILABLE"
+
+    function updateSummaryCounts() {
+      let availablePackages = 0;
+      let unavailablePackages = 0;
+
+      EXAM_DATA.forEach((day) => {
+        if (day.subjectLinks) {
+          day.subjects.forEach((subj) => {
+            const url = day.subjectLinks[subj] || day.link;
+            if (!isNotFoundLink(url)) availablePackages++;
+            else unavailablePackages++;
+          });
+        } else {
+          if (!isNotFoundLink(day.link)) availablePackages++;
+          else unavailablePackages++;
+        }
+      });
+
+      document.getElementById("stat-available-count").textContent = availablePackages;
+      document.getElementById("stat-unavailable-count").textContent = unavailablePackages;
+    }
+
+    // =========================================================================
+    // 4. RENDER KARTU HARI UJIAN
+    // =========================================================================
+    function renderExamCards() {
+      const container = document.getElementById("exam-cards-container");
+      const emptyState = document.getElementById("empty-filter-state");
+      container.innerHTML = "";
+      let visibleCount = 0;
+
+      EXAM_DATA.forEach((day) => {
+        const isPerSubject = Boolean(day.subjectLinks);
+        let hasAvailable = false;
+        let hasUnavailable = false;
+
+        if (isPerSubject) {
+          hasAvailable = day.subjects.some((s) => !isNotFoundLink(day.subjectLinks[s] || day.link));
+          hasUnavailable = day.subjects.some((s) => isNotFoundLink(day.subjectLinks[s] || day.link));
+        } else {
+          const ok = !isNotFoundLink(day.link);
+          hasAvailable = ok;
+          hasUnavailable = !ok;
+        }
+
+        if (currentFilter === "AVAILABLE" && !hasAvailable) return;
+        if (currentFilter === "UNAVAILABLE" && !hasUnavailable) return;
+
+        visibleCount++;
+
+        // Status Tanggal Otomatis
+        const dateStatus = getDateStatus(day.dateISO);
+        let cardBorderClass = "border-slate-200 dark:border-slate-800";
+        let dateBadgeHTML = "";
+
+        if (dateStatus === "TODAY") {
+          cardBorderClass = "border-indigo-500 dark:border-indigo-500 ring-2 ring-indigo-500/20";
+          dateBadgeHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>Ujian Hari Ini</span>`;
+        } else if (dateStatus === "TOMORROW") {
+          cardBorderClass = "border-sky-400/80 dark:border-sky-600/80";
+          dateBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[11px] font-bold">Besok</span>`;
+        } else if (dateStatus === "PAST") {
+          dateBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-semibold">Selesai</span>`;
+        }
+
+        // Konten Kartu
+        let bodyHTML = "";
+        let footerHTML = "";
+        let topRightBadgeHTML = "";
+
+        if (isPerSubject) {
+          bodyHTML = `
+            <div class="space-y-2.5">
+              ${day.subjects.map((subj) => {
+                const url = day.subjectLinks[subj] || day.link;
+                const available = !isNotFoundLink(url);
+
+                const actionEl = available
+                  ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition shrink-0">
+                      <span>Buka Latihan</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                    </a>`
+                  : `<button type="button" data-nf-title="${subj} (${day.dayLabel})" data-nf-date="${day.dateLabel}" class="btn-trigger-nf inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition shrink-0">
+                      Soal Tidak Ditemukan
+                    </button>`;
+
+                return `
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-3 flex items-center justify-between gap-3">
+                    <span class="font-sans font-bold text-sm text-slate-800 dark:text-slate-100">${subj}</span>
+                    ${actionEl}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          const available = !isNotFoundLink(day.link);
+
+          if (available && day.subjects.length > 1) {
+            topRightBadgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">Mencakup Semua Mapel</span>`;
+          } else if (!available) {
+            topRightBadgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 text-[11px] font-bold">Soal Tidak Ditemukan</span>`;
+          } else {
+            topRightBadgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">Soal Tersedia</span>`;
+          }
+
+          bodyHTML = `
+            <div class="flex flex-wrap gap-2">
+              ${day.subjects.map((subj) => `
+                <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  ${subj}
+                </span>
+              `).join("")}
+            </div>
+          `;
+
+          if (available) {
+            const btnLabel = day.subjects.length > 1 ? "Mulai Latihan Semua Mapel" : "Mulai Latihan";
+            footerHTML = `
+              <div class="pt-5 mt-auto">
+                <a href="${day.link}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition">
+                  <span>${btnLabel}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            `;
+          } else {
+            footerHTML = `
+              <div class="pt-5 mt-auto">
+                <button type="button" data-nf-title="${day.dayLabel} (${day.subjects.join(", ")})" data-nf-date="${day.dateLabel}" class="btn-trigger-nf w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold transition">
+                  <span>Soal Tidak Ditemukan</span>
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        const card = document.createElement("article");
+        card.className = `rounded-2xl bg-white dark:bg-slate-900 border ${cardBorderClass} p-5 shadow-sm hover:shadow-md transition flex flex-col`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-extrabold tracking-wide uppercase">
+                  ${day.dayLabel}
+                </span>
+                ${dateBadgeHTML}
+              </div>
+              <h2 class="font-sans font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-1.5">
+                ${day.dateLabel}
+              </h2>
+            </div>
+            ${topRightBadgeHTML ? `<div>${topRightBadgeHTML}</div>` : ""}
+          </div>
+
+          <div class="flex-1">
+            ${bodyHTML}
+          </div>
+
+          ${footerHTML}
+        `;
+
+        container.appendChild(card);
+      });
+
+      emptyState.classList.toggle("hidden", visibleCount > 0);
+      bindNotFoundTriggers();
+    }
+
+    // =========================================================================
+    // 5. MODAL SOAL TIDAK DITEMUKAN
+    // =========================================================================
+    const nfModal = document.getElementById("not-found-modal");
+    const nfModalDesc = document.getElementById("nf-modal-desc");
+
+    function openNotFoundModal(title, dateLabel) {
+      nfModalDesc.textContent = `Latihan soal untuk ${title} pada ${dateLabel} saat ini belum tersedia.`;
+      nfModal.classList.remove("hidden");
+      nfModal.classList.add("flex");
+    }
+
+    function closeNotFoundModal() {
+      nfModal.classList.add("hidden");
+      nfModal.classList.remove("flex");
+    }
+
+    function bindNotFoundTriggers() {
+      document.querySelectorAll(".btn-trigger-nf").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const title = btn.getAttribute("data-nf-title") || "jadwal ini";
+          const dateLabel = btn.getAttribute("data-nf-date") || "";
+          openNotFoundModal(title, dateLabel);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. MODAL JADWAL RINGKAS
+    // =========================================================================
+    const scheduleModal = document.getElementById("schedule-modal");
+
+    function renderScheduleTable() {
+      const tbody = document.getElementById("schedule-table-body");
+      tbody.innerHTML = EXAM_DATA.map((day) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-3 px-3 border-r border-slate-200 dark:border-slate-700 text-center font-bold">${day.dayNumber}</td>
+          <td class="py-3 px-3 border-r border-slate-200 dark:border-slate-700 font-semibold whitespace-nowrap">${day.dateLabel}</td>
+          <td class="py-3 px-3 font-medium">${day.subjects.join(", ")}</td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 7. KONTROL FILTER, TEMA, & EVENT LISTENERS
+    // =========================================================================
+    function updateFilterStyles() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-filter") === currentFilter;
+        btn.className = active
+          ? "filter-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition"
+          : "filter-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition";
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter");
+        updateFilterStyles();
+        renderExamCards();
+      });
+    });
+
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("sas_portal_theme", isDark ? "dark" : "light");
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    });
+
+    document.getElementById("btn-open-schedule").addEventListener("click", () => {
+      scheduleModal.classList.remove("hidden");
+      scheduleModal.classList.add("flex");
+    });
+
+    document.getElementById("btn-close-schedule").addEventListener("click", () => {
+      scheduleModal.classList.add("hidden");
+      scheduleModal.classList.remove("flex");
+    });
+
+    scheduleModal.addEventListener("click", (e) => {
+      if (e.target === scheduleModal) {
+        scheduleModal.classList.add("hidden");
+        scheduleModal.classList.remove("flex");
+      }
+    });
+
+    document.getElementById("btn-close-nf-modal").addEventListener("click", closeNotFoundModal);
+    nfModal.addEventListener("click", (e) => {
+      if (e.target === nfModal) closeNotFoundModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeNotFoundModal();
+        scheduleModal.classList.add("hidden");
+        scheduleModal.classList.remove("flex");
+      }
+    });
+
+    // Inisialisasi Awal
+    updateSummaryCounts();
+    updateFilterStyles();
+    renderScheduleTable();
+    renderExamCards();
+  </script>
+</body>
+</html>

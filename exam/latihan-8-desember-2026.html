@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan SAS Ganjil Kelas IX - SMP Negeri 2 Blitar 2026/2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --jawa: #b45309;
+      --jawa-soft: #fffbeb;
+      --jawa-border: #fde68a;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --panca: #be123c;
+      --panca-soft: #fff1f2;
+      --panca-border: #fecdd3;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --err-border: #fecaca;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .aksara {
+      font-family: 'Noto Sans Javanese', serif;
+      font-size: 1.45rem;
+      line-height: 2.2;
+      display: inline-block;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #1e293b;
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin: 6px 0;
+    }
+
+    .aksara-inline {
+      font-family: 'Noto Sans Javanese', serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Main */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-danger { background: var(--err); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover:not(:disabled) { background: #047857; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0f172a 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(30, 27, 75, 0.22);
+    }
+    .hero-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero p { font-size: 14px; color: #e0e7ff; max-width: 720px; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Settings Grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #312e81;
+    }
+    .mode-btn strong { display: block; font-size: 12px; }
+    .mode-btn span { font-size: 11px; color: var(--text-muted); }
+
+    select.select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .toggle-row.highlight { background: var(--primary-soft); border-color: #c7d2fe; color: #312e81; }
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Subject Cards */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .subject-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09); }
+    .subject-bar { height: 6px; }
+    .subject-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .subject-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+    .subject-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .subject-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .subject-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-C1 { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .badge-C2 { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .badge-C3 { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .badge-C4 { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+    .badge-muted { background: var(--surface-2); color: #334155; border-color: var(--border); }
+
+    .pills-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+    .progress-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .progress-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .progress-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8faff; }
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected .option-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .option-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: #064e3b; }
+    .option-btn.correct .option-letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .option-btn.wrong { border-color: var(--err); background: var(--err-soft); color: #7f1d1d; }
+    .option-btn.wrong .option-letter { background: var(--err); color: #fff; border-color: var(--err); }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+    .exp-box.ok { border-color: var(--ok-border); background: #f0fdf4; }
+    .exp-box.err { border-color: var(--err-border); background: #fef2f2; }
+    .exp-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .exp-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-item.is-ok { background: var(--ok-soft); border-color: var(--ok-border); color: #064e3b; }
+    .exp-item.is-chosen-wrong { background: var(--err-soft); border-color: var(--err-border); color: #7f1d1d; }
+    .exp-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .exp-item.is-ok .exp-mark { background: var(--ok); color: #fff; }
+    .exp-item.is-chosen-wrong .exp-mark { background: var(--err); color: #fff; }
+
+    /* Nav Grid */
+    .nav-sidebar { position: sticky; top: 80px; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-num {
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .nav-num.current { outline: 2px solid var(--text); outline-offset: 1px; }
+    .nav-num.ans { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .nav-num.ans-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .nav-num.ans-err { background: var(--err); border-color: var(--err); color: #fff; }
+    .nav-num.flag { background: #fbbf24; border-color: #d97706; color: #0f172a; }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+    .quiz-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Result */
+    .score-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-box {
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 14px 24px;
+      text-align: center;
+    }
+    .score-num { font-size: 36px; font-weight: 800; color: #312e81; line-height: 1.1; }
+    .level-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 14px;
+    }
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Timer badge */
+    .timer-badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .timer-badge.low { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+
+    /* Modal & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .drawer-box {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 310px;
+      max-width: 86vw;
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 900px) {
+      .settings-grid, .subjects-grid { grid-template-columns: 1fr; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .nav-sidebar { display: none; }
+      .mobile-only { display: inline-flex; }
+      .level-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <button class="brand" id="btn-home-brand" type="button">
+        <div class="brand-logo">S2</div>
+        <div>
+          <div class="brand-title">Latihan SAS Ganjil IX</div>
+          <div class="brand-sub">SMP Negeri 2 Blitar &bull; TP 2026/2027</div>
+        </div>
+      </button>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    Bank Soal Interaktif &bull; 150 Soal &amp; 600 Pembahasan Opsi Lengkap &bull; Bahasa Jawa, Informatika, Pendidikan Pancasila
+  </footer>
+
+  <!-- Custom Modal -->
+  <div class="overlay" id="modal-overlay">
+    <div class="modal-box">
+      <h3 id="modal-title">Konfirmasi</h3>
+      <p id="modal-msg"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="overlay" id="drawer-overlay">
+    <div class="drawer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <strong style="font-size:15px;">Navigasi Nomor Soal</strong>
+        <button class="btn btn-outline btn-sm" type="button" id="btn-close-drawer">Tutup</button>
+      </div>
+      <div id="drawer-content" style="overflow-y:auto;flex:1;"></div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // =========================================================================
+  // METADATA MATA PELAJARAN & LEVEL KOGNITIF
+  // =========================================================================
+  var SUBJECTS = {
+    jawa: {
+      id: "jawa",
+      name: "Bahasa Jawa",
+      desc: "Aksara Jawa biasa, Unggah-ungguh Basa, Wayang Wong/Kethoprak/Ludruk, 8 Jinising Ukara, Basa Kawi & Pemahaman Bacaan.",
+      color: "#b45309",
+      grad: "linear-gradient(135deg, #d97706, #92400e)",
+      icon: "ꦄ"
+    },
+    informatika: {
+      id: "informatika",
+      name: "Informatika",
+      desc: "Berpikir Komputasional, Graph & Tree, Biner, Integrasi Office, Blog, Google Sites & Vlog sesuai 50 indikator kisi-kisi.",
+      color: "#2563eb",
+      grad: "linear-gradient(135deg, #4f46e5, #1d4ed8)",
+      icon: "⌘"
+    },
+    pancasila: {
+      id: "pancasila",
+      name: "Pendidikan Pancasila",
+      desc: "Pancasila & UUD 1945, Bhinneka Tunggal Ika & NKRI, Hak & Kewajiban Warga Negara, Kemerdekaan Berpendapat sesuai kisi-kisi.",
+      color: "#be123c",
+      grad: "linear-gradient(135deg, #e11d48, #9f1239)",
+      icon: "★"
+    }
+  };
+
+  var LEVELS = {
+    C1: { label: "Mudah (C1)", cls: "badge-C1" },
+    C2: { label: "Sedang (C2)", cls: "badge-C2" },
+    C3: { label: "Sulit (C3)", cls: "badge-C3" },
+    C4: { label: "HOTS (C4)", cls: "badge-C4" }
+  };
+
+  // Format tuple ringkas: [no, level, materi, pertanyaan, [[teksOpsi, isBenar(1/0), penjelasan], ...4]]
+  // Posisi kunci jawaban mentah dirotasi merata (25% idx 0, 25% idx 1, 25% idx 2, 25% idx 3).
+  function rot(no, level, materi, q, correctPair, d1, d2, d3) {
+    var arr = [
+      [correctPair[0], 1, correctPair[1]],
+      [d1[0], 0, d1[1]],
+      [d2[0], 0, d2[1]],
+      [d3[0], 0, d3[1]]
+    ];
+    var shift = (no - 1) % 4;
+    if (shift === 1) arr = [arr[1], arr[0], arr[2], arr[3]];
+    else if (shift === 2) arr = [arr[1], arr[2], arr[0], arr[3]];
+    else if (shift === 3) arr = [arr[1], arr[2], arr[3], arr[0]];
+    return [no, level, materi, q, arr];
+  }
+
+  // =========================================================================
+  // BANK SOAL 1: BAHASA JAWA (50 SOAL, 13 MATERI)
+  // =========================================================================
+  var BANK_JAWA = [
+    // 1. Aksara Jawa biasa tanpa Angka & Murda (1-5)
+    rot(1, "C2", "Aksara Jawa",
+      'Wacanen ukara mawa aksara Jawa ing ngisor iki kanthi tliti:<br><span class="aksara">ꦧꦥꦏ꧀ꦩꦕꦧꦸꦏꦸ</span><br>Wacan Latin kang trep karo aksara Jawa kasebut yaiku ....',
+      ["Bapak maca buku", "Benar. ꦧ(ba)+ꦥ(pa)+ꦏ꧀(k sigeg)+pasangan ꦩ(ma)+ꦕ(ca)+ꦧꦸ(bu)+ꦏꦸ(ku) diwaca 'Bapak maca buku'."],
+      ["Bapak tuku buku", "Salah. Tembung 'tuku' ditulis ꦠꦸꦏꦸ, dene ing soal katon pasangan ꦩ(ma) lan ꦕ(ca)."],
+      ["Bapak nulis buku", "Salah. Tembung 'nulis' nggunakake aksara ꦤꦸꦭꦶꦱ꧀, ora ana ing aksara soal."],
+      ["Bapak gawa buku", "Salah. Tembung 'gawa' ditulis ꦒꦮ, dudu ꦩꦕ."]),
+
+    rot(2, "C3", "Aksara Jawa",
+      'Gatekna panulisan tembung "mangan sega" mawa aksara Jawa ing ngisor iki. Panulisan kang bener miturut paugeran pasangan yaiku ....',
+      ['<span class="aksara-inline">ꦩꦔꦤ꧀ꦱꦼꦒ</span>', "Benar. Aksara ꦤ(na) dipateni nganggo pasangan ꦱ(sa) kang diwenehi pepet (ꦼ) saengga diwaca 'mangan sega' tanpa pangkon ing tengah ukara."],
+      ['<span class="aksara-inline">ꦩꦔꦤ꧀‌ꦱꦼꦒ</span>', "Salah. Pangkon ing tengah ukara ora dibenerake yen isih bisa disambung nganggo pasangan aksara sabanjure."],
+      ['<span class="aksara-inline">ꦩꦔꦤ꧀ꦱꦺꦒ</span>', "Salah. Sandhangan taling (ꦺ) ing aksara ꦱ ndadekake wacane dadi 'mangan séga', dudu 'sega' (pepet)."],
+      ['<span class="aksara-inline">ꦩꦔꦤꦱꦼꦒ</span>', "Salah. Tanpa pasangan utawa pangkon ing ꦤ, wacane dadi 'mangana sega'."]),
+
+    rot(3, "C3", "Aksara Jawa",
+      'Wacanen frasa aksara Jawa iki:<br><span class="aksara">ꦱꦼꦏꦺꦴꦭꦃꦲꦶꦁꦧ꧀ꦭꦶꦠꦂ</span><br>Transliterasi Latin kang paling bener yaiku ....',
+      ["Sekolah ing Blitar", "Benar. ꦱꦼꦏꦺꦴꦭꦃ(sekolah) + ꦲꦶꦁ(ing, nganggo cecak) + ꦧ꧀ꦭꦶꦠꦂ(Blitar, pasangan la + wulu lan layar)."],
+      ["Sekolah menyang Blitar", "Salah. Tembung 'menyang' kudu ditulis nganggo ꦩꦼꦚꦁ, dudu ꦲꦶꦁ."],
+      ["Sekolah saka Blitar", "Salah. Tembung 'saka' ditulis ꦱꦏ, ora cocog karo ꦲꦶꦁ ing soal."],
+      ["Sekolah ana Blitar", "Salah. Tembung 'ana' ditulis ꦲꦤ, dene ing soal nganggo wulu lan cecak (ꦲꦶꦁ)."]),
+
+    rot(4, "C4", "Aksara Jawa",
+      'Siswa nulis ukara "Siti tuku klambi" dadi <span class="aksara-inline">ꦱꦶꦠꦶꦠꦸꦏꦸꦏ꧀ꦭꦩ꧀ꦧꦶ</span>. Analisis kang bener tumrap panulisan kasebut yaiku ....',
+      ["Wis bener amarga 'kl' nganggo pasangan la lan 'mb' nganggo pasangan ba", "Benar. Gugus konsonan 'kl' ing 'klambi' ditulis ꦏ꧀ꦭ (ka + pasangan la), lan 'mb' ditulis ꦩ꧀ꦧꦶ (ma + pasangan ba + wulu)."],
+      ["Salah amarga 'kl' kudune nganggo sandhangan cakra dudu pasangan la", "Salah. Sandhangan cakra (ꦿ) iku kanggo seselan '-r-' (kayata 'kr'), dudu '-l-'."],
+      ["Salah amarga 'mb' kudune nganggo cecak banjur aksara ba", "Salah. Cecak (ꦁ) iku kanggo sigeg '-ng', dudu sigeg '-m'."],
+      ["Salah amarga ing pungkasan tembung 'tuku' kudune diwenehi pangkon", "Salah. Tembung 'tuku' pungkasan swara vokal 'u', ora oleh diwenehi pangkon."]),
+
+    rot(5, "C4", "Aksara Jawa",
+      'Ing panulisan aksara Jawa, panggunaan sandhangan panyigeg wanda (wignyan, layar, cecak) nduweni aturan khusus. Panulisan "kembang mawar" kang trep yaiku ....',
+      ['<span class="aksara-inline">ꦏꦼꦩ꧀ꦧꦁꦩꦮꦂ</span>', "Benar. Sigeg '-ng' ing 'kembang' wajib nganggo cecak (ꦁ) lan sigeg '-r' ing 'mawar' wajib nganggo layar (ꦂ)."],
+      ['<span class="aksara-inline">ꦏꦼꦩ꧀ꦧꦔ꧀ꦩꦮꦂ</span>', "Salah. Sigeg '-ng' ora oleh nganggo aksara ꦔ dipasangi, nanging kudu nganggo cecak."],
+      ['<span class="aksara-inline">ꦏꦼꦩ꧀ꦧꦁꦩꦮꦫ꧀</span>', "Salah. Sigeg '-r' ing pungkasan wanda kudu nganggo layar (ꦂ), dudu ꦫ dipangku."],
+      ['<span class="aksara-inline">ꦏꦺꦩ꧀ꦧꦁꦩꦮꦂ</span>', "Salah. Taling (ꦺ) ing aksara ꦏ ndadekake wacane 'kémbang', kudune pepet (ꦼ)."]),
+
+    // 2. Unggah-ungguh Basa (6-10)
+    rot(6, "C2", "Unggah-ungguh Basa",
+      'Budi matur marang gurune amarga arep njaluk idin menyang mburi. Ukara Krama Alus kang paling trep yaiku ....',
+      ['"Nuwun sewu Bu, kula badhe nyuwun idin dhateng wingking."', "Benar. 'Nyuwun' iku Krama Andhap kang trep kanggo awake dhewe marang wong sing luwih tuwa/diajeni."],
+      ['"Nuwun sewu Bu, kula badhe mundhut idin dhateng wingking."', "Salah. 'Mundhut' iku Krama Inggil kanggo wong liya sing diajeni, ora oleh dienggo awake dhewe."],
+      ['"Nuwun sewu Bu, dalem badhe nedha idin dhateng wingking."', "Salah. 'Nedha' iku Krama Lugu/Madya, kurang alus yen matur marang guru."],
+      ['"Nuwun sewu Bu, kula ajeng nyuwun idin ten wingking."', "Salah. 'Ajeng' lan 'ten' kalebu ragam Krama Lugu (Madya), dudu Krama Alus."]),
+
+    rot(7, "C3", "Unggah-ungguh Basa",
+      'Gatekna ukara iki: "Pak Guru sampun dugi, lajeng kula kondur dhateng griya." Kalepatan unggah-ungguh ing ukara kasebut yaiku ....',
+      ['Tembung "dugi" kudune "rawuh" lan "kondur" kudune "wangsul"', "Benar. Kanggo Pak Guru (diajeni) kudu nganggo Krama Inggil 'rawuh', dene kanggo awake dhewe ('kula') kudu 'wangsul', ora oleh 'kondur'."],
+      ['Tembung "sampun" kudune "wis" lan "griya" kudune "dalem"', "Salah. 'Sampun' wis bener Krama, lan 'dalem' iku Krama Inggil kang ora trep kanggo omahe dhewe."],
+      ['Tembung "kula" kudune "sampeyan" lan "dugi" kudune "teka"', "Salah. Ngubah 'kula' dadi 'sampeyan' malah ngrusak subjek ukara."],
+      ['Tembung "lajeng" kudune "banjur" lan "kondur" kudune "mulih"', "Salah. 'Banjur' lan 'mulih' iku tembung Ngoko, bakal nyampur ragam basa dadi ora trep."]),
+
+    rot(8, "C3", "Unggah-ungguh Basa",
+      'Ibu ngendika marang Bapak babagan kancane Bapak sing wis sepuh. Tuladha ragam Ngoko Alus kang paling trep yaiku ....',
+      ['"Pak, kancamu mau wis rawuh lan saiki lagi dhahar ing ruang tamu."', "Benar. Ngoko Alus dumadi saka tembung Ngoko kacampuran Krama Inggil ('rawuh', 'dhahar') kanggo ngajeni wong sing dicritakake."],
+      ['"Pak, kancamu mau wis teka lan saiki lagi mangan ing ruang tamu."', "Salah. Ukara iki murni Ngoko Lugu amarga ora ana tembung Krama Inggil babar pisan."],
+      ['"Pak, rencang panjenengan wau sampun rawuh lan sapunika nembe dhahar."', "Salah. Ukara iki kalebu Krama Alus, dudu Ngoko Alus."],
+      ['"Pak, kancane sampeyan mau wis dugi lan saiki lagi nedha ing ruang tamu."', "Salah. 'Sampeyan', 'dugi', lan 'nedha' kalebu Krama Lugu, dudu pola Ngoko Alus."]),
+
+    rot(9, "C4", "Unggah-ungguh Basa",
+      'Nalika ana wong tuwa takon marang bocah enom sing durung dikenal nganggo basa Krama Lugu, tujuane penutur yaiku ....',
+      ["Ngajeni mitra tutur amarga durung raket, nanging tetep njaga tataran tanpa nganggo Krama Inggil", "Benar. Krama Lugu digunakake marang wong sing durung kulina/raket utawa marang sing luwih enom minangka wujud pakurmatan umum."],
+      ["Nuduhake yen wong tuwa mau luwih asor drajate tinimbang bocah enom kasebut", "Salah. Wong tuwa nganggo Krama Lugu dudu amarga luwih asor, nanging amarga unggah-ungguh marang wong anyar."],
+      ["Nglatih bocah enom supaya gelem mangsuli nganggo basa Ngoko Lugu wae", "Salah. Bocah enom tetep kudune mangsuli nganggo Krama Alus, dudu Ngoko Lugu."],
+      ["Nggampangake komunikasi amarga Krama Lugu padha persis karo basa Indonesia", "Salah. Krama Lugu nduweni kosakata Jawa dhewe, beda karo basa Indonesia."]),
+
+    rot(10, "C3", "Unggah-ungguh Basa",
+      'Ukara Ngoko Lugu: "Simbah lagi lara weteng, mula durung gelem mangan." Yen diowahi dadi Krama Alus kang bener yaiku ....',
+      ['"Simbah nembe gerah padharan, pramila dereng kersa dhahar."', "Benar. Kabeh tembung tumrap Simbah nganggo Krama Inggil ('gerah', 'padharan', 'kersa', 'dhahar') lan panggandheng nganggo Krama ('nembe', 'pramila', 'dereng')."],
+      ['"Simbah nembe sakit weteng, pramila dereng purun nedha."', "Salah. 'Sakit', 'purun', lan 'nedha' iku Krama Lugu, kurang trep kanggo Simbah."],
+      ['"Simbah saweg gerah padharan, mula dereng gelem dhahar."', "Salah. Tembung 'mula' lan 'gelem' isih tembung Ngoko."],
+      ['"Simbah lagi gerah weteng, pramila dereng kersa nedha."', "Salah. 'Lagi' iku Ngoko lan 'nedha' iku Krama Lugu."]),
+
+    // 3. Wayang Wong, Kethoprak, Ludruk (11-14)
+    rot(11, "C2", "Seni Pertunjukan",
+      'Titikan utama kang mbedakake kesenian Ludruk saka Kethoprak lan Wayang Wong yaiku ....',
+      ["Dibuka nganggo Tari Remo, lakone babagan panguripan rakyat saben dina, lan nganggo dialek Jawa Timuran", "Benar. Ludruk khas Jawa Timur, dibukak Tari Remo, critane realis babagan wong cilik/perjuangan, lan basane dialek Jawa Timuran."],
+      ["Sumber critane mligi saka epos Ramayana lan Mahabharata kanthi iringan gamelan", "Salah. Iku minangka ciri khas Wayang Wong."],
+      ["Nggunakake basa Jawa Mataraman alus kanthi sumber crita babad kraton Majapahit", "Salah. Iku minangka ciri khas Kethoprak."],
+      ["Para paragane kudu nganggo topeng kayu lan ora oleh ngucapake pacelathon langsung", "Salah. Iku ciri Wayang Topeng, dudu Ludruk."]),
+
+    rot(12, "C2", "Seni Pertunjukan",
+      'Ing pagelaran Kethoprak, lakon kang paling kerep dipentasake kayata "Arya Penangsang", "Roro Mendut", lan "Damarwulan". Sumber crita Kethoprak umume asale saka ....',
+      ["Crita babad, legenda, lan sejarah kraton ing tanah Jawa", "Benar. Kethoprak kondhang kanthi lakon babad, sejarah kraton (Majapahit, Demak, Mataram), lan legenda."],
+      ["Kitab suci Weda lan epos India kuna tanpa owah-owahan", "Salah. Epos India (Ramayana/Mahabharata) iku sumber utama Wayang Wong."],
+      ["Crita detektif modern lan fiksi ilmiah saka manca negara", "Salah. Dudu sumber tradhisional Kethoprak."],
+      ["Kisah rumah tangga wong cilik ing kutha Surabaya kanthi kidungan jula-juli", "Salah. Kisah rakyat wong cilik Jawa Timur lan kidungan jula-juli iku ciri khas Ludruk."]),
+
+    rot(13, "C3", "Seni Pertunjukan",
+      'Nalika nonton pagelaran drama tradhisional, penonton weruh paraga nganggo busana prajurit pewayangan, ana dhalang kang ngatur lakune crita nganggo suluk, lan lakone "Bharata Yudha". Pagelaran kasebut yaiku ....',
+      ["Wayang Wong", "Benar. Wayang Wong nganggo busana wayang, ana dhalang/suluk, lan lakone saka Mahabharata (Bharata Yudha) utawa Ramayana."],
+      ["Kethoprak", "Salah. Kethoprak ora nganggo dhalang pewayangan lan lakone dudu Bharata Yudha."],
+      ["Ludruk", "Salah. Ludruk ora nganggo busana pewayangan lan lakone crita rakyat modern/perjuangan."],
+      ["Srandul", "Salah. Srandul iku teater rakyat kanthi iringan terbang/kendhang lan lakon crita rakyat desa."]),
+
+    rot(14, "C4", "Seni Pertunjukan",
+      'Yagene ing pagelaran Ludruk jaman biyen kabeh paraga wanita diperanake dening wong lanang (tandhak/travesti), dene ing Wayang Wong modern paraga wanita diperanake wanita?',
+      ["Amarga ing Ludruk tradhisional ana pakem seni peran travesti minangka ciri khas estetika rakyat Jawa Timur", "Benar. Pakem travesti ing Ludruk iku tradhisi historis lan daya tarik estetika khas Ludruk."],
+      ["Amarga ing Jawa Timur ora ana wanita kang bisa basa Jawa", "Salah. Pernyataan kang ora logis lan ora ana dhasar sejarah."],
+      ["Amarga Wayang Wong mung oleh ditonton dening kaum wanita ing njero kraton", "Salah. Wayang Wong ditonton dening kabeh kalangan, dudu mung wanita."],
+      ["Amarga Ludruk ora nduweni alur crita sing cetha", "Salah. Ludruk tetep nduweni alur crita (balungan lakon) sanajan dialoge improvisasi."]),
+
+    // 4. Ukara Andharan (15-18)
+    rot(15, "C1", "Ukara Andharan",
+      'Ukara kang isine ngandharake utawa menehi katrangan sawijining kedadeyan marang wong liya lan dipungkasi tanda titik (.) diarani ....',
+      ["Ukara andharan", "Benar. Ukara andharan (kalimat berita/deklaratif) fungsine menehi informasi utawa katrangan."],
+      ["Ukara pitakon", "Salah. Ukara pitakon fungsine takon lan dipungkasi tanda pitakon (?)."],
+      ["Ukara pakon", "Salah. Ukara pakon fungsine mrentah lan dipungkasi tanda panguwuh (!)."],
+      ["Ukara sambawa", "Salah. Ukara sambawa isine pangarep-arep, saupama, utawa sanadyan."]),
+
+    rot(16, "C2", "Ukara Andharan",
+      'Ing ngisor iki kang kalebu tuladha ukara andharan yaiku ....',
+      ['"Para siswa kelas IX SMPN 2 Blitar nindakake upacara kanthi khidmat."', "Benar. Ukara kasebut nyritakake kedadeyan nyata (informatif) lan ora njaluk wangsulan utawa prentah."],
+      ['"Sapa sing durung ngumpulake tugas basa Jawa dina iki?"', "Salah. Iki ukara pitakon amarga nganggo tembung 'sapa' lan tanda tanya."],
+      ['"Tulung tutupen lawang kelas kae amarga angine gedhe!"', "Salah. Iki ukara pakon amarga mrentah 'tutupen'."],
+      ['"Adhuh, sikilku kepleset ing latar sing lunyu!"', "Salah. Iki ukara panguwuh amarga ana tembung 'adhuh'."]),
+
+    rot(17, "C3", "Ukara Andharan",
+      'Gatekna ukara loro iki:<br>(1) "Saben dina Minggu, warga desa kerja bakti ngresiki kalen."<br>(2) "Ayo padha ngresiki kalen supaya ora banjir!"<br>Bedane fungsi ukara (1) lan (2) yaiku ....',
+      ["Ukara (1) mung menehi informasi (andharan), dene ukara (2) ngajak tumindak (pakon pangajak)", "Benar. Ukara (1) nyatakake fakta (andharan), dene ukara (2) nganggo 'ayo' sing nuduhake ajakan (pakon pangajak)."],
+      ["Ukara (1) kalebu ukara tanggap, dene ukara (2) kalebu ukara pitakon", "Salah. Ukara (1) iku ukara tanduk (ngresiki), lan (2) dudu pitakon."],
+      ["Ukara (1) lan (2) padha-padha kalebu ukara andharan amarga ngrembug kalen", "Salah. Sanajan topike padha, jinising ukarane beda miturut tujuane."],
+      ["Ukara (1) isine pengandaian, dene ukara (2) isine tantangan", "Salah. Ora ana unsur pengandaian utawa tantangan ing ukara loro kasebut."]),
+
+    rot(18, "C4", "Ukara Andharan",
+      'Ing sajroning teks berita (pawarta) basa Jawa, ukara andharan nduweni peran paling wigati amarga ....',
+      ["Bisa nyampekake fakta objektif tanpa meksa utawa nggugah emosi kanthi berlebihan", "Benar. Pawarta mbutuhake ukara andharan supaya informasi faktual katampa kanthi cetha lan objektif."],
+      ["Nduweni intonasi munggah ing pungkasan ukara kanggo njaluk wangsulan pamaca", "Salah. Intonasi munggah kanggo njaluk wangsulan iku ciri ukara pitakon."],
+      ["Tansah nggunakake panambang -a lan -na kanggo nuduhake pangarep-arep", "Salah. Panambang -a/-na iku ciri ukara pakon utawa sambawa."],
+      ["Mung bisa ditulis nganggo ragam basa Ngoko Lugu wae", "Salah. Ukara andharan bisa ditulis nganggo kabeh tataran basa (Ngoko utawa Krama)."]),
+
+    // 5. Ukara Pitakon (19-22)
+    rot(19, "C1", "Ukara Pitakon",
+      'Tembung pitakon kang digunakake kanggo takon babagan cacah utawa jumlah barang yaiku ....',
+      ["Pira", "Benar. 'Pira' (Krama: pinten) digunakake kanggo takon jumlah utawa rega."],
+      ["Pundi", "Salah. 'Pundi' (Ngoko: ngendi) kanggo takon papan panggonan."],
+      ["Kapan", "Salah. 'Kapan' kanggo takon wektu."],
+      ["Yagene", "Salah. 'Yagene' (geneya/apa sebabe) kanggo takon alasan utawa sebab."]),
+
+    rot(20, "C2", "Ukara Pitakon",
+      'Ukara pitakon kang ora mbutuhake wangsulan amarga wangsulane wis cetha utawa mung kanggo negesake diarani ukara pitakon retoris. Tuladhane yaiku ....',
+      ['"Apa ya ana wong tuwa sing ora tresna marang anake?"', "Benar. Pitakon kasebut ora butuh wangsulan harfiah, nanging negesake yen kabeh wong tuwa mesthi tresna marang anake."],
+      ['"Jam pira sepur saka Blitar menyang Malang mangkat?"', "Salah. Pitakon iki mbutuhake wangsulan faktual babagan jam."],
+      ['"Sapa asmane Kepala Sekolah SMP Negeri 2 Blitar?"', "Salah. Pitakon iki mbutuhake wangsulan jeneng tokoh."],
+      ['"Kepriye carane gawe geti khas Blitar?"', "Salah. Pitakon iki mbutuhake wangsulan langkah-langkah/cara."]),
+
+    rot(21, "C3", "Ukara Pitakon",
+      'Yen kowe arep takon marang Pak Lurah babagan wektu dianakake rapat kampung nganggo Krama Alus, ukara pitakon kang paling trep yaiku ....',
+      ['"Nuwun sewu Pak Lurah, benjang punapa rapat kampung badhe dipunwontenaken?"', "Benar. 'Benjang punapa' (kapan) cocog kanggo takon wektu ing ragam Krama Alus."],
+      ['"Pak Lurah, kapan rapat kampunge dianakake?"', "Salah. Ukara iki nganggo basa Ngoko, ora sopan kanggo Pak Lurah."],
+      ['"Nuwun sewu Pak Lurah, wonten pundi rapat kampung badhe dipunwontenaken?"', "Salah. 'Wonten pundi' iku takon papan panggonan, dudu wektu."],
+      ['"Nuwun sewu Pak Lurah, kenging punapa rapat kampung badhe dipunwontenaken?"', "Salah. 'Kenging punapa' iku takon sebab/alasan, dudu wektu."]),
+
+    rot(22, "C3", "Ukara Pitakon",
+      'Gatekna wangsulan iki: "Amarga udan deres wiwit isuk, mula dalan ing ngarep pasar kebanjiran." Ukara pitakon kang paling cocog kanggo wangsulan kasebut yaiku ....',
+      ['"Yagene dalan ing ngarep pasar bisa kebanjiran?"', "Benar. Wangsulan diwiwiti tembung 'Amarga' (sebab), mula pitakone kudu nganggo 'Yagene/Geneya' (mengapa)."],
+      ['"Ing ngendi dalan sing kebanjiran mau?"', "Salah. Pitakon papan ora cocog karo fokus alasan 'amarga udan deres'."],
+      ['"Kapan dalan ing ngarep pasar wiwit kebanjiran?"', "Salah. Sanajan ana 'wiwit isuk', inti wangsulan iku sebab-akibat banjir."],
+      ['"Sapa sing ngresiki dalan ing ngarep pasar?"', "Salah. Ora ana katrangan wong/subjek sing ngresiki dalan."]),
+
+    // 6. Ukara Pakon (23-26)
+    rot(23, "C2", "Ukara Pakon",
+      'Ing ngisor iki kang kalebu ukara pakon panjaluk (prentah alus) yaiku ....',
+      ['"Mbok tulung jupukna buku cathetan ing meja kae, Dhik!"', "Benar. Tembung 'mbok tulung' nuduhake pakon panjaluk utawa panyuwunan kanthi alus."],
+      ['"Aja pisan-pisan mbuwang sampah ing kali!"', "Salah. Tembung 'aja' nuduhake ukara pakon pangeling/larangan (pepali)."],
+      ['"Ayo padha sinau bareng supaya bijine apik!"', "Salah. Tembung 'ayo' nuduhake ukara pakon pangajak."],
+      ['"Gek ndang resikana latar iki saiki uga!"', "Salah. 'Gek ndang' lan 'saiki uga' nuduhake pakon lumrah/tegas, dudu panjaluk alus."]),
+
+    rot(24, "C3", "Ukara Pakon",
+      'Tembung lingga "tulis" yen didadekake tembung kriya ing ukara pakon tanggap (pasif) kang trep dadi ....',
+      ['"Tulisen jenengmu ing pojok tengen dhuwur kertas!"', "Benar. Panambang '-en' ing tembung lingga 'tulis' -> 'tulisen' mbentuk ukara pakon tanggap."],
+      ['"Nulisa jenengmu ing pojok tengen dhuwur kertas!"', "Salah. 'Nulisa' (ater-ater n- + panambang -a) iku ukara pakon tanduk (aktif)."],
+      ['"Ditulis jenengmu ing pojok tengen dhuwur kertas!"', "Salah. 'Ditulis' iku ukara tanggap andharan, dudu bentuk pakon."],
+      ['"Tinulis jenengmu ing pojok tengen dhuwur kertas!"', "Salah. 'Tinulis' nganggo seselan -in- (tanggap andharan), dudu pakon."]),
+
+    rot(25, "C3", "Ukara Pakon",
+      'Gatekna ukara iki: "Sumangga para rawuh katuran lenggah kanthi sekeca." Ukara kasebut kalebu ukara pakon jinis ....',
+      ["Pakon pamrayoga / pangaturan (alus)", "Benar. Tembung 'sumangga' lan 'katuran' nuduhake pakon alus kanggo ngaturi/manggaake tamu."],
+      ["Pakon larangan (pepali)", "Salah. Ora ana unsur larangan ('aja'/'sampun')."],
+      ["Pakon panantang", "Salah. Ora ana unsur nantang wong liya."],
+      ["Pakon pangarep-arep", "Salah. Pangarep-arep kalebu ukara sambawa, dudu ukara pakon."]),
+
+    rot(26, "C4", "Ukara Pakon",
+      'Ana ukara loro: (1) "Mangan sing akeh ben cepet gedhe!" lan (2) "Mangana sing akeh ben cepet gedhe!". Bedane wujud gramatikal tembung kriya ing ukara (1) lan (2) yaiku ....',
+      ["Ukara (2) nggunakake panambang -a minangka penanda resmi ukara pakon tanduk, dene (1) luwih lisan/informal", "Benar. Ing tata basa Jawa baku, ukara pakon tanduk ditandhani panambang -a ('mangana'), dene tanpa -a luwih asipat lisan."],
+      ["Ukara (1) kalebu ukara sambawa, dene ukara (2) kalebu ukara andharan", "Salah. Loro-lorone nduweni maksud prentah/anjuran, dudu andharan."],
+      ["Ukara (1) iku basa Krama, dene ukara (2) iku basa Ngoko", "Salah. Loro-lorone nggunakake basa Ngoko."],
+      ["Ukara (2) salah amarga tembung 'mangan' ora kena diwenehi panambang -a", "Salah. Tembung 'mangan' sah lan baku diwenehi panambang -a dadi 'mangana'."]),
+
+    // 7. Ukara Panguwuh (27-29)
+    rot(27, "C1", "Ukara Panguwuh",
+      'Ukara kang ngemot rasa gumun, kaget, susah, lara, utawa bungah lan biasane diwiwiti tembung kayata "wah", "adhuh", "lho", "hore" diarani ....',
+      ["Ukara panguwuh", "Benar. Ukara panguwuh (kalimat seru/interjeksi) ngungkapake rasa ati utawa emosi penutur."],
+      ["Ukara sambawa", "Salah. Ukara sambawa isine pengandaian utawa pangarep-arep."],
+      ["Ukara panantang", "Salah. Ukara panantang isine nantang marang wong liya."],
+      ["Ukara andharan", "Salah. Ukara andharan isine pawarta/katrangan biasa."]),
+
+    rot(28, "C2", "Ukara Panguwuh",
+      'Gatekna ukara: "Lho, kok dhuwitku ing sak klambi wis ora ana!" Rasa emosi kang digambarake dening tembung panguwuh "Lho" ing ukara kasebut yaiku ....',
+      ["Kaget lan ora nyana", "Benar. Tembung panguwuh 'lho' nuduhake rasa kaget utawa heran amarga kedadeyan sing ora dinyana."],
+      ["Bungah lan syukur", "Salah. Rasa bungah biasane nganggo 'hore' utawa 'alhamdulillah'."],
+      ["Nyepelekake lan nantang", "Salah. Nyepelekake/nantang dudu fungsi tembung 'lho'."],
+      ["Ngrasakake lara fisik", "Salah. Lara fisik biasane nganggo tembung 'adhuh'."]),
+
+    rot(29, "C3", "Ukara Panguwuh",
+      'Endi ing antarane ukara ing ngisor iki kang DUDU ukara panguwuh sanajan dipungkasi tanda seru (!)?',
+      ['"Resikana papan tulis kuwi sadurunge guru rawuh!"', "Benar. Ukara kasebut minangka ukara pakon (prentah) amarga nganggo kriya 'resikana', dudu ukara panguwuh."],
+      ['"Wah, apik banget sesawangan ing Gunung Kelud iki!"', "Salah. Ana tembung panguwuh 'wah' (rasa gumun)."],
+      ['"Tobat, jebul udan angin iki ngrubuhake wit gedhe!"', "Salah. Ana tembung panguwuh 'tobat' (rasa kaget/miris)."],
+      ['"Hore, tim futsal sekolah kita menang juara siji!"', "Salah. Ana tembung panguwuh 'hore' (rasa bungah)."]),
+
+    // 8. Ukara Sambawa (30-33)
+    rot(30, "C2", "Ukara Sambawa",
+      'Ukara sambawa asring nganggo panambang -a, -na, utawa -ana kaya ukara pakon, nanging maknane beda. Makna kang bisa dikandhut ing ukara sambawa yaiku ....',
+      ["Pangarep-arep, saupama (pengandaian), lan sanadyan (meskipun)", "Benar. Ciri khas ukara sambawa yaiku nduweni makna pangarep-arep, saupama, utawa sanadyan."],
+      ["Prentah tegas, larangan, lan ajakan", "Salah. Iku makna saka ukara pakon."],
+      ["Pitakonan retoris, pitakonan langsung, lan konfirmasi", "Salah. Iku makna saka ukara pitakon."],
+      ["Tantangan, ancaman, lan sindiran", "Salah. Iku makna saka ukara panantang."]),
+
+    rot(31, "C3", "Ukara Sambawa",
+      'Gatekna ukara iki: "Udana sing deres ben tanduran pari ing sawah ora garing." Ukara sambawa kasebut ngemu teges ....',
+      ["Pangarep-arep (muga-muga udan)", "Benar. 'Udana' ing konteks iki tegese 'muga-muga udan' (pangarep-arep supaya pari ora garing)."],
+      ["Sanadyan (senajan udan)", "Salah. Makna 'sanadyan' biasane ana kontras/pertentangan ing klausa sabanjure."],
+      ["Saupama (upama udan)", "Salah. Makna 'saupama' biasane nyebutake akibat kang ora kelakon ('upama... mesthi...')."],
+      ["Pakon (mrentah udan)", "Salah. Manungsa ora bisa mrentah udan kanthi harfiah; iki wujud pangarep-arep."]),
+
+    rot(32, "C4", "Ukara Sambawa",
+      'Bandingna ukara loro iki:<br>(1) "Sinaua sing sregep supaya pinter!"<br>(2) "Sinaua nganti bengi, yen ora fokus ya tetep angel paham."<br>Analisis kang paling bener tumrap ukara (1) lan (2) yaiku ....',
+      ["Ukara (1) iku ukara pakon, dene ukara (2) iku ukara sambawa kang tegese 'sanadyan'", "Benar. Ing (1) 'sinaua' mrentah/nganjurake (pakon), dene ing (2) 'sinaua' tegese 'sanadyan sinau nganti bengi...' (sambawa konsesif)."],
+      ["Ukara (1) iku ukara sambawa, dene ukara (2) iku ukara pakon", "Salah. Kualik antarane pakon lan sambawa."],
+      ["Loro-lorone kalebu ukara pakon amarga padha-padha nganggo tembung 'sinaua'", "Salah. Tembung mawa panambang -a ora mesthi ukara pakon, kudu dideleng konteks maknane."],
+      ["Ukara (1) iku ukara andharan, dene ukara (2) iku ukara panantang", "Salah. Ora ana unsur andharan utawa panantang ing ukara loro kasebut."]),
+
+    rot(33, "C3", "Ukara Sambawa",
+      'Endi ing ngisor iki ukara sambawa kang ngemu teges "saupama" (pengandaian)?',
+      ['"Dhuwitku mau ora ilanga, mesthi aku wis bisa tuku kamus basa Jawa."', "Benar. 'Ora ilanga' ngemu teges pengandaian (saupama dhuwite ora ilang, mesthi bisa tuku kamus)."],
+      ['"Muga-muga simbah enggal saras saka gerahe."', "Salah. Ukara iki ngemu teges pangarep-arep."],
+      ['"Sugiha kaya apa, yen medhit ya ora disenengi tangga."', "Salah. 'Sugiha kaya apa...' ngemu teges sanadyan (meskipun kaya raya)."],
+      ['"Panas-panasa ngene, para tani tetep sregep macul ing sawah."', "Salah. 'Panas-panasa...' ngemu teges sanadyan (meskipun panas)."]),
+
+    // 9. Ukara Panantang (34-36)
+    rot(34, "C2", "Ukara Panantang",
+      'Gatekna ukara ing ngisor iki kang kalebu ukara panantang yaiku ....',
+      ['"Yen pancen kendel, maju mrene adhepen aku dhewe!"', "Benar. Ukara kasebut isine nantang kawanene mitra tutur kanthi langsung."],
+      ['"Aja maju-maju, ing ngarep ana jurang jero!"', "Salah. Iki ukara pakon larangan kanggo ngelingake bebaya."],
+      ['"Muga-muga kowe bisa menang ing lomba iki!"', "Salah. Iki ukara sambawa pangarep-arep."],
+      ['"Apa kowe wani melu lomba maca geguritan?"', "Salah. Iki ukara pitakon amarga takon kesiapan."]),
+
+    rot(35, "C3", "Ukara Panantang",
+      'Ing lakon Wayang utawa Kethoprak, paraga antagonis kerep ngucapake: "Coba jajal yen kowe bisa ngalahake aji-ajiku iki!" Ukara kasebut kalebu ukara panantang amarga ....',
+      ["Nuduhake rasa kumingsun lan nantang mungsuh supaya mbuktekake kekuwatane", "Benar. Tembung 'coba jajal yen kowe bisa...' minangka ciri khas ukara panantang kanggo nguji/nantang lawan."],
+      ["Njaluk tulung marang mungsuh kanthi basa alus", "Salah. Ora ana maksud njaluk tulung."],
+      ["Menehi katrangan objektif babagan jeneng aji-aji", "Salah. Tujuane dudu informatif/andharan, nanging nantang."],
+      ["Nyampekake rasa kaget marang kasektene mungsuh", "Salah. Ora nuduhake rasa kaget (panguwuh)."]),
+
+    rot(36, "C4", "Ukara Panantang",
+      'Sanajan padha-padha bisa dipungkasi tanda seru (!), bedane ukara panantang karo ukara pakon lumrah yaiku ....',
+      ["Ukara panantang asifat nguji kawani/kemampuan lawan kanthi nada nantang, dene ukara pakon mung ngongkon nindakake pakaryan", "Benar. Inti ukara panantang yaiku nantang/nguji wong liya, beda karo pakon kang tujuane supaya wong liya nindakake prentah."],
+      ["Ukara panantang tansah nganggo basa Krama Alus, dene ukara pakon nganggo Ngoko", "Salah. Ukara panantang umume malah nganggo basa Ngoko/kasar, dudu Krama Alus."],
+      ["Ukara panantang ora nduweni subjek, dene ukara pakon kudu ana subjeke", "Salah. Ukara pakon uga kerep ngilangake subjek ('Tutupen lawange!')."],
+      ["Ukara panantang mung digunakake ing teks pawarta resmi", "Salah. Teks pawarta resmi ora nggunakake ukara panantang."]),
+
+    // 10. Ukara Tanduk (37-40)
+    rot(37, "C1", "Ukara Tanduk",
+      'Ukara tanduk (kalimat aktif) ing basa Jawa ditandhani kanthi wasesa (predikat) kang oleh ater-ater anuswara, yaiku ....',
+      ["m-, n-, ng-, ny-", "Benar. Ater-ater anuswara (m-, n-, ng-, ny-) mbentuk tembung kriya tanduk (aktif), kayata maca, nulis, ngombe, nyapu."],
+      ["dak-, kok-, di-", "Salah. dak-, kok-, di- iku ater-ater tripurusa kanggo ukara tanggap (pasif)."],
+      ["-in-, -um-", "Salah. -in- lan -um- iku seselan (infiks)."],
+      ["-a, -na, -ana", "Salah. -a, -na, -ana iku panambang (sufiks) kanggo pakon/sambawa."]),
+
+    rot(38, "C2", "Ukara Tanduk",
+      'Ing ngisor iki kang kalebu ukara tanduk mawa lesan (aktif transitif) yaiku ....',
+      ['"Rina nyapu latar omah saben esuk."', "Benar. 'Rina' (jejer), 'nyapu' (wasesa tanduk), 'latar omah' (lesan/objek)."],
+      ['"Adhik nangis ing kamar amarga dolanane rusak."', "Salah. 'Nangis' iku tanduk tanpa lesan (intransitif); 'ing kamar' iku katrangan papan."],
+      ['"Bapak sare ing kamar wiwit mau bengi."', "Salah. 'Sare' iku tembung kriya tanpa lesan (intransitif)."],
+      ['"Kucing kae mlayu banter banget."', "Salah. 'Mlayu' iku tanduk tanpa lesan (intransitif)."]),
+
+    rot(39, "C3", "Ukara Tanduk",
+      'Gatekna ukara: "Manuk-manuk padha ngoceh ing wit pelem." Ukara kasebut kalebu ukara tanduk tanpa lesan (intransitif) amarga ....',
+      ["Wasesane 'ngoceh' ora mbutuhake lesan (objek), dene 'ing wit pelem' mung katrangan papan", "Benar. Tanduk tanpa lesan nduweni predikat aktif ('ngoceh') sing ora diikuti objek, mung diikuti katrangan papan."],
+      ["Wasesane 'ngoceh' oleh ater-ater tripurusa", "Salah. 'Ngoceh' oleh ater-ater anuswara ng-, dudu tripurusa."],
+      ["Subjeke 'manuk-manuk' dikenani pakaryan", "Salah. 'Manuk-manuk' iku pelaku (nindakake pakaryan), dudu sing dikenani."],
+      ["Ora bisa diowahi dadi ukara andharan", "Salah. Ukara iki dhewe wis wujud ukara andharan."]),
+
+    rot(40, "C3", "Ukara Tanduk",
+      'Tembung lingga "sapu", "pangan", "tulis", lan "gambar" yen diwenehi ater-ater anuswara kanggo ukara tanduk bakal dadi ....',
+      ["nyapu, mangan, nulis, nggambar", "Benar. s->ny (nyapu), p->m (mangan), t->n (nulis), g->ng (nggambar) miturut hukum luluh konsonan basa Jawa."],
+      ["nsapu, mpangan, ntulis, nggambar", "Salah. Konsonan s, p, t kudu luluh nalika ketemu ater-ater anuswara."],
+      ["nyapu, ngpangan, nulis, ngambar", "Salah. 'Pangan' luluh dadi 'mangan', lan 'gambar' dadi 'nggambar' (g ora luluh)."],
+      ["msapu, mangan, ntulis, nggambar", "Salah. 'Sapu' kudune 'nyapu' lan 'tulis' kudune 'nulis'."]),
+
+    // 11. Ukara Tanggap (41-44)
+    rot(41, "C2", "Ukara Tanggap",
+      'Ukara tanduk: "Aku wis maca buku sejarah kuwi." Yen diowahi dadi ukara tanggap (pasif) kang paling bener yaiku ....',
+      ['"Buku sejarah kuwi wis dakwaca."', "Benar. Kanggo pelaku wong kapisan ('aku'), ukara tanggap basa Jawa wajib nganggo ater-ater tripurusa 'dak-' (dakwaca)."],
+      ['"Buku sejarah kuwi wis diwaca dening aku."', "Salah. Struktur 'diwaca dening aku' iku pengaruh basa Indonesia lan salah ing tata basa Jawa baku (di- mung kanggo wong katelu)."],
+      ['"Buku sejarah kuwi wis kokwaca."', "Salah. Ater-ater 'kok-' kanggo wong kapindho ('kowe'), dudu 'aku'."],
+      ['"Aku wis diwaca buku sejarah kuwi."', "Salah. Maknane dadi kliru (dadi aku sing diwaca dening buku)."]),
+
+    rot(42, "C3", "Ukara Tanggap",
+      'Gatekna ukara tanggap iki: "Layang undhangan kasebut tinulis dening sekretaris desa." Wasesa "tinulis" kalebu ukara tanggap kang dibentuk nganggo ....',
+      ["Seselan -in- ing tembung lingga 'tulis'", "Benar. 'Tinulis' asale saka 'tulis' + seselan '-in-' kang nduweni teges pasif (ditulis), lumrah ing ragam sastra/resmi."],
+      ["Ater-ater tripurusa di- ing tembung 'tulis'", "Salah. Yen nganggo ater-ater di- wujude 'ditulis', dudu 'tinulis'."],
+      ["Panambang -an ing tembung 'tulis'", "Salah. Yen nganggo panambang -an wujude 'tulisan' (tembung aran)."],
+      ["Ater-ater anuswara n- ing tembung 'tulis'", "Salah. Yen nganggo anuswara n- wujude 'nulis' (ukara tanduk)."]),
+
+    rot(43, "C3", "Ukara Tanggap",
+      'Ukara tanggap: "Sega pecel kuwi wis kokpangan nganti entek." Pelaku (wong kang nindakake pakaryan) ing ukara kasebut yaiku ....',
+      ["Kowe (wong kapindho)", "Benar. Ater-ater tripurusa 'kok-' (utawa 'ko-') nuduhake pelaku wong kapindho ('kowe')."],
+      ["Aku (wong kapisan)", "Salah. Wong kapisan nganggo ater-ater 'dak-'."],
+      ["Dheweke (wong katelu)", "Salah. Wong katelu nganggo ater-ater 'di-'."],
+      ["Sega pecel", "Salah. 'Sega pecel' iku jejer kang dikenani pakaryan (sasaran), dudu pelaku."]),
+
+    rot(44, "C4", "Ukara Tanggap",
+      'Yagene ukara "Adhik nangis ing kamar" ORA BISA diowahi dadi ukara tanggap?',
+      ["Amarga ukara kasebut kalebu ukara tanduk tanpa lesan (ora nduweni objek kang bisa didadekake jejer)", "Benar. Syarat utama ngowahi ukara tanduk dadi tanggap yaiku anane lesan (objek) kang bakal diwalik dadi jejer."],
+      ["Amarga tembung 'nangis' ora nduweni tembung lingga", "Salah. 'Nangis' nduweni tembung lingga 'tangis'."],
+      ["Amarga subjeke 'Adhik' isih cilik", "Salah. Umur subjek ora ana hubungane karo aturan gramatikal."],
+      ["Amarga ukara kasebut nganggo basa Ngoko Lugu", "Salah. Basa Ngoko Lugu tetep bisa digawe ukara tanggap yen ana lesane."]),
+
+    // 12. Basa Kawi (45-48)
+    rot(45, "C1", "Basa Kawi",
+      'Ing kasusastran Jawa, tembung Kawi "tirta", "surya", lan "maruta" kanthi urut nduweni teges ....',
+      ["Banyu, srengenge, angin", "Benar. Tirta = banyu, surya = srengenge (matahari), maruta = angin."],
+      ["Geni, rembulan, bumi", "Salah. Geni = pawaka/agni, rembulan = candra/sasi, bumi = kisma/bantala."],
+      ["Banyu, rembulan, gunung", "Salah. Rembulan = candra, gunung = arga/wukir."],
+      ["Lemah, srengenge, segara", "Salah. Lemah = kisma, segara = samodra/jaladri."]),
+
+    rot(46, "C2", "Basa Kawi",
+      'Wacanen pethikan geguritan iki: "Nalika surya wiwit angslup ing sisih kulon, puspita ing taman katon alum." Tembung "puspita" nduweni teges ....',
+      ["Kembang", "Benar. Puspita (utawa puspa, kusuma) ing basa Kawi tegese kembang/bunga."],
+      ["Wit-witan", "Salah. Wit-witan ing basa Kawi diarani taru utawa wreksa."],
+      ["Manuk", "Salah. Manuk ing basa Kawi diarani paksi utawa kukila."],
+      ["Mendhung", "Salah. Mendhung/mega ing basa Kawi diarani ima utawa jaladara."]),
+
+    rot(47, "C3", "Basa Kawi",
+      'Ing crita pewayangan, para satriya tansah ngudi katentremaning "praja" lan njaga lestarining "kisma". Tegese tembung praja lan kisma yaiku ....',
+      ["Negara/kerajaan lan lemah/bumi", "Benar. Praja tegese negara/pemerintahan, dene kisma tegese lemah/bumi."],
+      ["Prajurit lan banyu", "Salah. Prajurit = wadya bala, banyu = tirta/warih."],
+      ["Rakyat lan geni", "Salah. Geni = pawaka/dahana."],
+      ["Kraton lan langit", "Salah. Langit = akasa/dirgantara/tawang."]),
+
+    rot(48, "C3", "Basa Kawi",
+      'Ukara sastra: "Swaraning ombak ing samodra kagawa dening samirana ing wayah ratri." Tembung "samodra" lan "ratri" tegese ....',
+      ["Segara lan bengi", "Benar. Samodra = segara (laut), ratri = bengi (malam), dene samirana = angin."],
+      ["Kali lan esuk", "Salah. Kali = narmada/bengawan, esuk = enjang."],
+      ["Gunung lan awan", "Salah. Gunung = arga/adri, awan = rina."],
+      ["Alas lan sore", "Salah. Alas = wana."]),
+
+    // 13. Pemahaman Bacaan (49-50)
+    rot(49, "C3", "Pemahaman Bacaan",
+      'Wacanen pethikan wacana iki:<br><em>"Ing Kutha Blitar, tradhisi Grebeg Pancasila saben tanggal 1 Juni tansah diramekake dening masyarakat. Kajaba kanggo mengeti laire Pancasila, acara iki uga dadi sarana nguri-uri budaya Jawa kayata kirab gunungan lan bedhol pusaka. Para mudha dijak melu supaya rasa tresna marang bangsa lan budaya lokal ora luntur katerak jaman."</em><br>Ide pokok paragraf ing dhuwur yaiku ....',
+      ["Tradhisi Grebeg Pancasila ing Blitar minangka sarana mengeti laire Pancasila lan nguri-uri budaya Jawa", "Benar. Ide pokok nyakup gagasan utama yaiku fungsi Grebeg Pancasila ing Blitar kanggo mengeti Pancasila sisan nglestarekake budaya."],
+      ["Gunungan ing Grebeg Pancasila mung digawe dening para mudha Kutha Blitar", "Salah. Wacana nyebutake masyarakat umum melu ngramekake, dudu mung para mudha sing gawe gunungan."],
+      ["Tanggal 1 Juni mung dipengeti nganggo upacara bendera tanpa unsur budaya", "Salah. Kosok baline, wacana nerangake anane kirab gunungan lan bedhol pusaka."],
+      ["Budaya Jawa ing Kutha Blitar wis ilang amarga kemajuan teknologi", "Salah. Wacana nyatakake acara iki dadi upaya supaya budaya ora luntur, dudu wis ilang."]),
+
+    rot(50, "C4", "Pemahaman Bacaan",
+      'Adhedhasar wacana Grebeg Pancasila ing soal sadurunge, amanat tersirat kang pengin disampekake panulis marang generasi mudha yaiku ....',
+      ["Generasi mudha kudu aktif melu nglestarekake budaya lokal lan nilai kebangsaan ing tengah arus modernisasi", "Benar. Ukara 'Para mudha dijak melu supaya rasa tresna marang bangsa lan budaya lokal ora luntur' ngemot amanat partisipasi aktif generasi mudha."],
+      ["Generasi mudha cukup nonton budaya tradisional saka media sosial tanpa melu langsung", "Salah. Wacana ngajak partisipasi langsung, dudu mung pasif nonton."],
+      ["Tradhisi budaya mung dadi tanggung jawabe wong tuwa lan pemerintah daerah", "Salah. Wacana justru nggandheng para mudha minangka penerus."],
+      ["Kemajuan jaman kudu ditolak kabeh supaya tradhisi lawas tetep urip", "Salah. Nglestarekake budaya ora ateges nolak kabeh kemajuan jaman, nanging njaga jati dhiri."])
+  ];
+
+  // =========================================================================
+  // BANK SOAL 2: INFORMATIKA KELAS IX (50 SOAL SESUAI KISI-KISI 2026/2027)
+  // =========================================================================
+  var BANK_INFORMATIKA = [
+    rot(1, "C2", "Berpikir Komputasional",
+      "Saat merencanakan pembuatan jadwal piket kelas yang adil, Raka menyusun urutan langkah sistematis mulai dari mendata siswa, membagi hari, hingga menetapkan aturan sanksi. Fondasi berpikir komputasional yang sedang diterapkan Raka adalah ....",
+      ["Algoritma", "Benar. Algoritma adalah fondasi berpikir komputasional untuk menyusun langkah-langkah logis dan terurut guna menyelesaikan suatu pekerjaan."],
+      ["Dekomposisi", "Salah. Dekomposisi adalah memecah masalah besar menjadi bagian-bagian kecil, bukan menyusun urutan langkah eksekusi."],
+      ["Abstraksi", "Salah. Abstraksi adalah menyaring informasi penting dan mengabaikan detail yang tidak relevan."],
+      ["Pengenalan Pola", "Salah. Pengenalan pola adalah mencari kesamaan atau keteraturan dari data/masalah."]),
+
+    rot(2, "C3", "Pengenalan Pola",
+      "Data pencatatan suhu ruang server SMPN 2 Blitar selama 4 hari menunjukkan: pukul 08.00 (22°C), pukul 12.00 (27°C), pukul 16.00 (24°C), dan pukul 20.00 (21°C). Berdasarkan keteraturan tersebut, penerapan pengenalan pola yang tepat adalah ....",
+      ["Menjadwalkan pendingin ruangan ekstra menyala otomatis menjelang pukul 12.00 karena suhu selalu memuncak di siang hari", "Benar. Pengenalan pola memanfaatkan keteraturan data (suhu selalu tinggi pukul 12.00) untuk mengambil keputusan prediktif yang efisien."],
+      ["Mematikan seluruh server pada pukul 20.00 karena suhu terlalu dingin", "Salah. Suhu 21°C justru ideal bagi server, sehingga mematikan server bukan keputusan berbasis pola yang tepat."],
+      ["Menghapus data suhu pukul 08.00 dan 16.00 agar laporan lebih ringkas", "Salah. Menghapus detail data lebih dekat ke abstraksi, bukan pemanfaatan pola perubahan suhu."],
+      ["Mengganti termometer ruang server setiap 4 jam sekali", "Salah. Mengganti alat tidak menyelesaikan pola kenaikan suhu siang hari."]),
+
+    rot(3, "C2", "Struktur Data Graph",
+      "Ketika pengguna mencari rute tercepat dari SMP Negeri 2 Blitar menuju Makam Bung Karno menggunakan Google Maps, aplikasi tersebut memodelkan persimpangan jalan sebagai simpul dan ruas jalan sebagai sisi. Struktur data yang digunakan adalah ....",
+      ["Graph", "Benar. Graph memodelkan jaringan yang memiliki banyak jalur alternatif dan siklus (seperti peta jalan raya) dengan simpul (vertex) dan sisi (edge)."],
+      ["Tree", "Salah. Tree bersifat hierarkis dan tidak boleh memiliki siklus (lintasan melingkar), sehingga tidak cocok untuk peta jalan raya."],
+      ["Stack", "Salah. Stack (tumpukan) bekerja dengan prinsip LIFO, tidak digunakan untuk pemetaan jaringan jalan."],
+      ["Queue", "Salah. Queue (antrean) bekerja dengan prinsip FIFO, bukan struktur pemodelan peta geografis."]),
+
+    rot(4, "C3", "Struktur Data Tree",
+      "Perhatikan silsilah keluarga berikut: Kakek Budi memiliki 2 anak (Ayah Andi dan Paman Tono). Ayah Andi memiliki 2 anak (Rina dan Doni), sedangkan Paman Tono memiliki 1 anak (Sari). Jika dimodelkan dalam struktur data Tree, maka simpul akar (root) dan simpul daun (leaf) adalah ....",
+      ["Root: Kakek Budi; Leaf: Rina, Doni, dan Sari", "Benar. Root adalah simpul paling atas tanpa induk (Kakek Budi), sedangkan leaf adalah simpul paling bawah tanpa anak (Rina, Doni, Sari)."],
+      ["Root: Ayah Andi; Leaf: Kakek Budi dan Paman Tono", "Salah. Ayah Andi adalah simpul cabang (internal node), bukan root."],
+      ["Root: Kakek Budi; Leaf: Ayah Andi dan Paman Tono", "Salah. Ayah Andi dan Paman Tono masih memiliki anak, sehingga bukan simpul daun (leaf)."],
+      ["Root: Rina, Doni, Sari; Leaf: Kakek Budi", "Salah. Posisi root dan leaf terbalik."]),
+
+    rot(5, "C2", "Struktur Data Tree",
+      "Sistem folder pada komputer menggunakan struktur data Tree (Folder Utama -> Subfolder -> File). Keunggulan utama struktur data Tree untuk pencarian data secara hierarkis adalah ....",
+      ["Mempercepat pencarian karena ruang pencarian langsung menyempit mengikuti cabang kategori yang relevan", "Benar. Struktur hierarkis Tree membagi data ke dalam cabang-cabang terstruktur sehingga pencarian tidak perlu memeriksa seluruh data satu per satu."],
+      ["Memungkinkan satu file memiliki banyak lintasan melingkar tanpa batas", "Salah. Tree justru bebas siklus (acyclic); lintasan melingkar adalah ciri Graph."],
+      ["Menghapus kebutuhan akan nama folder karena semua data disimpan acak", "Salah. Tree sangat bergantung pada pengelompokan dan penamaan simpul/folder."],
+      ["Membuat ukuran setiap file otomatis menyusut hingga separuhnya", "Salah. Struktur data mengatur pengorganisasian data, bukan mengompresi ukuran file."]),
+
+    rot(6, "C1", "Struktur Data Graph & Tree",
+      "Dalam struktur data Graph maupun Tree, elemen titik yang merepresentasikan objek atau data (seperti lokasi kota atau anggota keluarga) disebut ....",
+      ["Simpul (Vertex / Node)", "Benar. Vertex atau Node (simpul) adalah titik yang menyimpan entitas/objek dalam Graph dan Tree."],
+      ["Sisi (Edge / Busur)", "Salah. Edge (sisi) adalah garis penghubung antar simpul."],
+      ["Bobot (Weight)", "Salah. Weight (bobot) adalah nilai numerik pada sisi, misalnya jarak atau biaya."],
+      ["Derajat (Degree)", "Salah. Degree (derajat) adalah jumlah sisi yang terhubung ke suatu simpul."]),
+
+    rot(7, "C2", "Operator dan Operand",
+      "Perhatikan ekspresi matematika berikut: (12 + 8) * 5 - 10. Jumlah operator aritmatika dan operand pada ekspresi tersebut secara berturut-turut adalah ....",
+      ["3 operator dan 4 operand", "Benar. Operator aritmatikanya ada 3 (+, *, -), sedangkan operand (bilangan yang dioperasikan) ada 4 (12, 8, 5, 10)."],
+      ["4 operator dan 3 operand", "Salah. Jumlah operator dan operand terbalik."],
+      ["5 operator dan 4 operand", "Salah. Tanda kurung bukan operator aritmatika biner, melainkan simbol pengelompokan."],
+      ["3 operator dan 3 operand", "Salah. Operand-nya berjumlah 4 angka, bukan 3."]),
+
+    rot(8, "C1", "Ekspresi Aritmatika",
+      "Gabungan antara operator dan operand yang membentuk suatu formula perhitungan untuk menghasilkan nilai tertentu disebut ....",
+      ["Ekspresi (Expression)", "Benar. Ekspresi adalah kombinasi operator dan operand yang dievaluasi (dihitung) untuk menghasilkan suatu nilai."],
+      ["Variabel (Variable)", "Salah. Variabel adalah wadah penyimpan nilai yang dapat berubah."],
+      ["Konstanta (Constant)", "Salah. Konstanta adalah nilai tetap yang tidak berubah."],
+      ["Algoritma (Algorithm)", "Salah. Algoritma adalah urutan langkah penyelesaian masalah secara keseluruhan."]),
+
+    rot(9, "C3", "Bilangan Biner",
+      "Dalam sistem warna RGB 3-bit sederhana (Merah-Hijau-Biru), bit 1 berarti warna menyala penuh dan bit 0 berarti mati. Jika suatu piksel memiliki kode biner 110, warna yang dihasilkan adalah ....",
+      ["Kuning (campuran Merah dan Hijau)", "Benar. 110 berarti Merah=1, Hijau=1, Biru=0. Dalam cahaya aditif RGB, Merah + Hijau menghasilkan Kuning."],
+      ["Magenta (campuran Merah dan Biru)", "Salah. Magenta memiliki kode 101 (Merah=1, Hijau=0, Biru=1)."],
+      ["Cyan (campuran Hijau dan Biru)", "Salah. Cyan memiliki kode 011 (Merah=0, Hijau=1, Biru=1)."],
+      ["Putih (campuran semua warna)", "Salah. Putih memiliki kode 111 (ketiga komponen menyala)."]),
+
+    rot(10, "C3", "Algoritma Pencarian Rute",
+      "Diketahui jaringan rute antarrumah (dalam meter): Rumah A ke B = 400 m, A ke C = 250 m, B ke D = 300 m, C ke B = 100 m, dan C ke D = 500 m. Jarak minimum dari Rumah A menuju Rumah D adalah ....",
+      ["650 meter (melalui A -> C -> B -> D)", "Benar. A->C (250) + C->B (100) + B->D (300) = 650 meter, lebih pendek daripada A->B->D (700 m) maupun A->C->D (750 m)."],
+      ["700 meter (melalui A -> B -> D)", "Salah. Rute A->B->D berjarak 400 + 300 = 700 m, masih ada rute lebih singkat."],
+      ["750 meter (melalui A -> C -> D)", "Salah. Rute A->C->D berjarak 250 + 500 = 750 m, paling jauh."],
+      ["550 meter (melalui A -> C -> B)", "Salah. Rute tersebut baru sampai di Rumah B, belum mencapai tujuan Rumah D."]),
+
+    rot(11, "C2", "Dokumen Multikonten",
+      "Sebuah laporan praktikum IPA berisi teks penjelasan, tabel hasil pengukuran, grafik garis, dan foto dokumentasi. Dokumen semacam ini disebut dokumen multikonten karena ....",
+      ["Menggabungkan berbagai jenis objek informasi (teks, tabel, grafik, dan gambar) dalam satu kesatuan dokumen", "Benar. Dokumen multikonten memadukan beragam elemen konten agar informasi lebih kaya dan mudah dipahami."],
+      ["Dibuat menggunakan lebih dari lima komputer secara bersamaan tanpa internet", "Salah. Jumlah komputer bukan definisi dokumen multikonten."],
+      ["Hanya dapat dibuka menggunakan aplikasi pemutar video dan audio", "Salah. Dokumen multikonten umumnya berupa laporan/majalah/presentasi, bukan file video murni."],
+      ["Memiliki jumlah halaman minimal 50 lembar", "Salah. Jumlah halaman tidak menentukan status multikonten."]),
+
+    rot(12, "C3", "Penyajian Data",
+      "Pengurus OSIS ingin menampilkan perkembangan jumlah pengunjung perpustakaan sekolah setiap bulan dari Januari hingga Desember agar tren naik-turunnya terlihat jelas. Bentuk penyajian data yang paling tepat adalah ....",
+      ["Diagram garis (Line Chart)", "Benar. Diagram garis paling efektif untuk menunjukkan tren atau perubahan data secara kontinu dari waktu ke waktu."],
+      ["Diagram lingkaran (Pie Chart)", "Salah. Diagram lingkaran cocok untuk menunjukkan proporsi/persentase pada satu waktu."],
+      ["Diagram Venn", "Salah. Diagram Venn digunakan untuk menunjukkan irisan antar himpunan."],
+      ["Peta pikiran (Mind Map)", "Salah. Mind map digunakan untuk memetakan ide/konsep, bukan data numerik berkala."]),
+
+    rot(13, "C3", "Diagram Batang",
+      "Untuk membandingkan jumlah siswa yang mengikuti 5 jenis ekstrakurikuler berbeda (Pramuka, PMR, Paskibra, Futsal, dan Karya Ilmiah) secara visual agar langsung terlihat mana yang paling diminati, bentuk visualisasi yang paling tepat adalah ....",
+      ["Diagram batang (Bar/Column Chart)", "Benar. Diagram batang sangat efektif membandingkan besaran nilai antar kategori diskrit yang berbeda."],
+      ["Diagram garis (Line Chart)", "Salah. Diagram garis lebih tepat untuk data deret waktu (time-series)."],
+      ["Diagram alir (Flowchart)", "Salah. Flowchart digunakan untuk menggambarkan alur algoritma/proses."],
+      ["Diagram sebar (Scatter Plot)", "Salah. Scatter plot digunakan untuk melihat korelasi antara dua variabel numerik."]),
+
+    rot(14, "C2", "Infografis",
+      "Dibandingkan dengan artikel teks penuh sepanjang tiga halaman, keunggulan utama infografis dalam menyampaikan informasi kepada pembaca adalah ....",
+      ["Menyajikan ringkasan data dan informasi kompleks secara visual sehingga lebih cepat dipahami dan menarik perhatian", "Benar. Infografis memadukan teks singkat, ikon, warna, dan grafik agar otak memproses informasi rumit lebih cepat."],
+      ["Menghilangkan seluruh unsur teks sehingga pembaca menebak sendiri maknanya", "Salah. Infografis tetap membutuhkan teks singkat (judul, label, angka) agar akurat."],
+      ["Memiliki ukuran file yang jauh lebih kecil daripada dokumen teks biasa (.txt)", "Salah. File gambar infografis umumnya justru lebih besar ukurannya daripada file teks murni (.txt)."],
+      ["Hanya bisa dibaca oleh kalangan akademisi dan peneliti", "Salah. Infografis justru dirancang agar mudah dipahami oleh masyarakat umum."]),
+
+    rot(15, "C2", "Kolaborasi Berbasis Cloud",
+      "Empat siswa kelas IX mendapat tugas membuat makalah kelompok dari rumah masing-masing. Manfaat utama menggunakan penyimpanan dokumen berbasis cloud (seperti Google Drive/Docs) adalah ....",
+      ["Semua anggota dapat menyunting dokumen yang sama secara real-time tanpa perlu mengirim file bolak-balik", "Benar. Kolaborasi cloud memungkinkan pengeditan serentak, sinkronisasi otomatis, dan riwayat revisi tanpa duplikasi file."],
+      ["Dokumen dapat diedit tanpa memerlukan koneksi internet maupun perangkat komputer", "Salah. Kolaborasi real-time berbasis cloud tetap membutuhkan perangkat dan koneksi internet untuk sinkronisasi."],
+      ["Aplikasi cloud secara otomatis menuliskan seluruh isi makalah tanpa campur tangan siswa", "Salah. Cloud adalah media penyimpanan dan kolaborasi, bukan penulis otomatis makalah."],
+      ["File yang disimpan di cloud tidak memerlukan akun atau pengaturan izin akses", "Salah. Pengaturan akun dan izin akses (Viewer/Editor) justru penting untuk keamanan dokumen cloud."]),
+
+    rot(16, "C3", "Integrasi Aplikasi Perkantoran",
+      'Seorang siswa menghitung nilai rata-rata kelas di Microsoft Excel, lalu menyalin grafiknya ke Microsoft Word menggunakan fitur "Link & Keep Source Formatting". Keuntungan integrasi ini adalah ....',
+      ["Jika data angka di Excel diubah, grafik di Word dapat diperbarui secara otomatis mengikuti data terbaru", "Benar. Integrasi tertaut (OLE/Linking) menjaga keterhubungan data antara pengolah angka dan pengolah kata."],
+      ["File Word menjadi tidak bisa dibuka lagi jika tidak ada koneksi internet", "Salah. Fitur linking antar aplikasi Office lokal tetap bekerja secara offline di perangkat yang sama."],
+      ["Grafik berubah menjadi gambar statis yang tidak bisa diubah ukurannya", "Salah. Jika disalin sebagai gambar statis, barulah ia tidak terhubung ke data sumber."],
+      ["Rumus Excel otomatis terhapus agar file Word lebih ringan", "Salah. Rumus di file sumber Excel tetap utuh dan aktif."]),
+
+    rot(17, "C3", "Aplikasi Perkantoran",
+      "Jika kamu diminta membuat poster infografis sekolah hanya menggunakan paket aplikasi perkantoran standar, aplikasi yang paling fleksibel untuk mengatur tata letak bentuk, ikon, dan teks adalah ....",
+      ["Aplikasi pengolah presentasi (PowerPoint / Google Slides)", "Benar. PowerPoint/Google Slides memiliki kanvas bebas dengan fitur shapes, SmartArt, ikon, dan alignment yang mendukung infografis."],
+      ["Aplikasi pengolah angka (Excel / Google Sheets)", "Salah. Pengolah angka berbasis sel/grid, kurang fleksibel untuk tata letak grafis bebas."],
+      ["Aplikasi basis data (Microsoft Access)", "Salah. Aplikasi basis data ditujukan untuk manajemen tabel relasional dan query."],
+      ["Aplikasi pencatat teks polos (Notepad)", "Salah. Notepad hanya mendukung teks polos tanpa elemen visual."]),
+
+    rot(18, "C3", "Aplikasi Pengolah Angka",
+      "Bendahara kelas perlu merekap iuran kas 32 siswa, menghitung total otomatis dengan rumus SUM, dan mengurutkan data dari yang belum lunas. Aplikasi perkantoran yang paling tepat digunakan adalah ....",
+      ["Microsoft Excel / Google Sheets", "Benar. Aplikasi pengolah angka (spreadsheet) dirancang khusus untuk kalkulasi rumus serta pengurutan (Sort) dan penyaringan (Filter) data."],
+      ["Microsoft Word / Google Docs", "Salah. Pengolah kata fokus pada pengetikan naskah, fitur rumusnya sangat terbatas."],
+      ["Microsoft PowerPoint / Google Slides", "Salah. Aplikasi presentasi fokus pada tampilan visual slide, bukan olah data tabel kompleks."],
+      ["Microsoft Publisher / Scribus", "Salah. Aplikasi desktop publishing fokus pada tata letak cetak majalah/brosur."]),
+
+    rot(19, "C3", "Integrasi Aplikasi Perkantoran",
+      "Tim jurnalistik sekolah ingin membuat artikel hasil survei jajanan sehat kantin lengkap dengan tabel perhitungan persentase dan narasi mendalam. Kombinasi aplikasi perkantoran yang paling efisien adalah ....",
+      ["Pengolah angka (Excel/Sheets) untuk mengolah data survei dan Pengolah kata (Word/Docs) untuk menyusun artikel", "Benar. Pembagian tugas sesuai kekuatan aplikasi: Excel/Sheets unggul di olah data & grafik, Word/Docs unggul di penulisan artikel panjang."],
+      ["Pengolah presentasi untuk menghitung rumus statistik dan Notepad untuk membuat grafik", "Salah. Pengolah presentasi dan Notepad tidak dirancang untuk perhitungan statistik dan grafik."],
+      ["Paint untuk mengolah data persentase dan Pengolah kata untuk memutar audio", "Salah. Paint adalah aplikasi gambar sederhana, bukan pengolah data numerik."],
+      ["Pengolah kata untuk mengedit video dan Pengolah angka untuk menulis puisi", "Salah. Kombinasi tersebut tidak sesuai dengan fungsi utama masing-masing aplikasi."]),
+
+    rot(20, "C4", "Integrasi Aplikasi Perkantoran",
+      "Dalam proyek pembuatan majalah digital sekolah, mengapa tim redaksi lebih baik mengintegrasikan beberapa aplikasi (pengolah kata, pengolah angka, dan desain/presentasi) daripada memaksakan semuanya dikerjakan di satu aplikasi saja?",
+      ["Karena setiap aplikasi memiliki fitur spesialisasi yang optimal sehingga hasil akhir lebih rapi, akurat, dan pengerjaan lebih efisien", "Benar. Integrasi memanfaatkan keunggulan spesifik tiap aplikasi untuk kualitas maksimal."],
+      ["Karena satu aplikasi perkantoran tidak boleh menyimpan lebih dari 100 kata", "Salah. Tidak ada batasan 100 kata pada aplikasi perkantoran."],
+      ["Karena integrasi aplikasi membuat file tidak bisa dibaca oleh orang lain", "Salah. Hasil akhir majalah digital (misal diekspor ke PDF) justru sangat mudah dibaca siapa saja."],
+      ["Karena aturan hak cipta melarang penggunaan satu aplikasi untuk membuat majalah", "Salah. Tidak ada aturan hak cipta yang melarang pembuatan majalah di satu aplikasi."]),
+
+    rot(21, "C2", "Pengertian Blog",
+      "Berdasarkan perkembangan media digital, blog (singkatan dari web log) dapat dipahami sebagai ....",
+      ["Situs web berbentuk catatan atau artikel daring yang dikelola individu/kelompok dan diperbarui secara berkala", "Benar. Blog adalah media publikasi daring berisi tulisan/artikel yang tersusun kronologis dan diperbarui berkala."],
+      ["Perangkat keras komputer untuk menghubungkan jaringan kabel LAN", "Salah. Itu adalah router atau switch, bukan blog."],
+      ["Program antivirus yang bertugas memblokir iklan di peramban internet", "Salah. Itu adalah perangkat lunak keamanan/ad-blocker."],
+      ["Layanan pengiriman surat elektronik pribadi yang tidak dapat dilihat publik", "Salah. Itu adalah layanan email, bukan blog yang umumnya bersifat publik."]),
+
+    rot(22, "C2", "Sejarah Blog",
+      "Pada awal kemunculannya di akhir tahun 1990-an, fungsi utama blog bagi para pengguna internet saat itu adalah ....",
+      ["Sebagai buku harian daring (online diary) dan catatan tautan situs menarik yang dibagikan secara pribadi", "Benar. Secara historis, blog berawal dari catatan pribadi/jurnal harian online (weblog)."],
+      ["Sebagai toko daring raksasa dengan sistem pembayaran otomatis", "Salah. E-commerce raksasa berkembang terpisah dari fungsi awal blog."],
+      ["Sebagai platform siaran langsung gim daring beresolusi 4K", "Salah. Streaming gim 4K baru muncul jauh kemudian dengan kecepatan internet modern."],
+      ["Sebagai sistem operasi pengganti Windows pada komputer pribadi", "Salah. Blog adalah situs web, bukan sistem operasi."]),
+
+    rot(23, "C2", "Manfaat Blog",
+      "Pada masa kini, peran blog telah berkembang jauh melampaui sekadar catatan harian. Salah satu manfaat utama blog di era modern adalah ....",
+      ["Menjadi media berbagi pengetahuan, membangun portofolio digital, hingga sarana pemasaran konten", "Benar. Saat ini blog dimanfaatkan secara luas untuk edukasi, personal branding/portofolio, dan pemasaran digital."],
+      ["Menggantikan fungsi kartu tanda penduduk dalam urusan administrasi negara", "Salah. Blog tidak berfungsi sebagai dokumen kependudukan resmi."],
+      ["Menambah kapasitas memori RAM pada ponsel pintar secara otomatis", "Salah. Situs web tidak dapat menambah kapasitas perangkat keras (RAM)."],
+      ["Menghapus jejak digital seseorang secara permanen dari seluruh internet", "Salah. Menulis blog justru menciptakan jejak digital positif, bukan menghapusnya."]),
+
+    rot(24, "C1", "Platform Blog",
+      "Di antara daftar berikut, contoh platform yang populer digunakan untuk membuat dan mengelola blog adalah ....",
+      ["Blogger (Blogspot) dan WordPress", "Benar. Blogger dan WordPress adalah platform CMS paling populer untuk membuat blog."],
+      ["Adobe Premiere dan CapCut", "Salah. Keduanya adalah aplikasi penyuntingan video."],
+      ["Microsoft Excel dan LibreOffice Calc", "Salah. Keduanya adalah aplikasi pengolah angka."],
+      ["WinRAR dan 7-Zip", "Salah. Keduanya adalah aplikasi kompresi/arsip file."]),
+
+    rot(25, "C3", "Jenis Blog",
+      "Bu Ani seorang guru IPA rutin menulis artikel tentang rangkuman materi kelas IX, latihan soal, serta panduan eksperimen sederhana di blognya. Berdasarkan isinya, blog tersebut termasuk jenis ....",
+      ["Blog pendidikan (Educational Blog)", "Benar. Blog yang fokus pada materi pelajaran, tips belajar, dan sumber belajar termasuk blog pendidikan (edublog)."],
+      ["Blog kuliner (Food Blog)", "Salah. Blog kuliner membahas resep makanan dan ulasan restoran."],
+      ["Blog mode (Fashion Blog)", "Salah. Blog mode membahas tren pakaian dan gaya hidup."],
+      ["Blog otomotif (Automotive Blog)", "Salah. Blog otomotif membahas kendaraan bermotor."]),
+
+    rot(26, "C3", "Jenis Blog",
+      "Dika gemar mengunjungi tempat wisata sejarah di Jawa Timur lalu menuliskan pengalaman rute, biaya tiket, serta tips penginapan di blog pribadinya. Jenis blog yang dikelola Dika adalah ....",
+      ["Blog perjalanan (Travel Blog)", "Benar. Konten berupa catatan perjalanan, destinasi wisata, dan tips liburan adalah ciri khas Travel Blog."],
+      ["Blog kesehatan (Health Blog)", "Salah. Blog kesehatan membahas medis, nutrisi, dan kebugaran."],
+      ["Blog teknologi (Tech Blog)", "Salah. Blog teknologi membahas gawai, perangkat lunak, dan inovasi IT."],
+      ["Blog keuangan (Finance Blog)", "Salah. Blog keuangan membahas investasi dan pengelolaan uang."]),
+
+    rot(27, "C3", "Manfaat Blog",
+      "Sebuah UMKM keripik tempe di Blitar membuat blog resmi yang berisi cerita proses produksi higienis, manfaat gizi kedelai, serta katalog varian rasa. Tujuan utama pemanfaatan blog tersebut adalah ....",
+      ["Memperkenalkan merek dan mempromosikan produk usaha agar menjangkau calon pembeli lebih luas", "Benar. Blog bisnis/UMKM digunakan untuk content marketing, membangun kepercayaan pelanggan, dan mempromosikan produk."],
+      ["Menyembunyikan alamat toko agar tidak didatangi pelanggan", "Salah. Blog usaha justru menampilkan informasi kontak/alamat agar mudah ditemukan."],
+      ["Menggantikan seluruh karyawan produksi dengan mesin otomatis", "Salah. Blog adalah media pemasaran, bukan alat otomasi pabrik."],
+      ["Membuat laporan pajak rahasia yang hanya boleh dilihat pemilik", "Salah. Laporan rahasia tidak dipublikasikan di blog umum."]),
+
+    rot(28, "C2", "Kelebihan Blog",
+      "Salah satu kelebihan blog sebagai media berbagi informasi melalui internet dibandingkan media cetak tradisional (seperti buletin kertas) adalah ....",
+      ["Dapat diakses kapan saja dari berbagai tempat secara luas serta mudah diperbarui jika ada kesalahan informasi", "Benar. Blog menjangkau pembaca global 24 jam, hemat biaya cetak, dan fleksibel untuk diperbarui sewaktu-waktu."],
+      ["Tidak memerlukan perangkat elektronik apa pun untuk membacanya", "Salah. Membaca blog tetap memerlukan perangkat seperti HP, tablet, atau komputer."],
+      ["Informasi yang sudah diterbitkan tidak akan pernah bisa disunting kembali", "Salah. Justru keunggulan blog adalah kemudahannya untuk diedit/diperbarui."],
+      ["Hanya dapat dibaca oleh orang yang tinggal di kota yang sama", "Salah. Internet menghilangkan batasan geografis pembaca."]),
+
+    rot(29, "C1", "Fitur Blog",
+      "Ketika menyusun artikel di editor Blogger atau WordPress, ikon/fitur yang digunakan untuk menyisipkan foto pendukung ke dalam tulisan adalah ....",
+      ["Insert Image (Sisipkan Gambar)", "Benar. Fitur Insert Image digunakan untuk mengunggah atau menyisipkan gambar ke dalam badan artikel blog."],
+      ["Insert Link (Sisipkan Tautan)", "Salah. Insert Link digunakan untuk menambahkan tautan (URL) ke halaman lain."],
+      ["Blockquote (Kutipan)", "Salah. Blockquote digunakan untuk memformat teks kutipan."],
+      ["Clear Formatting (Hapus Format)", "Salah. Clear Formatting digunakan untuk menghapus gaya huruf."]),
+
+    rot(30, "C3", "Pemanfaatan Blog",
+      "Perhatikan kegiatan berikut: (1) Menulis artikel opini, (2) Memasang foto kegiatan sekolah, (3) Membalas komentar pembaca, (4) Merakit komponen motherboard. Kegiatan yang dapat dilakukan melalui blog ditunjukkan oleh nomor ....",
+      ["(1), (2), dan (3)", "Benar. Blog mendukung publikasi tulisan (1), media gambar (2), dan interaksi diskusi melalui kolom komentar (3)."],
+      ["(1), (2), dan (4)", "Salah. Merakit motherboard (4) adalah aktivitas perangkat keras fisik, bukan kegiatan di blog."],
+      ["(1), (3), dan (4)", "Salah. Mengandung nomor (4) yang tidak relevan."],
+      ["(2), (3), dan (4)", "Salah. Mengandung nomor (4) dan menghilangkan menulis artikel (1)."]),
+
+    rot(31, "C1", "Google Sites",
+      "Google Sites merupakan layanan dari Google yang berfungsi untuk ....",
+      ["Membuat dan menerbitkan situs web sederhana secara mudah tanpa harus menguasai bahasa pemrograman rumit", "Benar. Google Sites adalah pembuat situs web (website builder) berbasis drag-and-drop yang ramah pemula."],
+      ["Mengedit foto profesional dengan fitur layer kompleks seperti Photoshop", "Salah. Google Sites bukan aplikasi pengolah foto profesional."],
+      ["Mengirim pesan singkat instan antar nomor telepon seluler", "Salah. Itu adalah fungsi aplikasi perpesanan."],
+      ["Memindai virus dan malware pada hard disk komputer", "Salah. Itu adalah fungsi perangkat lunak antivirus."]),
+
+    rot(32, "C1", "Fitur Google Sites",
+      "Pada panel kanan (menu Insert) di Google Sites, fitur dasar yang digunakan untuk menambahkan judul bagian dan paragraf tulisan pada halaman web adalah ....",
+      ["Text box (Kotak teks)", "Benar. Text box digunakan untuk memasukkan dan memformat teks (Title, Heading, Normal text) pada halaman Google Sites."],
+      ["Embed (Sematkan)", "Salah. Embed digunakan untuk menyematkan kode HTML atau tautan situs eksternal."],
+      ["Divider (Pemisah)", "Salah. Divider hanya menambahkan garis horizontal pemisah antar bagian."],
+      ["Placeholder", "Salah. Placeholder adalah kotak kosong sementara sebelum diisi konten tertentu."]),
+
+    rot(33, "C1", "Fitur Google Sites",
+      "Untuk menambahkan foto dokumentasi kegiatan kelas dari komputer atau Google Drive ke dalam halaman Google Sites, pengguna memilih fitur ....",
+      ["Images (Gambar)", "Benar. Fitur Images pada tab Insert memungkinkan pengguna mengunggah atau memilih gambar dari Google Drive/URL."],
+      ["Themes (Tema)", "Salah. Themes digunakan untuk mengatur skema warna dan gaya font keseluruhan situs."],
+      ["Pages (Halaman)", "Salah. Pages digunakan untuk menambah atau mengatur struktur halaman/menu navigasi."],
+      ["Table of Contents (Daftar Isi)", "Salah. Table of Contents membuat daftar tautan otomatis berdasarkan judul bagian."]),
+
+    rot(34, "C2", "Fitur Google Sites",
+      'Menu "Pages" (Halaman) pada Google Sites memiliki fungsi utama untuk ....',
+      ["Menambah halaman baru, membuat subhalaman, dan mengatur urutan menu navigasi situs web", "Benar. Menu Pages mengelola arsitektur situs: menambah halaman, menyusun subhalaman, dan mengatur navigasi."],
+      ["Mengubah warna latar belakang tombol menjadi gradasi otomatis", "Salah. Pengaturan warna dan gaya ada pada menu Themes."],
+      ["Menghitung jumlah pengunjung harian dari seluruh dunia", "Salah. Penghitungan pengunjung membutuhkan integrasi Google Analytics, bukan menu Pages."],
+      ["Mengubah seluruh teks bahasa Indonesia menjadi bahasa Inggris", "Salah. Penerjemahan bahasa bukan fungsi menu Pages."]),
+
+    rot(35, "C2", "Publikasi Website",
+      "Setelah selesai mendesain halaman portofolio di Google Sites, agar situs tersebut benar-benar dapat diakses oleh guru dan teman melalui tautan internet, langkah wajib yang harus dilakukan adalah ....",
+      ["Mengklik tombol Publish (Publikasikan), menentukan alamat web, dan memastikan pengaturan aksesnya publik", "Benar. Tanpa mengklik Publish dan mengatur izin akses publik, situs hanya tersimpan sebagai draf pribadi."],
+      ["Menutup tab peramban secara langsung karena draf otomatis bisa dibuka semua orang", "Salah. Draf yang belum dipublikasikan tidak dapat diakses melalui tautan publik."],
+      ["Mengunduh seluruh halaman menjadi file MP3 lalu mengirimkannya", "Salah. Situs web tidak diekspor menjadi file audio MP3."],
+      ["Mengganti nama file Google Sites menjadi format .exe", "Salah. Format .exe adalah program Windows, bukan halaman web."]),
+
+    rot(36, "C2", "Blog dan Vlog",
+      "Perbedaan paling mendasar antara Blog dan Vlog terletak pada ....",
+      ["Bentuk konten utamanya: Blog berfokus pada teks dan gambar, sedangkan Vlog berfokus pada video (audio-visual)", "Benar. Blog berbasis tulisan/artikel, sementara Vlog (video blog) menyampaikan informasi utamanya dalam format video."],
+      ["Blog hanya bisa diakses lewat komputer, sedangkan Vlog hanya lewat televisi", "Salah. Keduanya dapat diakses melalui berbagai perangkat (HP, tablet, komputer)."],
+      ["Blog selalu berbayar, sedangkan Vlog selalu gratis tanpa kuota internet", "Salah. Keduanya bisa dibuat gratis dan sama-sama membutuhkan akses internet."],
+      ["Blog hanya berisi berita politik, sedangkan Vlog hanya berisi musik", "Salah. Baik Blog maupun Vlog memiliki beragam topik."]),
+
+    rot(37, "C1", "Pengertian Vlog",
+      "Media penyampaian informasi, cerita, atau dokumentasi pengalaman yang disajikan dalam bentuk rekaman video dan diunggah ke internet disebut ....",
+      ["Vlog (Video Blog)", "Benar. Vlog adalah kependekan dari Video Blog, yakni bentuk blogging yang medium utamanya adalah video."],
+      ["Podcast", "Salah. Podcast utamanya berfokus pada konten audio (suara)."],
+      ["E-Book", "Salah. E-Book adalah buku digital berbasis teks/halaman."],
+      ["Infografis", "Salah. Infografis adalah sajian informasi visual statis."]),
+
+    rot(38, "C1", "Pembuat Vlog",
+      "Sebutan yang umum digunakan bagi orang yang membuat, merekam, dan membagikan konten vlog secara rutin adalah ....",
+      ["Vlogger", "Benar. Pembuat vlog disebut Vlogger (Video Blogger)."],
+      ["Blogger", "Salah. Blogger adalah sebutan bagi penulis/pengelola blog berbasis teks."],
+      ["Programmer", "Salah. Programmer adalah pembuat kode program/perangkat lunak."],
+      ["Webmaster", "Salah. Webmaster adalah pengelola teknis server dan situs web."]),
+
+    rot(39, "C2", "Sejarah Vlog",
+      "Berdasarkan sejarah perkembangan media digital, faktor utama yang memicu ledakan popularitas vlog sejak pertengahan tahun 2000-an adalah ....",
+      ["Kemunculan platform berbagi video seperti YouTube (2005) serta makin terjangkaunya kamera digital dan internet cepat", "Benar. Hadirnya YouTube (2005), kamera/smartphone berkamera, dan koneksi broadband memudahkan siapa saja mengunggah video."],
+      ["Penemuan mesin cetak kertas berwarna berkecepatan tinggi", "Salah. Mesin cetak berkaitan dengan media kertas, bukan video daring."],
+      ["Larangan penggunaan tulisan di seluruh situs web internet", "Salah. Tidak pernah ada larangan penggunaan tulisan di internet."],
+      ["Dihapuskannya siaran radio dan televisi di seluruh dunia", "Salah. Radio dan televisi tetap ada berdampingan dengan media digital."]),
+
+    rot(40, "C1", "Tokoh dalam Sejarah Vlog",
+      "Dalam sejarah perkembangan vlog, tokoh yang dikenal luas sebagai salah satu pelopor vlog pertama di dunia pada tahun 2000 melalui unggahan video singkatnya di internet adalah ....",
+      ["Adam Kontras", "Benar. Adam Kontras dikenal sebagai pelopor vlog pertama pada 2 Januari 2000 ketika ia mengunggah video singkat bersamaan dengan entri blognya."],
+      ["Tim Berners-Lee", "Salah. Tim Berners-Lee adalah penemu World Wide Web (WWW)."],
+      ["Bill Gates", "Salah. Bill Gates adalah pendiri Microsoft."],
+      ["Mark Zuckerberg", "Salah. Mark Zuckerberg adalah pendiri Facebook (Meta)."]),
+
+    rot(41, "C4", "Perkembangan Vlog",
+      "Jika membandingkan proses pembuatan vlog di awal tahun 2000-an dengan era sekarang, perubahan paling signifikan akibat perkembangan teknologi adalah ....",
+      ["Dahulu memerlukan kamera khusus dan komputer berkapasitas besar untuk mengedit, kini seluruh proses rekam, edit, hingga unggah bisa dilakukan langsung dari satu smartphone", "Benar. Konvergensi teknologi pada smartphone memangkas hambatan teknis dan biaya produksi vlog secara drastis."],
+      ["Dahulu vlog langsung memiliki resolusi 8K, sedangkan sekarang turun menjadi hitam putih", "Salah. Sebaliknya, kualitas resolusi video justru meningkat pesat dari rendah ke HD/4K."],
+      ["Dahulu durasi vlog tidak terbatas, sedangkan sekarang maksimal hanya 3 detik", "Salah. Justru dahulu ukuran file dan bandwidth sangat membatasi durasi video."],
+      ["Dahulu vlog tidak memerlukan suara, sedangkan sekarang tidak memerlukan gambar", "Salah. Vlog dari dulu hingga sekarang selalu memadukan gambar bergerak dan suara."]),
+
+    rot(42, "C3", "Jenis Vlog",
+      'Rani merekam aktivitasnya sejak bangun tidur, berangkat sekolah, mengikuti ekstrakurikuler, hingga belajar di malam hari dengan judul "A Day in My Life". Konten tersebut termasuk jenis ....',
+      ["Daily Vlog", "Benar. Daily Vlog (vlog keseharian) menampilkan rutinitas atau kegiatan sehari-hari pembuatnya."],
+      ["Tech Review Vlog", "Salah. Tech Review mengulas spesifikasi dan performa gawai/teknologi."],
+      ["Gaming Vlog", "Salah. Gaming Vlog menampilkan permainan gim video."],
+      ["Tutorial Vlog", "Salah. Tutorial Vlog fokus mengajarkan langkah-langkah keahlian tertentu."]),
+
+    rot(43, "C3", "Jenis Vlog",
+      "Sebuah kanal YouTube menampilkan perjalanan menyusuri Pantai Tambakrejo Blitar, informasi rute jalan, kuliner sekitar, dan suasana matahari terbenam. Jenis vlog tersebut adalah ....",
+      ["Travel Vlog", "Benar. Travel Vlog berfokus pada dokumentasi perjalanan, destinasi wisata, dan budaya setempat."],
+      ["Beauty Vlog", "Salah. Beauty Vlog membahas riasan wajah dan perawatan kulit."],
+      ["Unboxing Vlog", "Salah. Unboxing Vlog fokus pada proses membuka kemasan produk baru."],
+      ["Prank Vlog", "Salah. Prank Vlog berisi konten lelucon/kejutan."]),
+
+    rot(44, "C3", "Jenis Vlog",
+      "Seorang siswa membuat seri video berdurasi 5 menit yang menjelaskan cara cepat menyelesaikan soal aljabar dan tips menghafal tabel periodik unsur. Jenis vlog tersebut adalah ....",
+      ["Educational Vlog (Vlog Pendidikan)", "Benar. Vlog pendidikan menyajikan materi pembelajaran, penjelasan konsep, atau tips akademis."],
+      ["Lifestyle Vlog", "Salah. Lifestyle Vlog membahas gaya hidup umum secara luas."],
+      ["Culinary Vlog", "Salah. Culinary Vlog membahas makanan dan memasak."],
+      ["Fitness Vlog", "Salah. Fitness Vlog membahas olahraga dan kebugaran tubuh."]),
+
+    rot(45, "C3", "Jenis Vlog",
+      "Sebelum membeli mikrofon baru untuk tugas sekolah, Bayu menonton video seorang vlogger yang menguji kejernihan suara, kelebihan, dan kekurangan mikrofon tersebut secara objektif. Video itu termasuk jenis ....",
+      ["Product Review Vlog (Vlog Ulasan Produk)", "Benar. Product Review Vlog mengulas pengalaman penggunaan, keunggulan, dan kelemahan suatu produk."],
+      ["Daily Vlog", "Salah. Daily Vlog fokus pada rutinitas harian, bukan pengujian produk mendalam."],
+      ["Travel Vlog", "Salah. Travel Vlog fokus pada perjalanan wisata."],
+      ["Motivation Vlog", "Salah. Motivation Vlog fokus pada pesan inspiratif/pengembangan diri."]),
+
+    rot(46, "C2", "Perangkat Pembuatan Vlog",
+      "Perangkat utama yang wajib ada untuk menangkap gambar bergerak sekaligus suara saat merekam vlog adalah ....",
+      ["Kamera (atau smartphone berkamera) dan mikrofon", "Benar. Kamera/smartphone menangkap visual bergerak, sedangkan mikrofon menangkap audio dengan jernih."],
+      ["Printer dan scanner", "Salah. Printer dan scanner adalah perangkat cetak dan pemindai dokumen statis."],
+      ["Proyektor LCD dan speaker aktif", "Salah. Proyektor dan speaker adalah perangkat keluaran (output), bukan perekam (input)."],
+      ["Flashdisk dan kabel HDMI", "Salah. Flashdisk dan HDMI adalah media penyimpan dan penghubung, bukan alat rekam."]),
+
+    rot(47, "C2", "Proses Pembuatan Vlog",
+      "Setelah selesai merekam beberapa klip video, langkah memotong bagian yang salah, menyusun urutan adegan, menambahkan teks judul, serta menyisipkan musik latar disebut tahap ....",
+      ["Editing video (Pascaproduksi)", "Benar. Editing video adalah proses mengolah rekaman mentah menjadi video utuh yang menarik sebelum dipublikasikan."],
+      ["Brainstorming ide (Praproduksi)", "Salah. Brainstorming dilakukan sebelum merekam (praproduksi)."],
+      ["Pengambilan gambar (Produksi)", "Salah. Pengambilan gambar adalah proses merekam di lapangan (produksi)."],
+      ["Promosi tautan (Distribusi)", "Salah. Promosi dilakukan setelah video selesai diedit dan diunggah."]),
+
+    rot(48, "C1", "Aplikasi Editing Video",
+      "Di antara pilihan berikut, aplikasi yang memang dirancang untuk mengedit video vlog adalah ....",
+      ["CapCut, KineMaster, dan DaVinci Resolve", "Benar. CapCut, KineMaster, dan DaVinci Resolve adalah aplikasi populer untuk editing video."],
+      ["Microsoft Word, Google Docs, dan Notepad", "Salah. Ketiganya adalah aplikasi pengolah kata."],
+      ["Microsoft Excel, SPSS, dan Calc", "Salah. Ketiganya adalah aplikasi pengolah angka/statistik."],
+      ["Google Chrome, Mozilla Firefox, dan Edge", "Salah. Ketiganya adalah peramban web (browser)."]),
+
+    rot(49, "C2", "Publikasi Vlog",
+      "Platform digital yang paling tepat dan dirancang khusus untuk memublikasikan vlog berdurasi panjang maupun pendek agar mudah ditemukan penonton global adalah ....",
+      ["YouTube", "Benar. YouTube adalah platform berbagi video terbesar yang mendukung vlog durasi panjang maupun pendek."],
+      ["Google Docs", "Salah. Google Docs adalah pengolah dokumen teks, bukan platform publikasi video."],
+      ["Wikipedia", "Salah. Wikipedia adalah ensiklopedia daring berbasis teks."],
+      ["Microsoft Teams Calendar", "Salah. Kalender hanya untuk penjadwalan rapat/kegiatan."]),
+
+    rot(50, "C3", "Etika dan Keamanan Digital",
+      "Sebelum mengunggah vlog kegiatan sekolah ke YouTube, tindakan paling tepat yang mencerminkan etika dan keamanan digital adalah ....",
+      ["Memastikan kualitas audio-visual baik, memakai musik bebas hak cipta, dan meminta izin teman yang wajahnya terekam", "Benar. Kreator bertanggung jawab menjaga kualitas konten, menghormati hak cipta, dan melindungi privasi orang lain."],
+      ["Menggunakan lagu populer berhak cipta tanpa izin agar video cepat viral", "Salah. Menggunakan lagu berhak cipta tanpa izin melanggar hukum dan dapat menyebabkan klaim hak cipta."],
+      ["Menampilkan nomor telepon pribadi dan alamat rumah lengkap di layar video", "Salah. Membagikan data pribadi sangat berbahaya bagi keamanan digital."],
+      ["Mengunggah rekaman mentah tanpa memeriksa apakah ada ucapan yang menyinggung pihak lain", "Salah. Mengunggah tanpa peninjauan berisiko menyebarkan konten tidak etis."])
+  ];
+
+  // =========================================================================
+  // BANK SOAL 3: PENDIDIKAN PANCASILA KELAS IX (50 SOAL SESUAI KISI-KISI)
+  // =========================================================================
+  var BANK_PANCASILA = [
+    rot(1, "C2", "Kedudukan & Fungsi Pancasila",
+      "Dalam penyelenggaraan pemerintahan Negara Republik Indonesia, makna Pancasila sebagai dasar negara adalah ....",
+      ["Menjadi fondasi filosofis dan pedoman utama dalam mengatur seluruh jalannya pemerintahan serta kebijakan negara", "Benar. Sebagai dasar negara, Pancasila menjadi landasan penyelenggaraan negara dan seluruh kebijakan pemerintahan."],
+      ["Menjadi dokumen sejarah yang hanya dibaca pada saat upacara peringatan hari kemerdekaan", "Salah. Pancasila bersifat hidup dan operasional setiap hari, bukan sekadar arsip seremonial."],
+      ["Menjadi aturan tertulis yang dapat diubah setiap lima tahun sekali sesuai hasil pemilu", "Salah. Pancasila bersifat tetap dan tidak dapat diubah karena melekat pada Pembukaan UUD 1945."],
+      ["Menjadi pedoman khusus yang hanya berlaku bagi lembaga legislatif di tingkat pusat", "Salah. Pancasila mengikat seluruh lembaga negara dan seluruh warga negara."]),
+
+    rot(2, "C2", "Pancasila Sumber Hukum",
+      "Kedudukan Pancasila yang tercantum secara sah dalam alinea keempat Pembukaan UUD NRI Tahun 1945 menempatkannya sebagai ....",
+      ["Sumber dari segala sumber hukum di Indonesia", "Benar. Sesuai UU No. 12 Tahun 2011, Pancasila adalah sumber dari segala sumber hukum negara."],
+      ["Peraturan pelaksana teknis di bawah Peraturan Pemerintah", "Salah. Pancasila justru berada di atas seluruh hierarki peraturan perundang-undangan."],
+      ["Konvensi ketatanegaraan yang tidak memiliki kekuatan mengikat", "Salah. Pancasila memiliki kekuatan yuridis konstitusional yang mengikat penuh."],
+      ["Undang-undang organik yang berlaku sementara", "Salah. Pancasila bersifat fundamental dan permanen, bukan sementara."]),
+
+    rot(3, "C2", "Sumber Hukum Tertinggi",
+      "Dalam tata urutan dan sistem hukum ketatanegaraan Indonesia, sumber hukum tertulis tertinggi yang menjadi acuan bagi peraturan di bawahnya adalah ....",
+      ["UUD NRI Tahun 1945 yang dijiwai oleh nilai-nilai Pancasila", "Benar. UUD NRI Tahun 1945 merupakan hukum dasar tertulis tertinggi (konstitusi) yang bersumber dari Pancasila."],
+      ["Ketetapan Majelis Permusyawaratan Rakyat (Tap MPR)", "Salah. Tap MPR berada satu tingkat di bawah UUD NRI Tahun 1945."],
+      ["Undang-Undang yang disahkan oleh DPR bersama Presiden", "Salah. Undang-Undang berada di bawah UUD 1945 dan Tap MPR."],
+      ["Peraturan Daerah Provinsi dan Kabupaten/Kota", "Salah. Peraturan Daerah berada di tingkatan paling bawah dalam hierarki perundang-undangan."]),
+
+    rot(4, "C2", "Nilai Pancasila Bidang Ekonomi",
+      "Pengelolaan bumi, air, dan kekayaan alam Indonesia oleh negara yang ditujukan sebesar-besarnya untuk kemakmuran rakyat merupakan wujud penerapan nilai Pancasila, khususnya sila ....",
+      ["Keadilan sosial bagi seluruh rakyat Indonesia (Sila ke-5)", "Benar. Pemerataan kesejahteraan dan pengelolaan sumber daya alam untuk kemakmuran rakyat adalah inti Sila ke-5."],
+      ["Ketuhanan Yang Maha Esa (Sila ke-1)", "Salah. Sila ke-1 berfokus pada nilai religius dan kebebasan beragama."],
+      ["Persatuan Indonesia (Sila ke-3)", "Salah. Sila ke-3 berfokus pada integrasi nasional dan cinta tanah air."],
+      ["Kerakyatan yang dipimpin oleh hikmat kebijaksanaan (Sila ke-4)", "Salah. Sila ke-4 berfokus pada demokrasi dan musyawarah mufakat."]),
+
+    rot(5, "C3", "Cita-Cita Nasional",
+      "Sebagai pelajar kelas IX, perilaku konkret yang paling mendukung perwujudan cita-cita nasional Indonesia yang merdeka, bersatu, berdaulat, adil, dan makmur adalah ....",
+      ["Belajar dengan tekun, menjunjung kejujuran akademis, dan menghargai keragaman teman di sekolah", "Benar. Meningkatkan kualitas diri melalui pendidikan yang jujur dan menjaga persatuan adalah kontribusi nyata pelajar."],
+      ["Hanya berteman dengan siswa yang memiliki latar belakang daerah yang sama", "Salah. Sikap eksklusif menghambat cita-cita bangsa yang bersatu."],
+      ["Menolak mengikuti kegiatan gotong royong sekolah karena merasa bukan tugas pribadi", "Salah. Sikap individualistis bertentangan dengan nilai gotong royong Pancasila."],
+      ["Menggunakan produk luar negeri seluruhnya demi mengikuti tren media sosial", "Salah. Cinta produk dalam negeri lebih mendukung kemandirian ekonomi nasional."]),
+
+    rot(6, "C3", "Pancasila sebagai Dasar Negara",
+      "Agar perekrutan calon penyelenggara negara (ASN/pejabat publik) sesuai dengan nilai Pancasila dan terbebas dari praktik nepotisme, mekanisme yang paling tepat diterapkan adalah ....",
+      ["Seleksi terbuka berbasis kompetensi (sistem merit) yang transparan, objektif, dan adil bagi semua warga", "Benar. Sistem merit yang transparan mencerminkan keadilan sosial (Sila ke-5) sekaligus menutup celah nepotisme."],
+      ["Penunjukan langsung berdasarkan hubungan kekerabatan dengan pejabat sebelumnya", "Salah. Penunjukan berdasarkan kekerabatan justru merupakan definisi nepotisme."],
+      ["Penerimaan khusus bagi pelamar yang mampu memberikan imbalan finansial", "Salah. Imbalan finansial adalah praktik suap/korupsi yang melanggar hukum."],
+      ["Pembatasan pelamar hanya dari satu golongan atau wilayah tertentu saja", "Salah. Diskriminasi golongan/wilayah bertentangan dengan Sila ke-2 dan Sila ke-3."]),
+
+    rot(7, "C2", "Pancasila Pandangan Hidup",
+      "Keterlibatan relawan Indonesia dalam misi perdamaian dunia, pengiriman bantuan medis bagi korban bencana, serta kegiatan donor darah rutin mencerminkan pengamalan nilai ....",
+      ["Kemanusiaan yang adil dan beradab (Sila ke-2)", "Benar. Kepedulian terhadap sesama manusia tanpa memandang batas negara/suku adalah wujud nyata nilai Kemanusiaan."],
+      ["Kerakyatan dalam musyawarah (Sila ke-4)", "Salah. Sila ke-4 berkaitan dengan pengambilan keputusan demokratis."],
+      ["Kedaulatan wilayah secara eksklusif", "Salah. Misi kemanusiaan justru bersifat inklusif dan lintas batas."],
+      ["Persaingan ekonomi bebas", "Salah. Aksi sosial/medis bersifat nirlaba dan solidaritas, bukan persaingan ekonomi."]),
+
+    rot(8, "C4", "Hubungan Pancasila & UUD 1945",
+      "Perhatikan pernyataan mengenai hubungan Pancasila dengan UUD NRI Tahun 1945 berikut. Pernyataan yang BUKAN merupakan hubungan keduanya adalah ....",
+      ["Pancasila merupakan penjabaran teknis dari pasal-pasal yang ada di dalam Batang Tubuh UUD NRI Tahun 1945", "Benar (ini yang BUKAN). Hubungannya terbalik: UUD 1945-lah yang menjabarkan nilai-nilai Pancasila ke dalam norma hukum."],
+      ["Pancasila merupakan sumber nilai dan roh yang menjiwai seluruh pasal dalam UUD NRI Tahun 1945", "Salah. Pernyataan ini benar bahwa Pancasila adalah roh/jiwa UUD 1945."],
+      ["UUD NRI Tahun 1945 merupakan penjabaran normatif dari nilai-nilai dasar Pancasila", "Salah. Pernyataan ini benar bahwa UUD 1945 menjabarkan Pancasila."],
+      ["Pembukaan UUD NRI Tahun 1945 memuat rumusan Pancasila yang tidak dapat dipisahkan secara konstitusional", "Salah. Pernyataan ini benar karena Pancasila tercantum sah di Pembukaan UUD 1945."]),
+
+    rot(9, "C2", "Pembukaan UUD 1945 Alinea 1",
+      'Alinea pertama Pembukaan UUD NRI Tahun 1945 menyatakan bahwa "kemerdekaan itu ialah hak segala bangsa". Makna pernyataan tersebut adalah ....',
+      ["Indonesia menolak segala bentuk penjajahan di dunia karena bertentangan dengan perikemanusiaan dan perikeadilan", "Benar. Alinea pertama menegaskan dalil objektif bahwa penjajahan melanggar hak asasi setiap bangsa sehingga harus dihapuskan."],
+      ["Hanya bangsa yang memiliki kekuatan militer besar yang berhak merdeka", "Salah. Kemerdekaan adalah hak kodrati setiap bangsa, tidak bergantung pada kekuatan militer."],
+      ["Indonesia berhak mencampuri urusan dalam negeri negara lain secara paksa", "Salah. Politik luar negeri Indonesia justru menghormati kedaulatan negara lain."],
+      ["Kemerdekaan hanya berlaku bagi negara-negara di kawasan Asia Tenggara", "Salah. Kata 'segala bangsa' bersifat universal bagi seluruh dunia."]),
+
+    rot(10, "C2", "Pembukaan UUD 1945 Alinea 2",
+      "Cita-cita nasional bangsa Indonesia yang secara tegas tercantum dalam alinea kedua Pembukaan UUD NRI Tahun 1945 adalah mewujudkan negara Indonesia yang ....",
+      ["Merdeka, bersatu, berdaulat, adil, dan makmur", "Benar. Alinea kedua secara eksplisit merumuskan 5 cita-cita nasional: merdeka, bersatu, berdaulat, adil, dan makmur."],
+      ["Kuat, ekspansif, seragam, dan tertutup", "Salah. Indonesia menghargai keberagaman (bukan seragam) dan cinta damai (bukan ekspansif)."],
+      ["Maju secara industri tanpa memperhatikan kelestarian alam", "Salah. Kemakmuran nasional tetap memperhatikan keberlanjutan dan keadilan."],
+      ["Bebas dari seluruh aturan hukum internasional", "Salah. Indonesia aktif mematuhi dan ikut melaksanakan ketertiban dunia."]),
+
+    rot(11, "C3", "Pokok Pikiran Pembukaan UUD 1945",
+      "Pokok pikiran pertama Pembukaan UUD NRI Tahun 1945 adalah negara persatuan (mengatasi segala paham golongan dan perseorangan). Contoh penerapannya di lingkungan sekolah adalah ....",
+      ["Bekerja sama dalam kelompok belajar tanpa membeda-bedakan suku, agama, maupun status ekonomi teman", "Benar. Menempatkan persatuan dan kebersamaan di atas sekat-sekat golongan adalah wujud konkret pokok pikiran pertama."],
+      ["Memilih ketua kelas hanya berdasarkan kedekatan geng atau kelompok bermain", "Salah. Memilih berdasarkan geng justru mengutamakan paham golongan."],
+      ["Mengutamakan kepentingan pribadi saat menggunakan fasilitas perpustakaan", "Salah. Mengutamakan diri sendiri adalah paham perseorangan/egois."],
+      ["Membentuk kelompok eksklusif yang menolak siswa baru", "Salah. Eksklusivisme merusak semangat persatuan di sekolah."]),
+
+    rot(12, "C2", "Tujuan Nasional Alinea 4",
+      "Berikut ini yang BUKAN termasuk empat tujuan nasional Negara Republik Indonesia dalam alinea keempat Pembukaan UUD NRI Tahun 1945 adalah ....",
+      ["Memperluas wilayah kekuasaan negara ke kawasan regional", "Benar (ini yang BUKAN). Indonesia tidak memiliki tujuan ekspansionis/memperluas wilayah ke negara lain."],
+      ["Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia", "Salah. Ini adalah tujuan nasional pertama dalam alinea keempat."],
+      ["Memajukan kesejahteraan umum dan mencerdaskan kehidupan bangsa", "Salah. Ini adalah tujuan nasional kedua dan ketiga dalam alinea keempat."],
+      ["Ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial", "Salah. Ini adalah tujuan nasional keempat dalam alinea keempat."]),
+
+    rot(13, "C2", "Pembukaan UUD 1945 Alinea 3",
+      'Pernyataan kemerdekaan Indonesia pada alinea ketiga diawali dengan kalimat "Atas berkat rahmat Allah Yang Maha Kuasa". Pengakuan tersebut bermakna bahwa ....',
+      ["Kemerdekaan Indonesia bukan semata hasil perjuangan fisik manusia, melainkan juga karunia Tuhan Yang Maha Esa", "Benar. Alinea ketiga menunjukkan motivasi spiritual bahwa perjuangan lahiriah menyatu dengan rahmat Tuhan."],
+      ["Perjuangan para pahlawan tidak memiliki peran penting dalam merebut kemerdekaan", "Salah. Alinea ketiga tetap mengakui adanya 'keinginan luhur' dan perjuangan bangsa."],
+      ["Negara Indonesia hanya mengakui satu agama tertentu sebagai dasar hukum", "Salah. Indonesia menjamin kebebasan beragama bagi seluruh rakyatnya."],
+      ["Kemerdekaan Indonesia diberikan secara cuma-cuma oleh negara penjajah", "Salah. Kemerdekaan diraih melalui perjuangan panjang, bukan hadiah penjajah."]),
+
+    rot(14, "C3", "Pembelaan Negara",
+      "Sesuai Pasal 27 ayat (3) UUD NRI Tahun 1945, setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Bentuk pelaksanaan bela negara yang paling tepat bagi peserta didik SMP adalah ....",
+      ["Belajar dengan sungguh-sungguh, disiplin, mengikuti upacara bendera, serta aktif dalam Pramuka/PMR", "Benar. Bagi pelajar, bela negara diwujudkan melalui pengabdian sesuai peran: belajar tekun, berprestasi, dan disiplin."],
+      ["Ikut mengangkat senjata secara ilegal di wilayah konflik", "Salah. Mengangkat senjata tanpa wewenang resmi melanggar hukum dan bukan peran pelajar SMP."],
+      ["Meninggalkan bangku sekolah untuk bekerja penuh waktu", "Salah. Meninggalkan pendidikan justru merugikan masa depan bangsa."],
+      ["Menolak mempelajari budaya daerah lain di Indonesia", "Salah. Menolak budaya daerah lain melemahkan ketahanan budaya nasional."]),
+
+    rot(15, "C2", "Pancasila & Kehidupan Hukum",
+      "Peran Pancasila sebagai pedoman dalam pembentukan peraturan perundang-undangan di Indonesia berarti ....",
+      ["Setiap rancangan undang-undang hingga peraturan daerah wajib mencerminkan dan tidak boleh bertentangan dengan nilai Pancasila", "Benar. Pancasila menjadi batu uji materiil dan filosofis bagi setiap peraturan perundang-undangan."],
+      ["Peraturan daerah boleh menyimpang dari Pancasila asalkan disetujui kepala daerah", "Salah. Tidak ada peraturan di Indonesia yang boleh bertentangan dengan Pancasila."],
+      ["Hakim tidak perlu mempertimbangkan nilai keadilan Pancasila saat memutus perkara", "Salah. Nilai keadilan dan kemanusiaan Pancasila justru menjadi jiwa penegakan hukum."],
+      ["Hukum Indonesia cukup menyalin mentah-mentah hukum negara lain tanpa penyesuaian", "Salah. Hukum nasional harus digali dan diselaraskan dengan nilai Pancasila."]),
+
+    rot(16, "C2", "Bhinneka Tunggal Ika",
+      "Perhatikan pernyataan tentang semboyan Bhinneka Tunggal Ika berikut. Pernyataan yang TIDAK SESUAI dengan asal-usul dan maknanya adalah ....",
+      ["Semboyan ini berasal dari Kitab Negarakertagama karya Mpu Prapanca untuk menyeragamkan semua budaya daerah", "Benar (ini yang TIDAK SESUAI). Bhinneka Tunggal Ika berasal dari Kitab Sutasoma karya Mpu Tantular, dan maknanya menghargai keberagaman."],
+      ["Semboyan ini berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit", "Salah. Pernyataan ini benar secara historis."],
+      ["Maknanya adalah berbeda-beda tetapi tetap satu jua dalam bingkai persatuan", "Salah. Pernyataan ini benar secara filosofis."],
+      ["Semboyan ini tertulis pada pita yang dicengkeram oleh lambang negara Garuda Pancasila", "Salah. Pernyataan ini benar sesuai lambang negara Indonesia."]),
+
+    rot(17, "C3", "Gotong Royong dalam Keberagaman",
+      "Ketika warga kompleks perumahan yang berbeda suku dan agama bersama-sama membersihkan saluran air menjelang musim hujan, prinsip gotong royong tersebut menyampaikan pesan bahwa ....",
+      ["Keberagaman bukanlah penghalang untuk bekerja sama demi kepentingan dan keselamatan bersama", "Benar. Gotong royong menjadi jembatan pemersatu yang melampaui perbedaan identitas demi tujuan bersama."],
+      ["Kerja bakti hanya boleh diikuti oleh warga yang berasal dari suku mayoritas", "Salah. Gotong royong bersifat inklusif bagi seluruh warga."],
+      ["Kepentingan pribadi harus selalu didahulukan sebelum membantu lingkungan", "Salah. Gotong royong justru menekankan solidaritas dan kepentingan bersama."],
+      ["Perbedaan latar belakang membuat warga tidak mungkin mencapai kesepakatan", "Salah. Justru melalui kerja sama nyata, harmoni dalam keberagaman terbangun."]),
+
+    rot(18, "C2", "Pengelolaan Sumber Daya Alam",
+      "Berdasarkan Pasal 33 ayat (2) dan (3) UUD NRI Tahun 1945, cabang produksi yang penting bagi negara serta bumi, air, dan kekayaan alam dikuasai oleh negara dengan alasan ....",
+      ["Agar pemanfaatannya tidak dimonopoli segelintir pihak dan benar-benar digunakan sebesar-besarnya untuk kemakmuran rakyat", "Benar. Penguasaan oleh negara bertujuan mengatur dan menjamin keadilan distribusi manfaat bagi seluruh rakyat."],
+      ["Agar pemerintah dapat melarang seluruh rakyat menikmati hasil kekayaan alam", "Salah. Tujuannya justru agar rakyat dapat menikmati kemakmuran dari sumber daya alam."],
+      ["Agar kekayaan alam Indonesia dapat dijual seluruhnya kepada pihak asing tanpa batas", "Salah. Penguasaan negara justru mencegah eksploitasi yang merugikan kepentingan nasional."],
+      ["Agar masyarakat tidak perlu lagi bekerja dan hanya menunggu bantuan negara", "Salah. Kemakmuran tetap dicapai melalui partisipasi aktif dan kerja keras warga negara."]),
+
+    rot(19, "C4", "Hubungan Pancasila & Bhinneka Tunggal Ika",
+      "Manakah di antara pernyataan berikut yang BUKAN merupakan bentuk hubungan antara Pancasila dan Bhinneka Tunggal Ika?",
+      ["Bhinneka Tunggal Ika menuntut penghapusan seluruh adat istiadat daerah agar sesuai dengan Pancasila", "Benar (ini yang BUKAN). Bhinneka Tunggal Ika justru melindungi kelestarian adat istiadat daerah sebagai kekayaan bangsa."],
+      ["Nilai-nilai Pancasila menjadi titik temu dan pemersatu bagi keberagaman dalam Bhinneka Tunggal Ika", "Salah. Pernyataan ini benar: Pancasila adalah pemersatu keberagaman."],
+      ["Sila ketiga Pancasila (Persatuan Indonesia) sejalan langsung dengan semangat Bhinneka Tunggal Ika", "Salah. Pernyataan ini benar: Sila ke-3 sangat erat dengan Bhinneka Tunggal Ika."],
+      ["Bhinneka Tunggal Ika memperkuat pengamalan toleransi beragama (Sila ke-1) dan kemanusiaan (Sila ke-2)", "Salah. Pernyataan ini benar: keberagaman diikat oleh toleransi dan kemanusiaan."]),
+
+    rot(20, "C3", "Penguatan Bhinneka Tunggal Ika",
+      "Upaya konkret yang dapat dilakukan di lingkungan sekolah untuk memperkuat nilai Bhinneka Tunggal Ika dalam kehidupan sehari-hari adalah ....",
+      ["Mengadakan festival budaya Nusantara, saling menghormati ibadah teman, dan menolak perundungan berbasis SARA", "Benar. Apresiasi budaya, toleransi ibadah, dan sikap anti-perundungan SARA secara langsung memperkuat persatuan."],
+      ["Mewajibkan seluruh siswa hanya menggunakan satu bahasa daerah tertentu di sekolah", "Salah. Bahasa persatuan adalah Bahasa Indonesia, sementara bahasa daerah tetap dihormati tanpa pemaksaan satu daerah."],
+      ["Memisahkan ruang kelas berdasarkan latar belakang agama dan asal suku", "Salah. Segregasi/pemisahan kelas berdasarkan SARA merusak integrasi bangsa."],
+      ["Melarang siswa menampilkan tarian tradisional dari provinsi lain", "Salah. Mempelajari budaya provinsi lain justru menumbuhkan rasa memiliki sebagai satu bangsa."]),
+
+    rot(21, "C4", "Hubungan Pancasila & NKRI",
+      "Analisislah pernyataan berikut! Pernyataan yang TIDAK TEPAT mengenai hubungan Pancasila dengan Negara Kesatuan Republik Indonesia (NKRI) adalah ....",
+      ["Bentuk negara kesatuan (NKRI) dapat diubah menjadi negara serikat sewaktu-waktu tanpa memengaruhi kedudukan Pancasila", "Benar (ini yang TIDAK TEPAT). Sesuai Pasal 37 ayat (5) UUD 1945, bentuk NKRI bersifat final/tidak dapat diubah."],
+      ["Pancasila menjadi perekat ideologis yang menjaga keutuhan wilayah NKRI dari Sabang sampai Merauke", "Salah. Pernyataan ini tepat: Pancasila adalah ideologi pemersatu NKRI."],
+      ["Pengamalan nilai Pancasila mencegah terjadinya separatisme dan konflik horizontal di wilayah NKRI", "Salah. Pernyataan ini tepat: nilai persatuan dan keadilan mencegah disintegrasi."],
+      ["NKRI merupakan wadah kenegaraan tempat nilai-nilai Pancasila diwujudkan secara nyata", "Salah. Pernyataan ini tepat: NKRI adalah rumah besar pengamalan Pancasila."]),
+
+    rot(22, "C3", "Prinsip Kedaulatan NRI",
+      "Perhatikan pernyataan berikut:<br>(1) Negara Indonesia adalah negara hukum.<br>(2) Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD.<br>(3) Presiden dapat membekukan atau membubarkan DPR.<br>(4) Negara Indonesia ialah Negara Kesatuan berbentuk Republik.<br>Kombinasi pernyataan yang SESUAI dengan prinsip kedaulatan dan ketatanegaraan Indonesia adalah ....",
+      ["(1), (2), dan (4)", "Benar. Sesuai UUD NRI Tahun 1945 Pasal 1 ayat (1), (2), dan (3). Adapun Pasal 7C menegaskan Presiden TIDAK dapat membubarkan DPR."],
+      ["(1), (2), dan (3)", "Salah. Pernyataan (3) bertentangan dengan Pasal 7C UUD 1945."],
+      ["(1), (3), dan (4)", "Salah. Mengandung pernyataan (3) yang keliru."],
+      ["(2), (3), dan (4)", "Salah. Mengandung pernyataan (3) yang keliru."]),
+
+    rot(23, "C2", "Organisasi Kemasyarakatan",
+      "Organisasi yang didirikan dan dibentuk oleh masyarakat secara sukarela berdasarkan kesamaan aspirasi, kehendak, kebutuhan, kepentingan, dan tujuan untuk berpartisipasi dalam pembangunan demi tercapainya tujuan NKRI disebut ....",
+      ["Organisasi kemasyarakatan (Ormas)", "Benar. Definisi tersebut sesuai dengan UU tentang Organisasi Kemasyarakatan (Ormas)."],
+      ["Lembaga peradilan militer", "Salah. Lembaga peradilan militer adalah bagian dari kekuasaan kehakiman negara."],
+      ["Badan Usaha Milik Negara (BUMN)", "Salah. BUMN adalah badan usaha yang modalnya dimiliki negara."],
+      ["Kementerian Koordinator", "Salah. Kementerian adalah lembaga eksekutif pemerintah pusat."]),
+
+    rot(24, "C3", "Cinta Tanah Air",
+      "Ketika atlet bulu tangkis atau panjat tebing Indonesia berjuang sekuat tenaga di ajang Olimpiade hingga mengibarkan bendera Merah Putih dan mengumandangkan Indonesia Raya, perjuangan tersebut dapat ditafsirkan sebagai ....",
+      ["Wujud nyata rasa cinta tanah air dan pengabdian untuk mengharumkan nama bangsa di mata dunia", "Benar. Mengharumkan nama bangsa melalui prestasi olahraga internasional merupakan ekspresi luhur nasionalisme."],
+      ["Upaya mencari popularitas pribadi semata tanpa kaitan dengan negara", "Salah. Di ajang internasional, atlet membawa simbol, bendera, dan kehormatan negara."],
+      ["Bentuk pelanggaran terhadap prinsip perdamaian internasional", "Salah. Olahraga internasional justru mempererat persahabatan antarbangsa."],
+      ["Kewajiban militer yang hanya berlaku bagi anggota TNI", "Salah. Atlet adalah warga sipil yang berprestasi di bidang olahraga."]),
+
+    rot(25, "C3", "Kerukunan dalam Keberagaman",
+      "Untuk meningkatkan kerukunan antarkelompok masyarakat yang memiliki perbedaan pandangan atau budaya, prinsip dialog dan kerja sama yang paling efektif diterapkan adalah ....",
+      ["Saling mendengarkan dengan empati, mengedepankan musyawarah, dan mencari solusi yang adil bagi semua pihak", "Benar. Dialog setara, empati, dan musyawarah membangun rasa saling percaya dan menyelesaikan perbedaan secara damai."],
+      ["Memaksakan pendapat kelompok mayoritas tanpa membuka ruang diskusi", "Salah. Pemaksaan kehendak memicu ketegangan dan ketidakadilan."],
+      ["Menghindari segala bentuk komunikasi dengan kelompok yang berbeda", "Salah. Isolasi diri justru memperbesar prasangka sosial."],
+      ["Menggunakan media sosial untuk menyebarkan sindiran terhadap kelompok lain", "Salah. Sindiran di media sosial memperkeruh suasana dan memicu konflik."]),
+
+    rot(26, "C2", "Keseimbangan Hak & Kewajiban",
+      "Alasan utama mengapa pelaksanaan hak dan kewajiban warga negara harus berjalan secara seimbang adalah ....",
+      ["Agar tercipta ketertiban, keadilan, dan tidak terjadi pelanggaran hak orang lain akibat sikap egois", "Benar. Hak seseorang dibatasi oleh hak orang lain; keseimbangan dengan kewajiban menjamin harmoni dan keadilan sosial."],
+      ["Agar warga negara hanya fokus menuntut hak tanpa perlu menaati aturan", "Salah. Menuntut hak tanpa kewajiban menimbulkan kekacauan dan ketidakadilan."],
+      ["Agar pemerintah dapat mengurangi jumlah layanan publik bagi masyarakat", "Salah. Keseimbangan justru memperkuat sinergi antara rakyat dan pemerintah."],
+      ["Agar kewajiban hanya dibebankan kepada golongan tertentu saja", "Salah. Setiap warga negara memiliki kedudukan yang sama dalam hak dan kewajiban."]),
+
+    rot(27, "C1", "Pengertian Hak",
+      "Segala sesuatu yang secara sah harus diterima, dimiliki, atau dinikmati oleh setiap individu sejak lahir maupun sebagai warga negara sesuai aturan yang berlaku disebut ....",
+      ["Hak", "Benar. Hak adalah kuasa untuk menerima atau melakukan sesuatu yang semestinya diterima oleh pihak tertentu."],
+      ["Kewajiban", "Salah. Kewajiban adalah beban/tugas yang harus dilaksanakan."],
+      ["Sanksi", "Salah. Sanksi adalah hukuman atas pelanggaran aturan."],
+      ["Tanggung jawab pidana", "Salah. Tanggung jawab pidana berkaitan dengan konsekuensi pelanggaran hukum pidana."]),
+
+    rot(28, "C1", "Macam-macam Hak (John Salmond)",
+      "Tokoh ahli hukum yang membagi pengertian hak ke dalam empat macam—yaitu hak dalam arti sempit (claim), kemerdekaan (liberty), kekuasaan (power), dan kekebalan (immunity)—adalah ....",
+      ["John Salmond", "Benar. John Salmond terkenal dengan klasifikasi empat pengertian hak dalam ilmu hukum."],
+      ["Montesquieu", "Salah. Montesquieu terkenal dengan teori pemisahan kekuasaan (Trias Politika)."],
+      ["Jean-Jacques Rousseau", "Salah. J.J. Rousseau terkenal dengan teori kontrak sosial dan kedaulatan rakyat."],
+      ["Thomas Hobbes", "Salah. Thomas Hobbes terkenal dengan karya Leviathan tentang negara absolut."]),
+
+    rot(29, "C1", "Pengertian Kewajiban",
+      "Segala sesuatu yang harus dilaksanakan atau dipenuhi oleh seseorang dengan penuh rasa tanggung jawab sesuai norma hukum maupun norma sosial disebut ....",
+      ["Kewajiban", "Benar. Kewajiban adalah suatu keharusan yang wajib ditunaikan oleh individu atau warga negara."],
+      ["Hak asasi", "Salah. Hak asasi adalah hak dasar yang melekat pada manusia."],
+      ["Kebebasan mutlak", "Salah. Tidak ada kebebasan mutlak tanpa batas dalam kehidupan bermasyarakat."],
+      ["Wewenang istimewa", "Salah. Wewenang istimewa lebih merujuk pada privilese atau kekuasaan jabatan."]),
+
+    rot(30, "C1", "Kewajiban Warga Negara",
+      "Tokoh pemikir Pancasila di Indonesia yang mengemukakan bahwa kewajiban adalah beban untuk memberikan sesuatu yang semestinya dibiarkan atau diberikan melulu oleh pihak tertentu dan pada prinsipnya dapat dituntut secara paksa adalah ....",
+      ["Prof. Dr. Notonagoro", "Benar. Definisi klasik mengenai hak dan kewajiban tersebut dikemukakan oleh Prof. Dr. Notonagoro."],
+      ["Ki Hajar Dewantara", "Salah. Ki Hajar Dewantara dikenal sebagai Bapak Pendidikan Nasional."],
+      ["Moh. Hatta", "Salah. Moh. Hatta dikenal sebagai Proklamator dan Bapak Koperasi Indonesia."],
+      ["Prof. Soepomo", "Salah. Prof. Soepomo dikenal sebagai perumus konsep negara integralistik dalam sidang BPUPKI."]),
+
+    rot(31, "C3", "Hak & Kewajiban Bidang Pendidikan",
+      "Setiap anak Indonesia berhak memperoleh pendidikan yang layak (Pasal 31 UUD 1945). Kewajiban yang berkaitan langsung dengan hak tersebut bagi peserta didik adalah ....",
+      ["Mengikuti proses pembelajaran dengan sungguh-sungguh, menaati tata tertib sekolah, dan menjaga fasilitas belajar", "Benar. Hak mendapatkan pendidikan diimbangi dengan kewajiban belajar tekun, disiplin, dan merawat sarana pendidikan."],
+      ["Menuntut nilai sempurna dari guru tanpa mengerjakan tugas sekolah", "Salah. Nilai harus diperoleh melalui usaha dan kejujuran, bukan tuntutan tanpa kerja."],
+      ["Memilih sendiri jadwal libur sekolah sesuka hati", "Salah. Jadwal belajar diatur dalam kalender pendidikan resmi."],
+      ["Merusak bangku dan buku perpustakaan karena merasa sudah membayar pajak", "Salah. Merusak fasilitas umum melanggar kewajiban menjaga sarana publik."]),
+
+    rot(32, "C2", "Sinergi Pendidikan",
+      "Pembentukan karakter Pelajar Pancasila memerlukan sinergi erat antara sekolah, keluarga, dan masyarakat (Tripusat Pendidikan) karena ....",
+      ["Pembiasaan nilai baik di sekolah akan mudah luntur jika tidak didukung keteladanan di rumah dan lingkungan pergaulan", "Benar. Karakter terbentuk secara konsisten apabila nilai di sekolah selaras dengan pembiasaan di keluarga dan masyarakat."],
+      ["Guru di sekolah tidak memiliki tugas untuk membina karakter siswa", "Salah. Sekolah tetap berperan besar, namun tidak bisa bekerja sendirian."],
+      ["Keluarga tidak memiliki pengaruh terhadap perilaku anak usia remaja", "Salah. Keluarga justru merupakan lingkungan pendidikan pertama dan utama."],
+      ["Masyarakat hanya bertugas mengawasi nilai ujian matematika siswa", "Salah. Masyarakat berperan menciptakan lingkungan sosial yang kondusif bagi karakter."]),
+
+    rot(33, "C3", "Hak & Kewajiban Bidang Ekonomi",
+      "Contoh keseimbangan antara pelaksanaan hak dan kewajiban warga negara dalam bidang ekonomi adalah ....",
+      ["Mendapatkan fasilitas jalan raya dan layanan kesehatan yang baik setelah taat membayar pajak sesuai ketentuan", "Benar. Taat membayar pajak adalah kewajiban, sedangkan menikmati pembangunan infrastruktur dan layanan publik adalah hak."],
+      ["Menggunakan fasilitas umum secara gratis sambil sengaja menghindari kewajiban pajak", "Salah. Menghindari pajak adalah pengingkaran kewajiban."],
+      ["Menuntut upah tinggi dari perusahaan namun sering mangkir dari jam kerja", "Salah. Mangkir kerja berarti tidak menunaikan kewajiban sebagai pekerja."],
+      ["Menimbun bahan pokok saat langka demi keuntungan pribadi sebesar-besarnya", "Salah. Menimbun bahan pokok melanggar hukum dan merugikan masyarakat luas."]),
+
+    rot(34, "C1", "Lembaga Penegak Hukum: Polri",
+      "Lembaga penegak hukum negara yang bertugas memelihara keamanan dan ketertiban masyarakat, menegakkan hukum, serta memberikan perlindungan, pengayoman, dan pelayanan kepada masyarakat adalah ....",
+      ["Kepolisian Negara Republik Indonesia (Polri)", "Benar. Sesuai Pasal 30 ayat (4) UUD 1945 dan UU No. 2 Tahun 2002, tugas tersebut adalah mandat utama Polri."],
+      ["Kejaksaan Agung Republik Indonesia", "Salah. Kejaksaan bertugas di bidang penuntutan perkara di pengadilan."],
+      ["Mahkamah Konstitusi (MK)", "Salah. MK bertugas menguji UU terhadap UUD dan memutus sengketa pemilu/lembaga negara."],
+      ["Komisi Yudisial (KY)", "Salah. Komisi Yudisial bertugas menjaga kehormatan dan perilaku hakim."]),
+
+    rot(35, "C1", "Profesi Advokat",
+      "Profesi yang berstatus sebagai penegak hukum bebas dan mandiri yang bertugas memberi jasa hukum, baik konsultasi maupun pendampingan/bantuan hukum bagi masyarakat dalam proses peradilan, adalah ....",
+      ["Advokat (Pengacara)", "Benar. Sesuai UU No. 18 Tahun 2003, Advokat adalah pemberi jasa dan bantuan hukum di dalam maupun di luar pengadilan."],
+      ["Notaris", "Salah. Notaris adalah pejabat umum pembuat akta otentik."],
+      ["Panitera", "Salah. Panitera adalah pegawai pengadilan yang membantu hakim mencatat jalannya persidangan."],
+      ["Juru sita", "Salah. Juru sita bertugas menyampaikan panggilan resmi dan melaksanakan penyitaan atas perintah pengadilan."]),
+
+    rot(36, "C2", "Hak Menyampaikan Pendapat",
+      "Berdasarkan UU No. 9 Tahun 1998, salah satu hak warga negara ketika menyampaikan pendapat di muka umum secara damai adalah ....",
+      ["Mengeluarkan pikiran secara bebas serta memperoleh perlindungan hukum dari aparat keamanan", "Benar. Warga negara berhak menyampaikan aspirasi secara bebas dan dilindungi keamanannya selama tertib dan sesuai hukum."],
+      ["Memaksa orang lain yang tidak setuju untuk ikut serta dalam aksi", "Salah. Memaksa orang lain melanggar hak kebebasan individu lain."],
+      ["Menutup akses ambulans dan fasilitas darurat rumah sakit", "Salah. Menghalangi layanan darurat membahayakan nyawa dan melanggar hukum."],
+      ["Merusak fasilitas umum sebagai bentuk kekecewaan", "Salah. Perusakan fasilitas umum (vandalisme) adalah tindak pidana."]),
+
+    rot(37, "C1", "Dasar Hukum Berpendapat",
+      'Pasal dalam UUD NRI Tahun 1945 yang secara khusus menjamin bahwa "setiap orang berhak atas kebebasan meyakini kepercayaan, menyatakan pikiran dan sikap, sesuai dengan hati nuraninya" adalah ....',
+      ["Pasal 28E ayat (2)", "Benar. Pasal 28E ayat (2) UUD NRI Tahun 1945 memuat jaminan kebebasan meyakini kepercayaan serta menyatakan pikiran dan sikap."],
+      ["Pasal 27 ayat (1)", "Salah. Pasal 27 ayat (1) mengatur kesamaan kedudukan di hadapan hukum dan pemerintahan."],
+      ["Pasal 30 ayat (1)", "Salah. Pasal 30 ayat (1) mengatur hak dan kewajiban pertahanan dan keamanan negara."],
+      ["Pasal 33 ayat (1)", "Salah. Pasal 33 ayat (1) mengatur perekonomian berdasarkan asas kekeluargaan."]),
+
+    rot(38, "C2", "Bentuk Penyampaian Pendapat",
+      "Kegiatan yang dilakukan oleh seorang atau lebih untuk mengeluarkan pikiran dengan lisan, tulisan, dan sebagainya secara demonstratif di muka umum disebut ....",
+      ["Unjuk rasa (Demonstrasi)", "Benar. Sesuai Pasal 1 angka 3 UU No. 9 Tahun 1998, definisi tersebut adalah pengertian unjuk rasa atau demonstrasi."],
+      ["Rapat tertutup", "Salah. Rapat tertutup tidak dilakukan secara demonstratif di muka umum."],
+      ["Sidang paripurna", "Salah. Sidang paripurna adalah rapat resmi lembaga legislatif."],
+      ["Musyawarah keluarga", "Salah. Musyawarah keluarga bersifat privat di lingkungan rumah tangga."]),
+
+    rot(39, "C3", "Tempat & Waktu Berpendapat",
+      "Menurut ketentuan UU No. 9 Tahun 1998, tempat dan kondisi yang DIPERBOLEHKAN untuk menyampaikan pendapat di muka umum adalah ....",
+      ["Lapangan umum atau depan gedung pemerintahan (bukan Istana Presiden) pada hari kerja dengan pemberitahuan kepada Polri", "Benar. Tempat terbuka umum di luar lokasi terlarang diperbolehkan dengan pemberitahuan tertulis ke Polri."],
+      ["Di dalam lingkungan rumah sakit dan tempat ibadah saat jam pelayanan berlangsung", "Salah. Rumah sakit dan tempat ibadah termasuk lokasi yang dilarang untuk unjuk rasa."],
+      ["Di area instalasi militer dan objek vital nasional tanpa pemberitahuan", "Salah. Instalasi militer dan objek vital nasional dilarang keras untuk unjuk rasa."],
+      ["Di jalan tol pada malam hari dengan memblokir seluruh arus kendaraan", "Salah. Memblokir jalan tol membahayakan keselamatan publik dan melanggar hukum."]),
+
+    rot(40, "C1", "Keterbukaan Informasi Publik",
+      "Kewajiban badan publik/pemerintah untuk menyediakan akses informasi yang transparan, akurat, dan mudah diperoleh masyarakat (sesuai UU No. 14 Tahun 2008) dikenal dengan istilah ....",
+      ["Keterbukaan Informasi Publik", "Benar. Keterbukaan Informasi Publik (KIP) menjamin hak warga negara mengetahui rencana, proses, dan alasan kebijakan publik."],
+      ["Sensor Informasi Negara", "Salah. Sensor justru membatasi/menutup informasi."],
+      ["Rahasia Dagang Swasta", "Salah. Rahasia dagang berlaku di sektor bisnis swasta untuk melindungi inovasi."],
+      ["Monopoli Penyiaran", "Salah. Monopoli penyiaran bertentangan dengan prinsip keterbukaan dan demokrasi."]),
+
+    rot(41, "C2", "Pengertian Pendapat",
+      "Dalam konteks komunikasi dan penyampaian aspirasi, pendapat mencakup gagasan, pikiran, usulan, atau pandangan. Istilah berikut yang BUKAN merupakan makna pendapat dalam konteks tersebut adalah ....",
+      ["Fitnah atau kabar bohong (hoaks) yang sengaja dibuat untuk menjatuhkan pihak lain", "Benar (ini yang BUKAN). Fitnah dan hoaks bukan merupakan pendapat yang dilindungi hukum, melainkan pelanggaran etika dan tindak pidana."],
+      ["Gagasan konstruktif untuk perbaikan kebijakan", "Salah. Gagasan konstruktif adalah bagian dari pendapat."],
+      ["Opini atau sudut pandang berdasarkan pengamatan", "Salah. Opini/pandangan adalah sinonim langsung dari pendapat."],
+      ["Saran dan kritik yang disampaikan secara santun", "Salah. Saran dan kritik adalah wujud penyampaian pendapat."]),
+
+    rot(42, "C4", "Pengabaian Kewajiban di Sekolah",
+      "Jika banyak peserta didik di sebuah sekolah terus-menerus mengabaikan kewajiban (seperti sering terlambat, tidak mengerjakan tugas, dan tidak menjaga kebersihan), mengapa hal ini menjadi masalah serius bagi ekosistem sekolah?",
+      ["Karena pengabaian kewajiban merusak budaya disiplin, mengganggu hak belajar siswa lain, dan menurunkan mutu pendidikan sekolah", "Benar. Pengabaian kewajiban berdampak sistemik: hak siswa lain untuk belajar terganggu dan kualitas pembelajaran menurun."],
+      ["Karena guru menjadi tidak perlu lagi mengajar di dalam kelas", "Salah. Guru tetap wajib mengajar, namun prosesnya menjadi sangat terhambat."],
+      ["Karena sekolah akan langsung ditutup oleh pemerintah dalam satu hari", "Salah. Penutupan sekolah bukan akibat langsung dalam satu hari."],
+      ["Karena siswa yang melanggar aturan otomatis mendapatkan penghargaan", "Salah. Pelanggaran aturan justru mendapatkan pembinaan atau sanksi."]),
+
+    rot(43, "C2", "Tujuan UU No. 9 Tahun 1998",
+      "Berikut ini yang BUKAN merupakan tujuan pengaturan kemerdekaan menyampaikan pendapat di muka umum menurut UU No. 9 Tahun 1998 adalah ....",
+      ["Membatasi hak warga negara agar tidak pernah mengkritik kebijakan pemerintah", "Benar (ini yang BUKAN). UU No. 9 Tahun 1998 justru melindungi dan mengatur agar penyampaian kritik berjalan tertib."],
+      ["Mewujudkan kebebasan yang bertanggung jawab sebagai salah satu pelaksanaan HAM", "Salah. Ini adalah tujuan resmi dalam Pasal 4 UU No. 9 Tahun 1998."],
+      ["Mewujudkan perlindungan hukum yang konsisten dalam menjamin kemerdekaan berpendapat", "Salah. Ini adalah tujuan resmi perlindungan hukum dalam UU tersebut."],
+      ["Mewujudkan iklim yang kondusif bagi berkembangnya partisipasi dan kreativitas warga negara", "Salah. Ini adalah tujuan resmi untuk mendorong partisipasi warga negara."]),
+
+    rot(44, "C3", "Kemerdekaan Berpendapat",
+      "Saat rapat OSIS membahas rencana kegiatan class meeting, Raka tidak setuju dengan usulan panitia karena biayanya terlalu besar. Sikap yang paling tepat dalam menyampaikan gagasan secara jelas, santun, dan bertanggung jawab adalah ....",
+      ["Mengangkat tangan, berbicara saat dipersilakan dengan bahasa sopan, lalu menawarkan alternatif anggaran yang lebih hemat", "Benar. Menyampaikan kritik disertai solusi alternatif dengan tata krama forum adalah wujud berpendapat yang bertanggung jawab."],
+      ["Memotong pembicaraan ketua OSIS sambil berteriak menolak seluruh acara", "Salah. Memotong pembicaraan dan berteriak melanggar etika musyawarah."],
+      ["Meninggalkan ruang rapat tanpa izin lalu menyindir panitia di grup chat", "Salah. Menyindir di belakang tidak menyelesaikan masalah dan merusak kekompakan."],
+      ["Diam saja di rapat tetapi menghasut teman-teman agar tidak ikut acara", "Salah. Menghasut bertentangan dengan sikap jujur dan demokratis."]),
+
+    rot(45, "C2", "Batasan Penyampaian Pendapat",
+      "Berdasarkan ketentuan peraturan perundang-undangan tentang penyampaian pendapat di muka umum, waktu yang TIDAK DIPERBOLEHKAN untuk pelaksanaan unjuk rasa atau demonstrasi adalah ....",
+      ["Pada hari besar nasional (seperti Hari Kemerdekaan 17 Agustus dan hari raya keagamaan nasional)", "Benar. Pasal 9 ayat (2) UU No. 9 Tahun 1998 melarang unjuk rasa pada hari besar nasional demi menjaga kekhidmatan umum."],
+      ["Pada hari Senin sampai Jumat pukul 09.00 hingga 15.00 WIB", "Salah. Hari kerja pada jam tersebut umumnya diperbolehkan sesuai pemberitahuan."],
+      ["Pada hari kerja biasa setelah menyampaikan pemberitahuan 3x24 jam", "Salah. Pemberitahuan 3x24 jam ke Polri adalah prosedur sah yang justru dianjurkan."],
+      ["Pada pagi hari di lapangan terbuka yang jauh dari objek vital", "Salah. Lapangan terbuka pada hari biasa diperbolehkan."]),
+
+    rot(46, "C3", "Media Penyampaian Pendapat",
+      "Contoh penerapan kemerdekaan berpendapat yang positif melalui forum diskusi di lingkungan sekolah adalah ....",
+      ["Mengikuti musyawarah pemilihan program kerja OSIS dan menyampaikan usulan kegiatan literasi sekolah", "Benar. Musyawarah OSIS adalah forum diskusi resmi yang melatih siswa menyampaikan aspirasi secara demokratis."],
+      ["Menulis coretan vandalisme di dinding kelas sebagai bentuk protes", "Salah. Vandalisme merusak fasilitas sekolah dan bukan cara berpendapat yang benar."],
+      ["Menyebarkan rumor tidak benar tentang teman melalui mading sekolah", "Salah. Menyebarkan rumor/fitnah melanggar etika dan merugikan orang lain."],
+      ["Memaksa semua peserta diskusi menyetujui satu pendapat tanpa tanya jawab", "Salah. Pemaksaan pendapat bertentangan dengan hakikat diskusi demokratis."]),
+
+    rot(47, "C3", "Bentuk Penyampaian Pendapat: Pawai",
+      "Tradisi Grebeg Syawal yang menampilkan arak-arakan gunungan hasil bumi bersama masyarakat menyusuri jalan umum dengan tertib merupakan contoh bentuk penyampaian ekspresi/pendapat di muka umum berupa ....",
+      ["Pawai", "Benar. Pawai adalah cara penyampaian pendapat atau ekspresi budaya dengan arak-arakan di jalan umum."],
+      ["Mimbar bebas", "Salah. Mimbar bebas adalah penyampaian pendapat secara bebas dan terbuka tanpa tema tertentu di satu lokasi."],
+      ["Rapat umum", "Salah. Rapat umum adalah pertemuan terbuka yang dilakukan untuk menyampaikan pendapat dengan tema tertentu."],
+      ["Unjuk rasa", "Salah. Unjuk rasa lebih bersifat demonstratif untuk menuntut atau memprotes sesuatu."]),
+
+    rot(48, "C3", "Etika Menyampaikan Pendapat",
+      "Cara yang paling etis dan bertanggung jawab saat menyampaikan kritik atau opini melalui media cetak (surat pembaca) maupun media elektronik adalah ....",
+      ["Menggunakan data faktual, bahasa yang santun, mencantumkan identitas jelas, serta tidak mengandung ujaran kebencian", "Benar. Kritik yang beretika selalu berbasis fakta, santun, dapat dipertanggungjawabkan identitasnya, dan bebas ujaran kebencian."],
+      ["Menggunakan akun anonim palsu agar bebas menghina pihak yang dikritik", "Salah. Akun anonim untuk menghina melanggar etika digital dan UU ITE."],
+      ["Menyalin artikel orang lain lalu mengubah judulnya menjadi provokatif", "Salah. Plagiarisme dan provokasi melanggar hak cipta serta etika jurnalistik."],
+      ["Menyebarkan informasi pribadi pihak lawan agar mendapat tekanan publik", "Salah. Menyebarkan data pribadi (doxxing) adalah pelanggaran privasi dan hukum."]),
+
+    rot(49, "C2", "Bentuk Penyampaian Pendapat: Rapat Umum",
+      "Sebuah perusahaan menyelenggarakan Rapat Umum Pemegang Saham (RUPS) tahunan secara terbuka bagi para pemegang saham untuk membahas laporan keuangan dan kebijakan strategis. Dalam klasifikasi bentuk penyampaian pendapat, kegiatan pertemuan terbuka bertema tertentu semacam ini termasuk ....",
+      ["Rapat umum", "Benar. Rapat umum adalah pertemuan terbuka yang dilakukan untuk menyampaikan pendapat dengan tema tertentu."],
+      ["Pawai", "Salah. Pawai dilakukan dengan cara arak-arakan di jalan umum."],
+      ["Mimbar bebas", "Salah. Mimbar bebas tidak memiliki tema khusus yang terstruktur seperti rapat umum."],
+      ["Orasi jalanan", "Salah. Orasi jalanan dilakukan di ruang terbuka jalanan, bukan rapat terstruktur."]),
+
+    rot(50, "C3", "Etika Berpendapat Era Keterbukaan",
+      "Ketika membaca berita viral tentang kebijakan baru pemerintah di media sosial yang memicu perdebatan, tindakan paling bertanggung jawab sebagai warga negara digital adalah ....",
+      ["Memverifikasi kebenaran berita melalui sumber resmi terlebih dahulu, lalu memberikan tanggapan yang objektif dan santun", "Benar. Prinsip 'saring sebelum sharing' (verifikasi fakta) dan berkomentar santun adalah kunci etika berpendapat digital."],
+      ["Langsung membagikan berita tersebut ke semua grup agar menjadi yang paling cepat tahu", "Salah. Membagikan tanpa verifikasi berisiko ikut menyebarkan hoaks."],
+      ["Menuliskan komentar berisi makian kasar agar terlihat kritis", "Salah. Makian kasar tidak mencerminkan sikap kritis, melainkan pelanggaran etika berkomunikasi."],
+      ["Membuat meme yang memelintir fakta agar mendapat banyak tanda suka", "Salah. Memelintir fakta termasuk disinformasi yang menyesatkan masyarakat."])
+  ];
+
+  var BANKS = {
+    jawa: BANK_JAWA,
+    informatika: BANK_INFORMATIKA,
+    pancasila: BANK_PANCASILA
+  };
+
+  // =========================================================================
+  // STATE & STORAGE (100% SAFE TRY/CATCH)
+  // =========================================================================
+  var STORAGE_KEY = "sas_smpn2_blitar_2026_v2";
+  var LETTERS = ["A", "B", "C", "D"];
+
+  var state = {
+    view: "home",
+    subjectId: null,
+    mode: "latihan",
+    levelFilter: "ALL",
+    shuffleQuestions: false,
+    shuffleOptions: true,
+    useTimer: true,
+    questions: [],
+    idx: 0,
+    answers: {},
+    flagged: {},
+    timerSec: 0,
+    timerId: null,
+    reviewFilter: "ALL"
+  };
+
+  function loadProgress() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveProgress(subjectId, score, total) {
+    try {
+      var data = loadProgress();
+      var prev = data[subjectId] || { best: 0, tries: 0 };
+      data[subjectId] = {
+        best: Math.max(prev.best, score),
+        last: score,
+        tries: prev.tries + 1,
+        total: total,
+        date: new Date().toLocaleDateString("id-ID")
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // Abaikan jika sandbox iframe membatasi localStorage
+    }
+  }
+
+  function clearProgress() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  // Fisher-Yates Shuffle
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestion(rawQ, doShuffleOpts) {
+    var opts = rawQ[4].map(function (o) {
+      return [o[0], o[1], o[2]];
+    });
+    if (doShuffleOpts) {
+      opts = shuffleArr(opts);
+    }
+    var correctIdx = 0;
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i][1] === 1) {
+        correctIdx = i;
+        break;
+      }
+    }
+    return {
+      id: rawQ[0],
+      level: rawQ[1],
+      topic: rawQ[2],
+      text: rawQ[3],
+      options: opts, // [teks, isBenar, penjelasan]
+      correctIdx: correctIdx
+    };
+  }
+
+  // =========================================================================
+  // MODAL & DRAWER HELPERS
+  // =========================================================================
+  function openModal(title, msg, buttons) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-msg").textContent = msg;
+    var act = document.getElementById("modal-actions");
+    act.innerHTML = "";
+    buttons.forEach(function (b) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn " + (b.cls || "btn-outline");
+      btn.textContent = b.label;
+      btn.onclick = function () {
+        closeModal();
+        if (b.onClick) b.onClick();
+      };
+      act.appendChild(btn);
+    });
+    document.getElementById("modal-overlay").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-overlay").classList.remove("open");
+  }
+
+  function openDrawer() {
+    document.getElementById("drawer-content").innerHTML = buildNavGridHtml();
+    document.getElementById("drawer-overlay").classList.add("open");
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawer-overlay").classList.remove("open");
+  }
+
+  // =========================================================================
+  // TIMER
+  // =========================================================================
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function startTimer(mins) {
+    stopTimer();
+    state.timerSec = mins * 60;
+    state.timerId = setInterval(function () {
+      state.timerSec--;
+      var el = document.getElementById("timer-el");
+      if (el) {
+        el.textContent = "⏱ " + fmtTime(Math.max(0, state.timerSec));
+        if (state.timerSec <= 300) el.classList.add("low");
+      }
+      if (state.timerSec <= 0) {
+        stopTimer();
+        finishQuiz(true);
+      }
+    }, 1000);
+  }
+
+  // =========================================================================
+  // HEADER & NAVIGATION
+  // =========================================================================
+  function renderHeader() {
+    var wrap = document.getElementById("header-actions");
+    if (state.view === "home") {
+      wrap.innerHTML = '<button type="button" class="btn btn-outline btn-sm" id="btn-reset-all">Reset Progress</button>';
+      document.getElementById("btn-reset-all").onclick = function () {
+        openModal(
+          "Reset Semua Progress?",
+          "Seluruh skor terbaik dan riwayat latihan untuk ketiga mata pelajaran akan dihapus. Lanjutkan?",
+          [
+            { label: "Batal", cls: "btn-outline" },
+            { label: "Ya, Reset", cls: "btn-danger", onClick: function () { clearProgress(); renderHome(); } }
+          ]
+        );
+      };
+    } else if (state.view === "quiz") {
+      var timerHtml = (state.mode === "simulasi" && state.useTimer)
+        ? '<span id="timer-el" class="timer-badge ' + (state.timerSec <= 300 ? "low" : "") + '">⏱ ' + fmtTime(state.timerSec) + '</span>'
+        : '<span class="badge badge-C2">' + (state.mode === "latihan" ? "Mode Latihan" : "Simulasi SAS") + '</span>';
+      var ansCount = Object.keys(state.answers).length;
+      wrap.innerHTML =
+        timerHtml +
+        '<button type="button" class="btn btn-outline btn-sm mobile-only" id="btn-open-drawer">Nomor (' + ansCount + '/' + state.questions.length + ')</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="btn-exit-quiz">Keluar</button>';
+      var dBtn = document.getElementById("btn-open-drawer");
+      if (dBtn) dBtn.onclick = openDrawer;
+      document.getElementById("btn-exit-quiz").onclick = goHome;
+    } else {
+      wrap.innerHTML = '<button type="button" class="btn btn-primary btn-sm" id="btn-back-home">Beranda</button>';
+      document.getElementById("btn-back-home").onclick = goHome;
+    }
+  }
+
+  function goHome() {
+    if (state.view === "quiz") {
+      openModal(
+        "Keluar dari Sesi Soal?",
+        "Progress pengerjaan sesi yang sedang berjalan belum disimpan. Yakin kembali ke beranda?",
+        [
+          { label: "Lanjut Mengerjakan", cls: "btn-outline" },
+          { label: "Kembali ke Beranda", cls: "btn-primary", onClick: function () { stopTimer(); state.view = "home"; renderHome(); } }
+        ]
+      );
+      return;
+    }
+    stopTimer();
+    state.view = "home";
+    renderHome();
+  }
+
+  // =========================================================================
+  // VIEW 1: BERANDA
+  // =========================================================================
+  function renderHome() {
+    renderHeader();
+    var prog = loadProgress();
+    var cards = ["jawa", "informatika", "pancasila"].map(function (key) {
+      var m = SUBJECTS[key];
+      var bank = BANKS[key];
+      var p = prog[key];
+      var c = { C1: 0, C2: 0, C3: 0, C4: 0 };
+      bank.forEach(function (q) { c[q[1]]++; });
+
+      return (
+        '<div class="subject-card">' +
+          '<div class="subject-bar" style="background:' + m.grad + '"></div>' +
+          '<div class="subject-body">' +
+            '<div class="subject-top">' +
+              '<div class="subject-icon" style="background:' + m.grad + '">' + m.icon + '</div>' +
+              '<span class="badge badge-muted">50 Soal Lengkap</span>' +
+            '</div>' +
+            '<div class="subject-title">' + m.name + '</div>' +
+            '<p class="subject-desc">' + m.desc + '</p>' +
+            '<div class="pills-row">' +
+              '<span class="badge badge-C1">C1: ' + c.C1 + '</span>' +
+              '<span class="badge badge-C2">C2: ' + c.C2 + '</span>' +
+              '<span class="badge badge-C3">C3: ' + c.C3 + '</span>' +
+              '<span class="badge badge-C4">C4: ' + c.C4 + '</span>' +
+            '</div>' +
+            '<div class="progress-box">' +
+              '<div class="progress-row"><span>Skor Terbaik</span><span style="color:' + (p ? m.color : "#94a3b8") + '">' + (p ? p.best + " / 100" : "Belum dicoba") + '</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + (p ? p.best : 0) + '%;background:' + m.grad + '"></div></div>' +
+              (p ? '<div style="font-size:11px;color:#64748b;margin-top:5px;">Percobaan: ' + p.tries + 'x &bull; ' + p.date + '</div>' : '') +
+            '</div>' +
+            '<button type="button" class="btn btn-full" style="background:' + m.color + ';color:#fff;" data-start="' + key + '">Mulai ' + m.name + ' &rarr;</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    document.getElementById("app").innerHTML =
+      '<section class="hero">' +
+        '<span class="hero-pill">✦ Persiapan SAS Ganjil &bull; Kisi-Kisi 2026/2027</span>' +
+        '<h1>Siap Hadapi SAS Ganjil Kelas IX?</h1>' +
+        '<p>Berlatih dengan <strong>150 soal pilihan ganda</strong> (50 soal per mapel), indikator tingkat kesulitan (C1–C4), pengacakan pilihan A–D otomatis, dan <strong>penjelasan rinci untuk keempat opsi</strong>.</p>' +
+      '</section>' +
+      '<section class="card">' +
+        '<strong style="font-size:14px;">Pengaturan Sesi Latihan</strong>' +
+        '<div class="settings-grid">' +
+          '<div>' +
+            '<span class="field-label">Mode Pengerjaan</span>' +
+            '<div class="mode-grid">' +
+              '<button type="button" class="mode-btn ' + (state.mode === "latihan" ? "active" : "") + '" data-mode="latihan"><strong>Mode Latihan</strong><span>Pembahasan langsung</span></button>' +
+              '<button type="button" class="mode-btn ' + (state.mode === "simulasi" ? "active" : "") + '" data-mode="simulasi"><strong>Simulasi SAS</strong><span>Timer &amp; review akhir</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<span class="field-label">Filter Tingkat Kesulitan</span>' +
+            '<select class="select-input" id="sel-level">' +
+              '<option value="ALL"' + (state.levelFilter === "ALL" ? " selected" : "") + '>Semua Tingkat (50 Soal)</option>' +
+              '<option value="C1"' + (state.levelFilter === "C1" ? " selected" : "") + '>Mudah (C1 - Mengingat)</option>' +
+              '<option value="C2"' + (state.levelFilter === "C2" ? " selected" : "") + '>Sedang (C2 - Memahami)</option>' +
+              '<option value="C3"' + (state.levelFilter === "C3" ? " selected" : "") + '>Sulit (C3 - Menerapkan)</option>' +
+              '<option value="C4"' + (state.levelFilter === "C4" ? " selected" : "") + '>HOTS (C4 - Menganalisis)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<span class="field-label">Opsi Pengacakan &amp; Timer</span>' +
+            '<label class="toggle-row highlight"><span>Acak Urutan Pilihan (A–D)</span><input type="checkbox" id="chk-shuf-opt"' + (state.shuffleOptions ? " checked" : "") + ' /></label>' +
+            '<label class="toggle-row"><span>Acak Urutan Soal</span><input type="checkbox" id="chk-shuf-q"' + (state.shuffleQuestions ? " checked" : "") + ' /></label>' +
+            (state.mode === "simulasi" ? '<label class="toggle-row"><span>Aktifkan Timer (60 Menit)</span><input type="checkbox" id="chk-timer"' + (state.useTimer ? " checked" : "") + ' /></label>' : '') +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="subjects-grid">' + cards + '</section>';
+
+    // Bind events
+    document.querySelectorAll("[data-mode]").forEach(function (el) {
+      el.onclick = function () { state.mode = el.getAttribute("data-mode"); renderHome(); };
+    });
+    document.getElementById("sel-level").onchange = function (e) { state.levelFilter = e.target.value; };
+    document.getElementById("chk-shuf-opt").onchange = function (e) { state.shuffleOptions = e.target.checked; };
+    document.getElementById("chk-shuf-q").onchange = function (e) { state.shuffleQuestions = e.target.checked; };
+    var tChk = document.getElementById("chk-timer");
+    if (tChk) tChk.onchange = function (e) { state.useTimer = e.target.checked; };
+
+    document.querySelectorAll("[data-start]").forEach(function (el) {
+      el.onclick = function () { startQuiz(el.getAttribute("data-start")); };
+    });
+  }
+
+  // =========================================================================
+  // START QUIZ
+  // =========================================================================
+  function startQuiz(subjectId) {
+    var raw = BANKS[subjectId].slice();
+    if (state.levelFilter !== "ALL") {
+      raw = raw.filter(function (q) { return q[1] === state.levelFilter; });
+    }
+    if (raw.length === 0) {
+      openModal("Tidak Ada Soal", "Tidak ada soal pada tingkat kesulitan yang dipilih. Pilih filter 'Semua Tingkat'.", [
+        { label: "Oke", cls: "btn-primary" }
+      ]);
+      return;
+    }
+    if (state.shuffleQuestions) {
+      raw = shuffleArr(raw);
+    }
+    state.subjectId = subjectId;
+    state.questions = raw.map(function (q) { return prepareQuestion(q, state.shuffleOptions); });
+    state.idx = 0;
+    state.answers = {};
+    state.flagged = {};
+    state.view = "quiz";
+
+    if (state.mode === "simulasi" && state.useTimer) {
+      var mins = Math.max(10, Math.round((raw.length / 50) * 60));
+      startTimer(mins);
+    } else {
+      stopTimer();
+    }
+
+    renderQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  // =========================================================================
+  // VIEW 2: LAYAR KUIS
+  // =========================================================================
+  function buildNavGridHtml() {
+    var items = state.questions.map(function (q, i) {
+      var ans = state.answers[q.id];
+      var cls = "nav-num";
+      if (ans !== undefined) {
+        if (state.mode === "latihan") cls += (ans === q.correctIdx ? " ans-ok" : " ans-err");
+        else cls += " ans";
+      }
+      if (state.flagged[q.id]) cls += " flag";
+      if (i === state.idx) cls += " current";
+      return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+    }).join("");
+
+    return (
+      '<div class="nav-grid">' + items + '</div>' +
+      '<div class="legend">' +
+        '<div><span style="background:#059669"></span>Benar (Latihan)</div>' +
+        '<div><span style="background:#dc2626"></span>Salah (Latihan)</div>' +
+        '<div><span style="background:#4f46e5"></span>Terjawab</div>' +
+        '<div><span style="background:#fbbf24"></span>Ragu-ragu</div>' +
+      '</div>'
+    );
+  }
+
+  function buildExplanationHtml(q, chosenIdx) {
+    var isCorrect = chosenIdx === q.correctIdx;
+    var items = q.options.map(function (opt, i) {
+      var isOk = i === q.correctIdx;
+      var isChosenWrong = !isOk && i === chosenIdx;
+      var cls = "exp-item" + (isOk ? " is-ok" : (isChosenWrong ? " is-chosen-wrong" : ""));
+      return (
+        '<div class="' + cls + '">' +
+          '<div class="exp-mark">' + (isOk ? "✓" : "✕") + '</div>' +
+          '<div><strong>Pilihan ' + LETTERS[i] + ':</strong> ' + opt[2] + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    return (
+      '<div class="exp-box ' + (isCorrect ? "ok" : "err") + '">' +
+        '<div class="exp-title" style="color:' + (isCorrect ? "#065f46" : "#991b1b") + '">' +
+          (isCorrect ? "✓ Jawaban Tepat!" : "✕ Kurang Tepat — Kunci Jawaban: " + LETTERS[q.correctIdx]) +
+        '</div>' +
+        items +
+      '</div>'
+    );
+  }
+
+  function renderQuiz() {
+    renderHeader();
+    var q = state.questions[state.idx];
+    var m = SUBJECTS[state.subjectId];
+    var lv = LEVELS[q.level];
+    var chosen = state.answers[q.id];
+    var answered = chosen !== undefined;
+    var ansCount = Object.keys(state.answers).length;
+    var pct = Math.round((ansCount / state.questions.length) * 100);
+
+    var optsHtml = q.options.map(function (opt, i) {
+      var cls = "option-btn";
+      if (answered) {
+        if (state.mode === "latihan") {
+          if (i === q.correctIdx) cls += " correct";
+          else if (i === chosen) cls += " wrong";
+        } else if (i === chosen) {
+          cls += " selected";
+        }
+      }
+      var dis = (state.mode === "latihan" && answered) ? " disabled" : "";
+      return (
+        '<button type="button" class="' + cls + '" data-opt="' + i + '"' + dis + '>' +
+          '<span class="option-letter">' + LETTERS[i] + '</span>' +
+          '<span style="padding-top:3px;">' + opt[0] + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    document.getElementById("app").innerHTML =
+      '<div class="quiz-layout">' +
+        '<div>' +
+          '<div class="card" style="padding:14px 18px;margin-bottom:14px;">' +
+            '<div class="progress-row"><span>' + m.name + ' &bull; Soal ' + (state.idx + 1) + ' dari ' + state.questions.length + '</span><span>Terjawab: ' + ansCount + '/' + state.questions.length + ' (' + pct + '%)</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + m.grad + '"></div></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<div class="quiz-meta">' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<span class="badge ' + lv.cls + '">' + lv.label + '</span>' +
+                '<span class="badge badge-muted">' + q.topic + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sm ' + (state.flagged[q.id] ? "btn-primary" : "btn-outline") + '" id="btn-flag">' +
+                (state.flagged[q.id] ? "★ Ditandai Ragu-ragu" : "☆ Tandai Ragu-ragu") +
+              '</button>' +
+            '</div>' +
+            '<div class="question-text">' + q.text + '</div>' +
+            '<div class="options-list">' + optsHtml + '</div>' +
+            (state.mode === "latihan" && answered ? buildExplanationHtml(q, chosen) : '') +
+            '<div class="quiz-footer">' +
+              '<button type="button" class="btn btn-outline" id="btn-prev"' + (state.idx === 0 ? " disabled" : "") + '>&larr; Sebelumnya</button>' +
+              (state.idx < state.questions.length - 1
+                ? '<button type="button" class="btn btn-primary" id="btn-next">Selanjutnya &rarr;</button>'
+                : '<button type="button" class="btn btn-ok" id="btn-finish-main">Selesai &amp; Lihat Analisis ✓</button>') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="card nav-sidebar">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+            '<strong style="font-size:14px;">Navigasi Nomor</strong>' +
+            '<span style="font-size:12px;font-weight:700;color:#64748b;">' + ansCount + '/' + state.questions.length + '</span>' +
+          '</div>' +
+          buildNavGridHtml() +
+          '<button type="button" class="btn btn-primary btn-full" style="margin-top:14px;background:#0f172a;" id="btn-finish-side">Selesai &amp; Lihat Analisis</button>' +
+        '</aside>' +
+      '</div>';
+
+    // Bind quiz events
+    document.querySelectorAll("[data-opt]").forEach(function (el) {
+      el.onclick = function () {
+        var oIdx = parseInt(el.getAttribute("data-opt"), 10);
+        if (state.mode === "latihan" && state.answers[q.id] !== undefined) return;
+        state.answers[q.id] = oIdx;
+        renderQuiz();
+      };
+    });
+    document.getElementById("btn-flag").onclick = function () {
+      if (state.flagged[q.id]) delete state.flagged[q.id];
+      else state.flagged[q.id] = true;
+      renderQuiz();
+    };
+    document.getElementById("btn-prev").onclick = function () {
+      if (state.idx > 0) { state.idx--; renderQuiz(); window.scrollTo(0, 0); }
+    };
+    var nextBtn = document.getElementById("btn-next");
+    if (nextBtn) nextBtn.onclick = function () {
+      if (state.idx < state.questions.length - 1) { state.idx++; renderQuiz(); window.scrollTo(0, 0); }
+    };
+    var finMain = document.getElementById("btn-finish-main");
+    if (finMain) finMain.onclick = confirmFinish;
+    document.getElementById("btn-finish-side").onclick = confirmFinish;
+
+    bindJumpButtons();
+  }
+
+  function bindJumpButtons() {
+    document.querySelectorAll("[data-jump]").forEach(function (el) {
+      el.onclick = function () {
+        state.idx = parseInt(el.getAttribute("data-jump"), 10);
+        closeDrawer();
+        renderQuiz();
+        window.scrollTo(0, 0);
+      };
+    });
+  }
+
+  function confirmFinish() {
+    var left = state.questions.length - Object.keys(state.answers).length;
+    var msg = left > 0
+      ? "Masih ada " + left + " soal yang belum terjawab. Yakin ingin mengakhiri sesi dan melihat analisis hasil?"
+      : "Semua soal sudah terjawab! Siap melihat skor akhir dan pembahasan lengkap?";
+    openModal("Selesaikan Sesi?", msg, [
+      { label: "Periksa Lagi", cls: "btn-outline" },
+      { label: "Lihat Analisis", cls: "btn-ok", onClick: function () { finishQuiz(false); } }
+    ]);
+  }
+
+  function finishQuiz(autoTimeout) {
+    stopTimer();
+    var correct = 0;
+    state.questions.forEach(function (q) {
+      if (state.answers[q.id] === q.correctIdx) correct++;
+    });
+    var score = Math.round((correct / state.questions.length) * 100);
+    saveProgress(state.subjectId, score, state.questions.length);
+    state.view = "result";
+    state.reviewFilter = "ALL";
+    renderResult(autoTimeout);
+    window.scrollTo(0, 0);
+  }
+
+  // =========================================================================
+  // VIEW 3: HASIL & PEMBAHASAN LENGKAP
+  // =========================================================================
+  function renderResult(autoTimeout) {
+    renderHeader();
+    var m = SUBJECTS[state.subjectId];
+    var total = state.questions.length;
+    var correct = 0, wrong = 0, blank = 0;
+    var byLv = { C1: [0, 0], C2: [0, 0], C3: [0, 0], C4: [0, 0] };
+
+    state.questions.forEach(function (q) {
+      byLv[q.level][0]++;
+      var ans = state.answers[q.id];
+      if (ans === undefined) blank++;
+      else if (ans === q.correctIdx) { correct++; byLv[q.level][1]++; }
+      else wrong++;
+    });
+
+    var score = Math.round((correct / total) * 100);
+    var pred = score >= 90 ? "Sangat Memuaskan (A)" : score >= 80 ? "Baik (B)" : score >= 70 ? "Cukup (C)" : "Perlu Latihan Lagi";
+
+    var lvCards = ["C1", "C2", "C3", "C4"].map(function (k) {
+      var st = byLv[k];
+      var pct = st[0] > 0 ? Math.round((st[1] / st[0]) * 100) : 0;
+      return (
+        '<div class="stat-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<span class="badge ' + LEVELS[k].cls + '">' + LEVELS[k].label + '</span>' +
+            '<strong style="font-size:13px;">' + (st[0] > 0 ? pct + "%" : "-") + '</strong>' +
+          '</div>' +
+          '<div class="progress-track" style="margin-bottom:5px;"><div class="progress-fill" style="width:' + pct + '%;background:#4f46e5"></div></div>' +
+          '<div style="font-size:11px;color:#64748b;">' + st[1] + ' benar dari ' + st[0] + ' soal</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    var filtered = state.questions.filter(function (q) {
+      var ans = state.answers[q.id];
+      if (state.reviewFilter === "WRONG") return ans !== q.correctIdx;
+      if (state.reviewFilter === "CORRECT") return ans === q.correctIdx;
+      return true;
+    });
+
+    var revHtml = filtered.map(function (q) {
+      var num = state.questions.indexOf(q) + 1;
+      var ans = state.answers[q.id];
+      var isOk = ans === q.correctIdx;
+      var opts = q.options.map(function (opt, i) {
+        var oOk = i === q.correctIdx;
+        var oWrong = !oOk && i === ans;
+        var cls = "exp-item" + (oOk ? " is-ok" : (oWrong ? " is-chosen-wrong" : ""));
+        return (
+          '<div class="' + cls + '">' +
+            '<div class="exp-mark">' + (oOk ? "✓" : "✕") + '</div>' +
+            '<div>' +
+              '<div style="font-weight:700;margin-bottom:2px;">' + LETTERS[i] + '. ' + opt[0] + '</div>' +
+              '<div style="font-size:12px;opacity:0.9;">' + opt[2] + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      return (
+        '<div class="card" style="margin-bottom:14px;">' +
+          '<div class="quiz-meta">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<span class="badge" style="background:#0f172a;color:#fff;">No. ' + num + '</span>' +
+              '<span class="badge ' + LEVELS[q.level].cls + '">' + LEVELS[q.level].label + '</span>' +
+              '<span class="badge badge-muted">' + q.topic + '</span>' +
+            '</div>' +
+            '<span class="badge ' + (isOk ? "badge-C1" : "badge-muted") + '" style="' + (!isOk ? "background:#fef2f2;color:#991b1b;border-color:#fecaca;" : "") + '">' +
+              (isOk ? "✓ Benar" : (ans === undefined ? "○ Tidak Dijawab" : "✕ Jawabanmu: " + LETTERS[ans])) +
+            '</span>' +
+          '</div>' +
+          '<div class="question-text" style="font-size:15px;margin-bottom:12px;">' + q.text + '</div>' +
+          opts +
+        '</div>'
+      );
+    }).join("");
+
+    document.getElementById("app").innerHTML =
+      (autoTimeout ? '<div class="card" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;margin-bottom:14px;font-weight:700;">⏱ Waktu simulasi habis! Jawabanmu otomatis dikumpulkan.</div>' : '') +
+      '<section class="card">' +
+        '<div class="score-hero">' +
+          '<div>' +
+            '<span class="badge badge-muted" style="margin-bottom:6px;">' + m.name + '</span>' +
+            '<h2 style="font-size:22px;font-weight:800;">Analisis Hasil Latihan</h2>' +
+            '<p style="font-size:13px;color:#64748b;">' + pred + ' &bull; Benar: ' + correct + ' &bull; Salah: ' + wrong + ' &bull; Kosong: ' + blank + '</p>' +
+          '</div>' +
+          '<div class="score-box">' +
+            '<div style="font-size:11px;font-weight:800;color:#4f46e5;text-transform:uppercase;">Skor Akhir</div>' +
+            '<div class="score-num">' + score + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="level-stats">' + lvCards + '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">' +
+          '<button type="button" class="btn btn-primary" id="btn-retry">↻ Ulangi (Acak Ulang)</button>' +
+          '<button type="button" class="btn btn-outline" id="btn-other">Pilih Mapel Lain</button>' +
+        '</div>' +
+      '</section>' +
+      '<div class="review-header">' +
+        '<h3 style="font-size:17px;font-weight:800;">Pembahasan Lengkap (' + filtered.length + ' Soal)</h3>' +
+        '<div class="filter-tabs">' +
+          '<button type="button" class="btn btn-sm ' + (state.reviewFilter === "ALL" ? "btn-primary" : "btn-outline") + '" data-rf="ALL">Semua (' + total + ')</button>' +
+          '<button type="button" class="btn btn-sm ' + (state.reviewFilter === "WRONG" ? "btn-danger" : "btn-outline") + '" data-rf="WRONG">Salah/Kosong (' + (wrong + blank) + ')</button>' +
+          '<button type="button" class="btn btn-sm ' + (state.reviewFilter === "CORRECT" ? "btn-ok" : "btn-outline") + '" data-rf="CORRECT">Benar (' + correct + ')</button>' +
+        '</div>' +
+      '</div>' +
+      (revHtml || '<div class="card" style="text-align:center;color:#64748b;">Tidak ada soal pada filter ini.</div>');
+
+    document.getElementById("btn-retry").onclick = function () { startQuiz(state.subjectId); };
+    document.getElementById("btn-other").onclick = goHome;
+    document.querySelectorAll("[data-rf]").forEach(function (el) {
+      el.onclick = function () { state.reviewFilter = el.getAttribute("data-rf"); renderResult(false); };
+    });
+  }
+
+  // =========================================================================
+  // INITIALIZE SAFELY ON DOMContentLoaded
+  // =========================================================================
+  function init() {
+    document.getElementById("btn-home-brand").onclick = goHome;
+    document.getElementById("btn-close-drawer").onclick = closeDrawer;
+    document.getElementById("drawer-overlay").onclick = function (e) {
+      if (e.target.id === "drawer-overlay") closeDrawer();
+    };
+    document.getElementById("drawer-content").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-jump]");
+      if (btn) {
+        state.idx = parseInt(btn.getAttribute("data-jump"), 10);
+        closeDrawer();
+        renderQuiz();
+        window.scrollTo(0, 0);
+      }
+    });
+    renderHome();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

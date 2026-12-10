@@ -10,7 +10,7 @@ Live di: https://codepall.github.io/
 **Setiap file `.html` di repo ini adalah URL publik yang kemungkinan sudah
 tersebar** (dibagikan ke teman/grup, bookmark, dll), misalnya:
 
-- `exam.html` → `https://codepall.github.io/exam.html`
+- `exam/index.html` → `https://codepall.github.io/exam/`
 - `ngl/index.html` → `https://codepall.github.io/ngl/`
 
 Karena itu:
@@ -31,11 +31,14 @@ Karena itu:
 | `topupml.html` | `/topupml.html` | Halaman top up palsu (parodi) |
 | `drive.html` | `/drive.html` | Online drive tanpa login |
 | `SoPPs.html` | `/SoPPs.html` | Downloader game PPSSPP |
-| `ipa.html`, `ipa2026.html` | `/ipa.html` | Catatan/latihan IPA |
+| `ipa.html` | `/ipa.html` | Catatan/latihan IPA |
 | `dynamic.html` | `/dynamic.html` | Listrik dinamis |
 | `ppkn2026.html`, `ppkn/` | `/ppkn2026.html`, `/ppkn/` | Materi/latihan PPkn |
-| `exam.html` | `/exam.html` | Pusat latihan soal SAS ganjil kelas 9 |
-| `8des2026.html`, `9des2026.html` | `/8des2026.html`, `/9des2026.html` | Latihan soal tanggal tsb. |
+| `exam/index.html` | `/exam/` | Portal latihan soal SAS ganjil kelas 9 |
+| `exam/ipa-kelas-9.html` | `/exam/ipa-kelas-9.html` | Latihan IPA kelas 9 (sebelumnya `ipa2026.html`) |
+| `exam/latihan-8-desember-2026.html` | `/exam/latihan-8-desember-2026.html` | Latihan soal 8 Desember 2026 (sebelumnya `8des2026.html`) |
+| `exam/latihan-9-desember-2026.html` | `/exam/latihan-9-desember-2026.html` | Latihan soal 9 Desember 2026 (sebelumnya `9des2026.html`) |
+| `exam.html`, `ipa2026.html`, `8des2026.html`, `9des2026.html` (root) | URL lama di atas | Files redirect kecil ke lokasi baru di `exam/` — jangan dihapus agar link lama tidak 404 |
 | `ngl/` | `/ngl/` | Spam NGL |
 | `nik/` | `/nik/` | Parser NIK |
 | `osis/`, `osis2/` | `/osis/`, `/osis2/` | Essay & formulir OSIS |
@@ -46,22 +49,11 @@ Karena itu:
 | `termux/dexmode.zip` | `/termux/dexmode.zip` | File unduhan |
 | `limas.pdf`, `Data Siswa SMPN 2 Blitar *.pdf` | `/*.pdf` | File PDF (nama mengandung spasi — URL-nya perlu di-encode `%20`) |
 
-## Folder `7c/` (web kelas, Vite + React)
-
-- `7c/src/`, `7c/public/`, `7c/index.html` — **source code** aplikasi.
-- `7c/dist/` — **hasil build** (`npm run build`). Isinya otomatis
-  menyalin semua aset dari `public/`, jadi duplikasi file antara
-  `dist/` dan `public/` itu normal. Jangan edit file di `dist/` secara
-  manual — edit source-nya lalu build ulang.
-- Konfigurasi Firebase ada di `7c/src/firebase.js`. File itu memang
-  ter-commit (config Firebase web bukan secret), tapi tetap jangan
-  taruh kunci rahasia apa pun di repo publik ini.
-
 ## Menambah halaman baru
 
 1. Buat file `.html` baru (di root untuk halaman tunggal, atau folder
    baru berisi `index.html` untuk halaman multi-file).
-2. Pakai link **relatif** antarhalaman (mis. `href="exam.html"`,
+2. Pakai link **relatif** antarhalaman (mis. `href="exam/"`,
    `src="me.jpg"`) supaya halaman tetap jalan saat di-preview lokal.
 3. Tambahkan entri di tabel daftar halaman di README ini.
 4. Commit & push ke `main` — GitHub Pages akan deploy otomatis.
