@@ -38,7 +38,6 @@ Karena itu:
 | `exam/ipa-kelas-9.html` | `/exam/ipa-kelas-9.html` | Latihan IPA kelas 9 (sebelumnya `ipa2026.html`) |
 | `exam/latihan-8-desember-2026.html` | `/exam/latihan-8-desember-2026.html` | Latihan soal 8 Desember 2026 (sebelumnya `8des2026.html`) |
 | `exam/latihan-9-desember-2026.html` | `/exam/latihan-9-desember-2026.html` | Latihan soal 9 Desember 2026 (sebelumnya `9des2026.html`) |
-| `exam.html`, `ipa2026.html`, `8des2026.html`, `9des2026.html` (root) | URL lama di atas | Files redirect kecil ke lokasi baru di `exam/` — jangan dihapus agar link lama tidak 404 |
 | `ngl/` | `/ngl/` | Spam NGL |
 | `nik/` | `/nik/` | Parser NIK |
 | `osis/`, `osis2/` | `/osis/`, `/osis2/` | Essay & formulir OSIS |
