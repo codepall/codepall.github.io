@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Latihan &amp; Simulasi Ujian PJOK — 100 Soal (C1–C5)</title>
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem("pjok100_theme");
+    if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}
+    else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}
+    else{document.documentElement.setAttribute("data-theme","light");}
+  }catch(e){document.documentElement.setAttribute("data-theme","light");}
+})();
+</script>
+<style>
+  :root,:root[data-theme="light"]{
+    color-scheme:light;
+    --bg-grad:linear-gradient(135deg,#edf2fb 0%,#e2eafc 50%,#f3f6fd 100%);
+    --orb-1:rgba(37,99,235,0.20);--orb-2:rgba(14,165,233,0.17);--orb-3:rgba(99,102,241,0.15);
+    --glass-bg:rgba(255,255,255,0.68);--glass-strong:rgba(255,255,255,0.86);--glass-soft:rgba(255,255,255,0.50);
+    --glass-border:rgba(255,255,255,0.88);--glass-line:rgba(15,23,42,0.12);
+    --glass-shadow:0 18px 42px rgba(30,58,138,0.09),0 2px 10px rgba(15,23,42,0.04),inset 0 1px 0 rgba(255,255,255,0.92);
+    --text-main:#0f172a;--text-muted:#475569;--text-soft:#64748b;
+    --accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:rgba(29,78,216,0.11);--accent-border:rgba(29,78,216,0.38);
+    --ok:#047857;--ok-bg:rgba(16,185,129,0.14);--ok-border:rgba(4,120,87,0.44);
+    --err:#b91c1c;--err-bg:rgba(239,68,68,0.13);--err-border:rgba(185,28,28,0.42);
+    --warn:#b45309;--warn-bg:rgba(245,158,11,0.16);--warn-border:rgba(180,83,9,0.44);
+    --svg-bg:rgba(255,255,255,0.74);--svg-stroke:#1e293b;--svg-text:#0f172a;--svg-muted:#475569;
+    --svg-grid:rgba(15,23,42,0.14);--svg-accent:#1d4ed8;--svg-a2:#059669;--svg-a3:#d97706;--svg-a4:#7c3aed;--svg-fill:rgba(29,78,216,0.14);
+    --r-xl:22px;--r-lg:16px;--r-md:12px;--r-sm:9px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg-grad:linear-gradient(135deg,#070b14 0%,#0d1629 52%,#111827 100%);
+    --orb-1:rgba(59,130,246,0.22);--orb-2:rgba(99,102,241,0.19);--orb-3:rgba(14,165,233,0.16);
+    --glass-bg:rgba(15,23,42,0.64);--glass-strong:rgba(23,35,60,0.86);--glass-soft:rgba(15,23,42,0.48);
+    --glass-border:rgba(255,255,255,0.14);--glass-line:rgba(255,255,255,0.11);
+    --glass-shadow:0 22px 52px rgba(0,0,0,0.52),0 2px 12px rgba(0,0,0,0.32),inset 0 1px 0 rgba(255,255,255,0.14);
+    --text-main:#f1f5f9;--text-muted:#cbd5e1;--text-soft:#94a3b8;
+    --accent:#60a5fa;--accent-hover:#3b82f6;--accent-soft:rgba(96,165,250,0.16);--accent-border:rgba(96,165,250,0.46);
+    --ok:#34d399;--ok-bg:rgba(16,185,129,0.18);--ok-border:rgba(52,211,153,0.48);
+    --err:#f87171;--err-bg:rgba(239,68,68,0.18);--err-border:rgba(248,113,113,0.48);
+    --warn:#fbbf24;--warn-bg:rgba(245,158,11,0.20);--warn-border:rgba(251,191,36,0.50);
+    --svg-bg:rgba(15,23,42,0.72);--svg-stroke:#e2e8f0;--svg-text:#f1f5f9;--svg-muted:#94a3b8;
+    --svg-grid:rgba(255,255,255,0.14);--svg-accent:#60a5fa;--svg-a2:#34d399;--svg-a3:#fbbf24;--svg-a4:#a78bfa;--svg-fill:rgba(96,165,250,0.20);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    background:var(--bg-grad);background-attachment:fixed;color:var(--text-main);
+    min-height:100vh;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .25s ease,color .2s ease;
+  }
+  .bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .orb{position:absolute;border-radius:50%;filter:blur(78px);opacity:.92;pointer-events:none;animation:floatOrb 24s ease-in-out infinite alternate;}
+  .orb-1{width:44vw;height:44vw;max-width:540px;max-height:540px;background:var(--orb-1);top:-12%;left:-8%;}
+  .orb-2{width:38vw;height:38vw;max-width:460px;max-height:460px;background:var(--orb-2);bottom:-14%;right:-6%;animation-delay:-8s;}
+  .orb-3{width:30vw;height:30vw;max-width:360px;max-height:360px;background:var(--orb-3);top:38%;left:52%;animation-delay:-16s;}
+  @keyframes floatOrb{0%{transform:translate3d(0,0,0) scale(1);}100%{transform:translate3d(20px,-18px,0) scale(1.06);}}
+  .app-shell{position:relative;z-index:2;width:100%;min-height:100vh;}
+  .hidden{display:none!important;}
+  .glass{
+    background:var(--glass-bg);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+    border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:var(--r-xl);
+  }
+  .glass-soft{
+    background:var(--glass-soft);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid var(--glass-line);border-radius:var(--r-md);
+  }
+  button,select{font-family:inherit;color:inherit;cursor:pointer;}
+  .theme-btn{
+    padding:6px 12px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass-strong);
+    font-size:.80rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+    transition:border-color .15s,transform .12s;
+  }
+  .theme-btn:hover{border-color:var(--accent-border);}
+  .theme-btn:active{transform:scale(.97);}
+  .theme-btn svg{width:15px;height:15px;flex-shrink:0;}
+  .theme-btn.icon-only{padding:5px 8px;}
+
+  /* LOBBY */
+  #lobbyView{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:22px 14px;}
+  .lobby-card{width:100%;max-width:860px;padding:28px 26px;}
+  .lobby-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .lobby-badge{
+    font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);padding:4px 12px;border-radius:999px;
+  }
+  .lobby-title{font-size:clamp(1.45rem,3vw,1.90rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px;}
+  .lobby-desc{font-size:.91rem;color:var(--text-muted);line-height:1.62;margin-bottom:14px;}
+  .comp-strip{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;
+  }
+  .comp-box{padding:10px 12px;text-align:center;}
+  .comp-val{font-size:1.05rem;font-weight:800;color:var(--accent);}
+  .comp-lbl{font-size:.75rem;color:var(--text-soft);font-weight:600;}
+  .sec-label{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);margin:16px 0 9px;}
+  .filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .choice-card{
+    text-align:left;padding:13px 15px;border-radius:var(--r-lg);border:1.5px solid var(--glass-line);
+    background:var(--glass-soft);transition:border-color .15s,background .15s;
+  }
+  .choice-card:hover{border-color:var(--accent-border);background:var(--glass-strong);}
+  .choice-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-border);}
+  .choice-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.94rem;font-weight:800;margin-bottom:4px;}
+  .choice-pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-line);color:var(--accent);white-space:nowrap;}
+  .choice-sub{font-size:.82rem;color:var(--text-muted);line-height:1.45;}
+  .settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .setting-item{padding:11px 13px;border-radius:var(--r-md);border:1px solid var(--glass-line);background:var(--glass-soft);display:flex;flex-direction:column;gap:7px;}
+  .setting-lbl{font-size:.78rem;font-weight:700;color:var(--text-muted);}
+  .sel-input{
+    width:100%;padding:9px 11px;border-radius:var(--r-sm);border:1px solid var(--glass-line);
+    background:var(--glass-strong);font-size:.85rem;font-weight:600;outline:none;
+  }
+  .sel-input:focus{border-color:var(--accent);}
+  .toggle-btn{
+    width:100%;padding:8px 11px;border-radius:var(--r-sm);border:1px solid var(--glass-line);
+    background:var(--glass-strong);display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:700;
+  }
+  .toggle-btn.on{border-color:var(--ok-border);background:var(--ok-bg);color:var(--ok);}
+  .toggle-dot{width:9px;height:9px;border-radius:50%;background:var(--text-soft);flex-shrink:0;}
+  .toggle-btn.on .toggle-dot{background:var(--ok);}
+  .lobby-actions{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:9px;}
+  .btn-start{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 28px;
+    border-radius:var(--r-md);border:none;background:var(--accent);color:#fff;font-size:.97rem;font-weight:800;
+    box-shadow:0 10px 24px rgba(29,78,216,.28);transition:background .15s,transform .14s;
+  }
+  .btn-start:hover{background:var(--accent-hover);transform:translateY(-1px);}
+  .btn-start .arrow-icon{width:18px;height:18px;flex-shrink:0;transition:transform .18s ease;}
+  .btn-start:hover .arrow-icon{transform:translateX(4px);}
+  .lobby-note{font-size:.82rem;color:var(--text-muted);font-weight:600;text-align:center;}
+
+  /* EXAM VIEW */
+  #examView{max-width:1210px;margin:0 auto;padding:10px 14px 40px;}
+  .exam-header{
+    position:sticky;top:8px;z-index:30;min-height:44px;padding:6px 12px;margin-bottom:16px;
+    border-radius:var(--r-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;
+  }
+  .hdr-left,.hdr-right{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+  .hdr-subj{font-size:.88rem;font-weight:800;white-space:nowrap;}
+  .hdr-mode{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);white-space:nowrap;}
+  .hdr-pill{font-size:.77rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-line);white-space:nowrap;}
+  .hdr-timer{color:var(--accent);border-color:var(--accent-border);font-variant-numeric:tabular-nums;}
+  .hdr-timer.urgent{background:var(--err-bg);color:var(--err);border-color:var(--err-border);}
+  .hdr-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass-strong);font-size:.77rem;font-weight:700;white-space:nowrap;}
+  .hdr-btn:hover{border-color:var(--accent-border);}
+  .hdr-exp.on,.hdr-finish{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok);}
+
+  .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px;align-items:start;}
+  .q-card{padding:24px 24px 22px;}
+  .q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;}
+  .badge{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);}
+  .badge-muted{background:var(--glass-strong);color:var(--text-muted);border-color:var(--glass-line);}
+  .badge-status.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border);}
+  .badge-status.err{background:var(--err-bg);color:var(--err);border-color:var(--err-border);}
+  .badge-status.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border);}
+  .svg-box{
+    margin-bottom:16px;padding:12px;border-radius:var(--r-md);background:var(--svg-bg);border:1px solid var(--glass-line);
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+  }
+  .svg-box svg{width:100%;max-width:540px;height:auto;display:block;}
+  .svg-cap{font-size:.78rem;color:var(--text-soft);font-weight:600;text-align:center;}
+  .q-text{font-size:1.02rem;font-weight:600;line-height:1.64;margin-bottom:18px;}
+  .opt-list{display:flex;flex-direction:column;gap:10px;}
+  .opt-btn{
+    width:100%;text-align:left;padding:13px 15px;border-radius:var(--r-md);border:1.5px solid var(--glass-line);
+    background:var(--glass-soft);transition:border-color .15s,background .15s;
+  }
+  .opt-btn:hover{border-color:var(--accent-border);background:var(--glass-strong);}
+  .opt-btn.selected{border-color:var(--accent);background:var(--accent-soft);}
+  .opt-btn.correct{border-color:var(--ok);background:var(--ok-bg);}
+  .opt-btn.wrong{border-color:var(--err);background:var(--err-bg);}
+  .opt-top{display:flex;align-items:flex-start;gap:11px;}
+  .opt-key{
+    width:28px;height:28px;border-radius:8px;background:var(--glass-strong);border:1px solid var(--glass-line);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.83rem;font-weight:800;flex-shrink:0;
+  }
+  .opt-btn.selected .opt-key{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .opt-btn.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok);}
+  .opt-btn.wrong .opt-key{background:var(--err);color:#fff;border-color:var(--err);}
+  .opt-text{font-size:.93rem;line-height:1.54;padding-top:2px;}
+  .opt-exp{margin-top:9px;padding-top:8px;border-top:1px dashed var(--glass-line);font-size:.84rem;line-height:1.52;color:var(--text-muted);}
+  .opt-exp-tag{font-weight:800;margin-right:5px;}
+  .opt-btn.correct .opt-exp-tag{color:var(--ok);}
+  .opt-btn.wrong .opt-exp-tag{color:var(--err);}
+
+  .q-footer{
+    margin-top:20px;padding-top:16px;border-top:1px solid var(--glass-line);
+    display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;
+  }
+  .q-footer .btn-prev{justify-self:start;}
+  .q-footer .btn-flag{justify-self:center;}
+  .q-footer .btn-next{justify-self:end;}
+  .btn-nav,.btn-primary,.btn-flag,.btn-finish{padding:10px 15px;border-radius:var(--r-sm);font-size:.86rem;font-weight:700;white-space:nowrap;}
+  .btn-nav{border:1px solid var(--glass-line);background:var(--glass-strong);}
+  .btn-nav:disabled{opacity:.42;cursor:not-allowed;}
+  .btn-primary{border:none;background:var(--accent);color:#fff;}
+  .btn-primary:hover{filter:brightness(1.06);}
+  .btn-flag{border:1px solid var(--glass-line);background:var(--glass-strong);color:var(--text-muted);}
+  .btn-flag.active{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn);}
+  .btn-finish{border:1px solid var(--ok-border);background:var(--ok-bg);color:var(--ok);}
+
+  .nav-panel{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;padding:16px;}
+  .nav-title{font-size:.88rem;font-weight:800;margin-bottom:5px;}
+  .nav-stats{font-size:.76rem;color:var(--text-soft);font-weight:600;margin-bottom:11px;}
+  .num-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+  .num-btn{
+    aspect-ratio:1/1;min-height:36px;border-radius:8px;border:1px solid var(--glass-line);background:var(--glass-soft);
+    font-size:.80rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .num-btn:hover{border-color:var(--accent-border);}
+  .num-btn.current{border:2px solid var(--accent);color:var(--accent);background:var(--accent-soft);}
+  .num-btn.answered{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .num-btn.is-ok{background:var(--ok);color:#fff;border-color:var(--ok);}
+  .num-btn.is-err{background:var(--err);color:#fff;border-color:var(--err);}
+  .num-btn.flagged{box-shadow:inset 0 0 0 2px var(--warn);}
+  .nav-legend{margin-top:12px;padding-top:10px;border-top:1px solid var(--glass-line);display:flex;flex-wrap:wrap;gap:7px 11px;font-size:.72rem;color:var(--text-soft);}
+  .leg-item{display:inline-flex;align-items:center;gap:5px;}
+  .leg-dot{width:9px;height:9px;border-radius:3px;background:var(--glass-strong);border:1px solid var(--glass-line);}
+  .leg-dot.cur{background:var(--accent-soft);border-color:var(--accent);}
+  .leg-dot.ans{background:var(--accent);border-color:var(--accent);}
+  .leg-dot.ok{background:var(--ok);border-color:var(--ok);}
+  .leg-dot.err{background:var(--err);border-color:var(--err);}
+  .leg-dot.flg{background:var(--warn-bg);border-color:var(--warn);}
+
+  /* RESULT VIEW */
+  #resultView{max-width:860px;margin:0 auto;padding:24px 14px 48px;}
+  .res-card{padding:26px 24px;}
+  .res-top-bar{display:flex;justify-content:flex-end;margin-bottom:6px;}
+  .res-top{text-align:center;margin-bottom:22px;}
+  .res-ring{width:124px;height:124px;border-radius:50%;margin:0 auto 12px;background:var(--accent-soft);border:4px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .res-score{font-size:2.2rem;font-weight:900;color:var(--accent);line-height:1;}
+  .res-score-lbl{font-size:.72rem;font-weight:700;color:var(--text-soft);margin-top:4px;}
+  .res-predicate{display:inline-block;font-size:.80rem;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-border);margin-bottom:8px;}
+  .res-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px;}
+  .stat-box{padding:12px 8px;text-align:center;}
+  .stat-val{font-size:1.28rem;font-weight:800;}
+  .stat-val.ok{color:var(--ok);}
+  .stat-val.err{color:var(--err);}
+  .stat-lbl{font-size:.75rem;color:var(--text-soft);font-weight:600;margin-top:2px;}
+  .bd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+  .bd-card{padding:15px;}
+  .bd-title{font-size:.86rem;font-weight:800;margin-bottom:11px;}
+  .bd-row{margin-bottom:9px;}
+  .bd-row:last-child{margin-bottom:0;}
+  .bd-meta{display:flex;justify-content:space-between;font-size:.80rem;font-weight:600;margin-bottom:4px;}
+  .bar-track{height:8px;border-radius:999px;background:var(--glass-line);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:999px;background:var(--accent);}
+  .res-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+
+  /* MODAL */
+  .modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(7,11,20,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .modal-card{width:100%;max-width:410px;padding:22px;background:var(--glass-strong);}
+  .modal-title{font-size:1.05rem;font-weight:800;margin-bottom:8px;}
+  .modal-msg{font-size:.90rem;color:var(--text-muted);margin-bottom:18px;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;}
+
+  @media (max-width:1024px){
+    .exam-layout{grid-template-columns:minmax(0,1fr);gap:16px;}
+    .nav-panel{position:static;max-height:none;overflow-y:visible;}
+    .num-grid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;}
+    .num-btn{aspect-ratio:auto;height:38px;}
+  }
+  @media (max-width:640px){
+    .lobby-card{padding:20px 15px;}
+    .comp-strip,.filter-grid,.choice-grid,.settings-grid,.bd-grid{grid-template-columns:1fr;}
+    .res-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .q-card{padding:18px 14px;}
+    .exam-header{padding:6px 9px;gap:5px;}
+    .hdr-mode{display:none;}
+    .hdr-btn,.hdr-pill{padding:4px 8px;font-size:12px;}
+    .hdr-subj{font-size:13px;}
+  }
+  @media (max-width:520px){
+    .q-footer{grid-template-columns:1fr 1fr;gap:8px;}
+    .q-footer .btn-flag{grid-column:1/-1;grid-row:1;width:100%;justify-self:stretch;}
+    .q-footer .btn-prev{grid-column:1;grid-row:2;width:100%;justify-self:stretch;}
+    .q-footer .btn-next{grid-column:2;grid-row:2;width:100%;justify-self:stretch;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== LOBBY ==================== -->
+    <section id="lobbyView">
+      <div class="glass lobby-card">
+        <div class="lobby-top">
+          <span class="lobby-badge">Bank Soal PJOK &bull; 100 Butir (C1–C5)</span>
+          <button type="button" class="theme-btn" id="lobbyThemeBtn" aria-label="Ganti Mode Gelap atau Terang"></button>
+        </div>
+
+        <h1 class="lobby-title">Latihan &amp; Simulasi Ujian PJOK</h1>
+        <p class="lobby-desc">
+          Bank soal komprehensif 100 butir khusus Pendidikan Jasmani, Olahraga, dan Kesehatan yang disusun berjenjang dari level <strong>C1 hingga C5</strong> dengan tingkat pengecoh tinggi dan setara. Setiap opsi jawaban dilengkapi analisis teknis untuk menguji ketelitian regulasi, biomekanika, fisiologi, dan strategi.
+        </p>
+
+        <div class="comp-strip">
+          <div class="glass-soft comp-box"><div class="comp-val">100 Soal</div><div class="comp-lbl">Total Bank Soal Unik</div></div>
+          <div class="glass-soft comp-box"><div class="comp-val">5 Topik &times; 20</div><div class="comp-lbl">Atletik, Kebugaran, Voli, Senam, Basket</div></div>
+          <div class="glass-soft comp-box"><div class="comp-val">C1–C5 &times; 20</div><div class="comp-lbl">Distribusi Merata Tiap Level</div></div>
+        </div>
+
+        <div class="sec-label">1. Filter Topik &amp; Level Kognitif</div>
+        <div class="filter-grid">
+          <div class="setting-item">
+            <div class="setting-lbl">Topik Materi PJOK</div>
+            <select class="sel-input" id="topicFilter" aria-label="Filter Topik">
+              <option value="all">Semua Topik (100 Soal)</option>
+              <option value="Atletik">Atletik (20 Soal)</option>
+              <option value="Kebugaran Jasmani">Kebugaran Jasmani (20 Soal)</option>
+              <option value="Bola Voli">Bola Voli (20 Soal)</option>
+              <option value="Senam Lantai">Senam Lantai (20 Soal)</option>
+              <option value="Bola Basket">Bola Basket (20 Soal)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Level Kognitif (Taksonomi Bloom)</div>
+            <select class="sel-input" id="levelFilter" aria-label="Filter Level Kognitif">
+              <option value="all">Semua Level C1–C5 (100 Soal)</option>
+              <option value="C1">C1 — Mengingat (20 Soal)</option>
+              <option value="C2">C2 — Memahami (20 Soal)</option>
+              <option value="C3">C3 — Menerapkan (20 Soal)</option>
+              <option value="C4">C4 — Menganalisis (20 Soal)</option>
+              <option value="C5">C5 — Mengevaluasi (20 Soal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-label">2. Mode Pengerjaan</div>
+        <div class="choice-grid" id="modeChoices">
+          <button type="button" class="choice-card active" data-mode="practice">
+            <div class="choice-head"><span>Mode Latihan</span><span class="choice-pill">Tanpa Timer</span></div>
+            <div class="choice-sub">Mengerjakan secara fleksibel untuk mendalami konsep biomekanika, regulasi, dan pembahasan tiap opsi.</div>
+          </button>
+          <button type="button" class="choice-card" data-mode="exam">
+            <div class="choice-head"><span>Mode Simulasi Ujian</span><span class="choice-pill">Timer 60 Menit</span></div>
+            <div class="choice-sub">Hitung mundur otomatis 60 menit dengan pengumpulan otomatis saat waktu habis (pembahasan tetap bisa diatur).</div>
+          </button>
+        </div>
+
+        <div class="sec-label">3. Pengaturan Sesi</div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-lbl">Pembahasan Langsung</div>
+            <button type="button" class="toggle-btn on" id="lobbyExpToggle">
+              <span id="lobbyExpText">ON (Aktif)</span><span class="toggle-dot"></span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Acak Urutan Soal</div>
+            <button type="button" class="toggle-btn on" id="lobbyShuffleQToggle">
+              <span id="lobbyShuffleQText">ON (Diacak)</span><span class="toggle-dot"></span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-lbl">Acak Pilihan Ganda</div>
+            <button type="button" class="toggle-btn on" id="lobbyShuffleOptToggle">
+              <span id="lobbyShuffleOptText">ON (Fisher-Yates)</span><span class="toggle-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <button type="button" class="btn-start" id="startBtn">
+            <span>Mulai Mengerjakan</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <div class="lobby-note" id="lobbyNote">Memuat 100 soal PJOK sesuai filter aktif.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM VIEW ==================== -->
+    <section id="examView" class="hidden">
+      <header class="glass exam-header" id="examHeader">
+        <div class="hdr-left">
+          <button type="button" class="hdr-btn" id="backLobbyBtn">&larr; Menu</button>
+          <span class="hdr-subj">PJOK</span>
+          <span class="hdr-mode" id="hdrMode">Latihan</span>
+        </div>
+        <div class="hdr-right">
+          <span class="hdr-pill" id="hdrProgress">0/100</span>
+          <span class="hdr-pill hdr-timer hidden" id="timerPill">60:00</span>
+          <button type="button" class="hdr-btn hdr-exp on" id="hdrExpToggle">Pembahasan: ON</button>
+          <button type="button" class="theme-btn icon-only" id="hdrThemeBtn" aria-label="Ganti Mode Gelap atau Terang"></button>
+          <button type="button" class="hdr-btn hdr-finish" id="hdrFinishBtn">Selesai</button>
+        </div>
+      </header>
+
+      <div class="exam-layout">
+        <main class="glass q-card" id="questionCard">
+          <div class="q-meta">
+            <span class="badge" id="qNumBadge">Soal 1 / 100</span>
+            <span class="badge badge-muted" id="qTopicBadge">Atletik</span>
+            <span class="badge badge-muted" id="qLevelBadge">Level C1</span>
+            <span class="badge badge-status hidden" id="qStatusBadge"></span>
+          </div>
+          <div class="svg-box hidden" id="qSvgBox"></div>
+          <div class="q-text" id="qText"></div>
+          <div class="opt-list" id="optList"></div>
+          <div class="q-footer">
+            <button type="button" class="btn-nav btn-prev" id="prevBtn">&larr; Sebelumnya</button>
+            <button type="button" class="btn-flag" id="flagBtn">Ragu-ragu</button>
+            <button type="button" class="btn-primary btn-next" id="nextBtn">Selanjutnya &rarr;</button>
+          </div>
+        </main>
+
+        <aside class="glass nav-panel" id="navPanel" aria-label="Daftar Nomor Soal">
+          <div class="nav-title">Daftar Nomor Soal</div>
+          <div class="nav-stats" id="navStats">0 terjawab &bull; 0 ragu &bull; 100 belum</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="nav-legend">
+            <span class="leg-item"><span class="leg-dot cur"></span>Aktif</span>
+            <span class="leg-item"><span class="leg-dot ans"></span>Terjawab</span>
+            <span class="leg-item"><span class="leg-dot ok"></span>Benar</span>
+            <span class="leg-item"><span class="leg-dot err"></span>Salah</span>
+            <span class="leg-item"><span class="leg-dot flg"></span>Ragu</span>
+            <span class="leg-item"><span class="leg-dot"></span>Belum</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="glass res-card">
+        <div class="res-top-bar">
+          <button type="button" class="theme-btn" id="resThemeBtn" aria-label="Ganti Mode Gelap atau Terang"></button>
+        </div>
+        <div class="res-top">
+          <div class="res-ring">
+            <div class="res-score" id="resScore">0</div>
+            <div class="res-score-lbl">SKOR AKHIR</div>
+          </div>
+          <div class="res-predicate" id="resPredicate">Sangat Baik</div>
+          <h2 style="font-size:1.42rem;font-weight:800;margin-bottom:6px;">Hasil Evaluasi PJOK</h2>
+          <p style="font-size:.90rem;color:var(--text-muted);" id="resSummary"></p>
+        </div>
+        <div class="res-stats">
+          <div class="glass-soft stat-box"><div class="stat-val ok" id="resCorrect">0</div><div class="stat-lbl">Benar</div></div>
+          <div class="glass-soft stat-box"><div class="stat-val err" id="resWrong">0</div><div class="stat-lbl">Salah</div></div>
+          <div class="glass-soft stat-box"><div class="stat-val" id="resBlank">0</div><div class="stat-lbl">Kosong</div></div>
+          <div class="glass-soft stat-box"><div class="stat-val" id="resTime">00:00</div><div class="stat-lbl">Durasi</div></div>
+        </div>
+        <div class="bd-grid">
+          <div class="glass-soft bd-card"><div class="bd-title">Performa per Topik PJOK</div><div id="bdTopic"></div></div>
+          <div class="glass-soft bd-card"><div class="bd-title">Performa per Level Kognitif (C1–C5)</div><div id="bdLevel"></div></div>
+        </div>
+        <div class="res-actions">
+          <button type="button" class="btn-primary" id="reviewBtn">Lihat Pembahasan</button>
+          <button type="button" class="btn-finish" id="retryBtn">Ulangi Sesi</button>
+          <button type="button" class="btn-nav" id="resLobbyBtn">Kembali ke Menu Awal</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="glass modal-card">
+      <div class="modal-title" id="modalTitle">Konfirmasi</div>
+      <div class="modal-msg" id="modalMsg">Apakah Anda yakin?</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-nav" id="modalCancelBtn">Batal</button>
+        <button type="button" class="btn-primary" id="modalOkBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function formatText(s){
+    if(s===null||s===undefined)return "";
+    return String(s).replace(/\*\*([\s\S]*?)\*\*/g,"<strong>$1</strong>").replace(/\*/g,"");
+  }
+  function shuffleFY(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=a[i];a[i]=a[j];a[j]=t;
+    }
+    return a;
+  }
+  function fmtTime(sec){
+    var s=Math.max(0,Math.floor(sec)),m=Math.floor(s/60),r=s%60;
+    return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;
+  }
+
+  /* THEME */
+  var ICON_MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  var ICON_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+  function getTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+  function syncThemeUI(){
+    var d=getTheme()==="dark";
+    var full=d?ICON_SUN+"<span>Mode Terang</span>":ICON_MOON+"<span>Mode Gelap</span>";
+    var ico=d?ICON_SUN:ICON_MOON;
+    if($("lobbyThemeBtn"))$("lobbyThemeBtn").innerHTML=full;
+    if($("resThemeBtn"))$("resThemeBtn").innerHTML=full;
+    if($("hdrThemeBtn"))$("hdrThemeBtn").innerHTML=ico;
+  }
+  function toggleTheme(){
+    var n=getTheme()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",n);
+    try{localStorage.setItem("pjok100_theme",n);}catch(e){}
+    syncThemeUI();
+  }
+
+  /* 18 THEME-ADAPTIVE INLINE SVG ILLUSTRATIONS */
+  var SVGS={
+    start_jongkok:{cap:"Start jongkok pada aba-aba Siap: sudut lutut depan ~90°, lutut belakang ~120°, bahu sedikit di depan garis start",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="125" x2="500" y2="125" stroke="var(--svg-stroke)" stroke-width="2"/><line x1="295" y1="30" x2="295" y2="132" stroke="var(--svg-a3)" stroke-width="2" stroke-dasharray="4,3"/><g fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" stroke-linecap="round"><circle cx="315" cy="70" r="10"/><path d="M306 78 L250 58 L205 123 M250 58 L235 123 M298 80 L292 123"/></g><text x="295" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-a3)">Garis Start</text><text x="150" y="55" font-size="10.5" font-weight="700" fill="var(--svg-accent)">Pinggul &gt; Bahu</text><text x="150" y="72" font-size="10" fill="var(--svg-muted)">Lutut depan ~90° | belakang ~120°</text><text x="405" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-a2)">Bahu condong depan</text><text x="260" y="146" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Bunch (pendek) &bull; Medium (menengah) &bull; Elongated (panjang)</text></svg>'},
+    estafet_zona:{cap:"Zona pergantian tongkat estafet 4x100 m aturan World Athletics terbaru: zona tukar penuh 30 meter + check-mark",svg:'<svg viewBox="0 0 520 145" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="38" width="480" height="54" rx="8" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/><rect x="140" y="39" width="240" height="52" fill="var(--svg-a2)" fill-opacity=".22"/><line x1="90" y1="28" x2="90" y2="104" stroke="var(--svg-a3)" stroke-width="2" stroke-dasharray="4,3"/><line x1="140" y1="26" x2="140" y2="106" stroke="var(--svg-a2)" stroke-width="2.5"/><line x1="380" y1="26" x2="380" y2="106" stroke="var(--svg-a2)" stroke-width="2.5"/><text x="90" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-a3)">Check-Mark</text><text x="260" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">Zona Tukar Penuh 30 m</text><text x="72" y="69" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Datang &rarr;</text><text x="440" y="69" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Lanjut &rarr;</text><text x="260" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Tongkat wajib berpindah tangan sepenuhnya di dalam zona 30 meter</text></svg>'},
+    lompat_jauh:{cap:"Skema lompat jauh: papan tumpu 20 cm, plastisin foul, sudut tolakan optimal ~20°–22°, dan bak pasir pendaratan",svg:'<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="115" x2="220" y2="115" stroke="var(--svg-stroke)" stroke-width="2.5"/><rect x="192" y="111" width="20" height="8" fill="var(--svg-accent)"/><rect x="212" y="111" width="8" height="8" fill="var(--svg-a3)"/><rect x="255" y="110" width="245" height="16" rx="4" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.6"/><path d="M202 110 Q320 26 435 110" fill="none" stroke="var(--svg-a2)" stroke-width="2.4" stroke-dasharray="5,4"/><text x="105" y="102" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Lintasan Awalan (40–45 m)</text><text x="202" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-accent)">Papan + Plastisin</text><text x="320" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-a2)">Sudut Tolakan ~20°–22°</text><text x="378" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">Bak Pasir (Ukur bekas terdekat ke papan)</text></svg>'},
+    tolak_peluru:{cap:"Lingkaran tolak peluru diameter 2,135 m, balok penahan (stop board), garis keluar belakang, dan sudut sektor 34,92°",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="80" r="44" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="2.2"/><line x1="130" y1="24" x2="130" y2="136" stroke="var(--svg-a3)" stroke-width="1.8" stroke-dasharray="4,3"/><path d="M167 56 A44 44 0 0 1 167 104" fill="none" stroke="var(--svg-accent)" stroke-width="5"/><line x1="130" y1="80" x2="480" y2="24" stroke="var(--svg-stroke)" stroke-width="1.8"/><line x1="130" y1="80" x2="480" y2="136" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="130" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">Diameter 2,135 m</text><text x="64" y="84" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-a3)">Keluar Belakang</text><text x="360" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-accent)">Sektor Sah 34,92°</text><text x="208" y="45" font-size="9.5" font-weight="700" fill="var(--svg-accent)">Stop Board</text></svg>'},
+    lompat_tinggi:{cap:"Gaya Fosbury Flop: tubuh melengkung di atas mistar sehingga titik pusat massa (CoM) berada di bawah mistar",svg:'<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg"><line x1="140" y1="78" x2="380" y2="78" stroke="var(--svg-a3)" stroke-width="3.5"/><path d="M185 98 Q260 28 335 98" fill="none" stroke="var(--svg-stroke)" stroke-width="4" stroke-linecap="round"/><circle cx="176" cy="96" r="9" fill="none" stroke="var(--svg-stroke)" stroke-width="2.5"/><circle cx="260" cy="88" r="6" fill="var(--svg-accent)"/><text x="260" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-accent)">Pusat Massa (CoM) di Bawah Mistar</text><text x="260" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Lengkungan Punggung (Arch) Fosbury Flop</text><text x="422" y="82" font-size="10" font-weight="700" fill="var(--svg-a3)">Mistar</text></svg>'},
+    zona_hr:{cap:"Zona Intensitas Latihan berdasarkan % Denyut Nadi Maksimal (MHR = 220 - Usia) dan ambang aerobik-anaerobik",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="34" width="88" height="72" rx="5" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/><rect x="122" y="34" width="88" height="72" rx="5" fill="var(--svg-a2)" fill-opacity=".22" stroke="var(--svg-a2)"/><rect x="214" y="34" width="88" height="72" rx="5" fill="var(--svg-accent)" fill-opacity=".26" stroke="var(--svg-accent)"/><rect x="306" y="34" width="88" height="72" rx="5" fill="var(--svg-a3)" fill-opacity=".25" stroke="var(--svg-a3)"/><rect x="398" y="34" width="92" height="72" rx="5" fill="var(--svg-a4)" fill-opacity=".28" stroke="var(--svg-a4)"/><text x="74" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-text)">Z1: 50–60%</text><text x="74" y="80" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Pemulihan</text><text x="166" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-text)">Z2: 60–70%</text><text x="166" y="80" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Aerobik Dasar</text><text x="258" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-text)">Z3: 70–80%</text><text x="258" y="80" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Aerobik Inti</text><text x="350" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-text)">Z4: 80–90%</text><text x="350" y="80" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Ambang Laktat</text><text x="444" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-text)">Z5: 90–100%</text><text x="444" y="80" text-anchor="middle" font-size="9" fill="var(--svg-muted)">VO2Max/Anaerob</text><text x="260" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">Rumus Karvonen: THR = RHR + %Intensitas &times; (MHR - RHR)</text></svg>'},
+    superkompensasi:{cap:"Kurva Superkompensasi: beban latihan &rarr; kelelahan &rarr; pemulihan &rarr; puncak superkompensasi (waktu tepat stimulus baru)",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="86" x2="490" y2="86" stroke="var(--svg-grid)" stroke-width="2" stroke-dasharray="5,4"/><line x1="40" y1="20" x2="40" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/><path d="M40 86 Q105 130 155 112 T275 40 T390 86 T485 118" fill="none" stroke="var(--svg-accent)" stroke-width="3"/><circle cx="275" cy="40" r="6" fill="var(--svg-a2)"/><text x="115" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-a3)">1. Kelelahan</text><text x="200" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-muted)">2. Pemulihan</text><text x="275" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-a2)">3. Superkompensasi</text><text x="430" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-muted)">4. Involusi (jika jeda terlalu lama)</text></svg>'},
+    tes_kebugaran:{cap:"Skema Bleep Test 20 meter (VO2Max) vs Illinois Agility Run (kelincahan 10 m x 5 m dengan 4 kerucut slalom)",svg:'<svg viewBox="0 0 520 145" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="24" width="215" height="96" rx="8" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><line x1="48" y1="74" x2="214" y2="74" stroke="var(--svg-accent)" stroke-width="2.5" stroke-dasharray="5,3"/><text x="131" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Bleep Test (20 m)</text><text x="131" y="102" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Ukur VO2Max bertahap</text><rect x="266" y="24" width="230" height="96" rx="8" fill="var(--svg-a2)" fill-opacity=".16" stroke="var(--svg-a2)"/><path d="M295 102 L295 44 L345 102 Q365 65 385 102 Q405 65 425 44 L465 102" fill="none" stroke="var(--svg-a2)" stroke-width="2.2"/><text x="381" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Illinois Agility (10x5 m)</text><text x="381" y="114" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Ukur Kelincahan Dinamis</text></svg>'},
+    lapangan_voli:{cap:"Lapangan bola voli FIVB (18 m x 9 m), garis serang 3 m, tinggi net putra 2,43 m / putri 2,24 m, dan zona posisi 1–6",svg:'<svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg"><rect x="66" y="22" width="388" height="126" fill="none" stroke="var(--svg-stroke)" stroke-width="2.2"/><line x1="260" y1="16" x2="260" y2="154" stroke="var(--svg-accent)" stroke-width="3.5"/><line x1="196" y1="22" x2="196" y2="148" stroke="var(--svg-a3)" stroke-width="2" stroke-dasharray="5,4"/><line x1="324" y1="22" x2="324" y2="148" stroke="var(--svg-a3)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="116" cy="122" r="13" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><text x="116" y="126" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">1</text><circle cx="226" cy="122" r="13" fill="var(--svg-a2)" fill-opacity=".22" stroke="var(--svg-a2)"/><text x="226" y="126" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">2</text><circle cx="226" cy="85" r="13" fill="var(--svg-a2)" fill-opacity=".22" stroke="var(--svg-a2)"/><text x="226" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">3</text><circle cx="226" cy="48" r="13" fill="var(--svg-a2)" fill-opacity=".22" stroke="var(--svg-a2)"/><text x="226" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">4</text><circle cx="116" cy="48" r="13" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><text x="116" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">5</text><circle cx="116" cy="85" r="13" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><text x="116" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">6</text><text x="388" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Garis Serang 3 m</text><text x="388" y="98" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Antena 1,80 m di tepi net</text><text x="260" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">18 m x 9 m &bull; Net Putra 2,43 m &bull; Putri 2,24 m</text></svg>'},
+    rotasi_voli:{cap:"Aturan posisi (overlap) saat servis: setiap pemain belakang wajib lebih belakang dari pasangannya di depan; kiri-tengah-kanan sejajar urutan",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="20" width="300" height="114" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/><line x1="110" y1="20" x2="410" y2="20" stroke="var(--svg-accent)" stroke-width="4"/><line x1="170" y1="48" x2="350" y2="48" stroke="var(--svg-a2)" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="170" y1="104" x2="350" y2="104" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="170" y1="48" x2="170" y2="104" stroke="var(--svg-a3)" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="260" y1="48" x2="260" y2="104" stroke="var(--svg-a3)" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="350" y1="48" x2="350" y2="104" stroke="var(--svg-a3)" stroke-width="1.8" stroke-dasharray="4,3"/><circle cx="170" cy="48" r="13" fill="var(--svg-a2)"/><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P4</text><circle cx="260" cy="48" r="13" fill="var(--svg-a2)"/><text x="260" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P3</text><circle cx="350" cy="48" r="13" fill="var(--svg-a2)"/><text x="350" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P2</text><circle cx="170" cy="104" r="13" fill="var(--svg-accent)"/><text x="170" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P5</text><circle cx="260" cy="104" r="13" fill="var(--svg-accent)"/><text x="260" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P6</text><circle cx="350" cy="104" r="13" fill="var(--svg-accent)"/><text x="350" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P1</text><text x="260" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">Pasangan Depan-Belakang: (4-5), (3-6), (2-1) | Samping: (4-3-2) &amp; (5-6-1)</text></svg>'},
+    passing_voli:{cap:"Biomekanika passing bawah: sudut lengan lurus terhadap bidang datang bola menentukan arah pantulan parabolik ke setter",svg:'<svg viewBox="0 0 520 148" xmlns="http://www.w3.org/2000/svg"><line x1="24" y1="126" x2="496" y2="126" stroke="var(--svg-stroke)" stroke-width="2"/><g fill="none" stroke="var(--svg-stroke)" stroke-width="2.5" stroke-linecap="round"><circle cx="168" cy="44" r="10"/><path d="M168 54 L162 90 L146 124 M162 90 L184 124 M166 64 L224 90"/></g><circle cx="222" cy="78" r="10" fill="var(--svg-a3)" stroke="var(--svg-stroke)"/><path d="M222 66 Q290 18 390 46" fill="none" stroke="var(--svg-a2)" stroke-width="2.4" stroke-dasharray="5,4"/><text x="335" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-a2)">Sudut Pantul = Sudut Datang</text><text x="355" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">Platform Lengan Bawah Rapat &amp; Lurus</text></svg>'},
+    guling_depan:{cap:"Fase guling depan: jongkok, tangan selebar bahu, dagu menempel sternum, tumpuan tengkuk/punggung atas, tubuh membulat",svg:'<svg viewBox="0 0 520 142" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="106" width="484" height="14" rx="5" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><g fill="none" stroke="var(--svg-stroke)" stroke-width="2.4" stroke-linecap="round"><circle cx="66" cy="48" r="9"/><path d="M66 57 L62 84 L80 104 M62 84 L48 104 M64 66 L86 80"/><circle cx="168" cy="74" r="9"/><path d="M168 83 Q156 96 144 82 L132 104 M172 86 L184 104"/><circle cx="268" cy="90" r="9"/><path d="M258 82 Q242 56 276 64 Q296 72 284 98"/><circle cx="366" cy="76" r="9"/><path d="M366 85 Q356 102 384 104 L394 84 M366 92 L386 90"/><circle cx="456" cy="48" r="9"/><path d="M456 57 L452 84 L470 104 M452 84 L438 104 M454 66 L478 66"/></g><text x="66" y="134" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">1. Jongkok</text><text x="166" y="134" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">2. Dagu-Dada</text><text x="268" y="134" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-accent)">3. Tengkuk</text><text x="366" y="134" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">4. Membulat</text><text x="456" y="134" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">5. Jongkok</text></svg>'},
+    sikap_lilin:{cap:"Sikap lilin (garis gravitasi tegak di atas pundak) & Kayang (kelentukan tulang belakang serta bahu)",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="122" width="472" height="12" rx="4" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><line x1="145" y1="20" x2="145" y2="122" stroke="var(--svg-a2)" stroke-width="1.8" stroke-dasharray="4,3"/><g fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" stroke-linecap="round"><circle cx="115" cy="112" r="9"/><line x1="128" y1="119" x2="145" y2="119"/><line x1="145" y1="119" x2="145" y2="28"/><path d="M145 119 L168 119 L151 80"/><path d="M310 120 Q375 36 440 120"/><circle cx="328" cy="96" r="9"/></g><text x="145" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-a2)">Sikap Lilin (Tumpuan Pundak)</text><text x="375" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent)">Kayang (Ekstensi Punggung &amp; Bahu)</text></svg>'},
+    meroda:{cap:"Pola tumpuan 1-2-3-4 gerakan meroda (cartwheel) segaris: Tangan 1 &rarr; Tangan 2 &rarr; Kaki 1 &rarr; Kaki 2",svg:'<svg viewBox="0 0 520 135" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="84" x2="480" y2="84" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="100" cy="84" r="16" fill="var(--svg-accent)"/><text x="100" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">1. T1</text><circle cx="205" cy="84" r="16" fill="var(--svg-accent)"/><text x="205" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2. T2</text><circle cx="315" cy="84" r="16" fill="var(--svg-a2)"/><text x="315" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">3. K1</text><circle cx="420" cy="84" r="16" fill="var(--svg-a2)"/><text x="420" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">4. K2</text><text x="260" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">Ritme Tumpuan Bergantian Segaris (Bidang Frontal)</text><text x="260" y="122" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Badan tegak lurus terbalik saat melewati fase vertikal di antara T1 dan T2</text></svg>'},
+    lapangan_basket:{cap:"Lapangan basket FIBA: 28 m x 15 m, garis 3 poin 6,75 m (sudut 6,60 m), restricted area 1,25 m, tinggi ring 3,05 m",svg:'<svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="20" width="424" height="130" fill="none" stroke="var(--svg-stroke)" stroke-width="2.2"/><line x1="260" y1="20" x2="260" y2="150" stroke="var(--svg-stroke)" stroke-width="1.8"/><circle cx="260" cy="85" r="22" fill="none" stroke="var(--svg-accent)" stroke-width="1.8"/><rect x="48" y="57" width="76" height="56" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.8"/><rect x="396" y="57" width="76" height="56" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.8"/><path d="M48 34 L82 34 A62 51 0 0 1 82 136 L48 136" fill="none" stroke="var(--svg-a3)" stroke-width="2"/><path d="M472 34 L438 34 A62 51 0 0 0 438 136 L472 136" fill="none" stroke="var(--svg-a3)" stroke-width="2"/><text x="86" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">Paint 3 dtk</text><text x="434" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">Paint 3 dtk</text><text x="260" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">FIBA: 28 m x 15 m &bull; 3 Poin 6,75 m &bull; Restricted Area 1,25 m</text></svg>'},
+    waktu_basket:{cap:"Lima aturan waktu FIBA: 24 detik (shot clock), 14 detik (reset offensive rebound), 8 detik (backcourt), 5 detik, 3 detik",svg:'<svg viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="24" width="90" height="74" rx="8" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><rect x="116" y="24" width="90" height="74" rx="8" fill="var(--svg-a2)" fill-opacity=".2" stroke="var(--svg-a2)"/><rect x="214" y="24" width="90" height="74" rx="8" fill="var(--svg-a3)" fill-opacity=".2" stroke="var(--svg-a3)"/><rect x="312" y="24" width="90" height="74" rx="8" fill="var(--svg-a4)" fill-opacity=".2" stroke="var(--svg-a4)"/><rect x="410" y="24" width="92" height="74" rx="8" fill="var(--svg-fill)" stroke="var(--svg-stroke)"/><text x="63" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-accent)">24 dtk</text><text x="63" y="76" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Shot Clock</text><text x="161" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-a2)">14 dtk</text><text x="161" y="76" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Reset Off-Reb</text><text x="259" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-a3)">8 dtk</text><text x="259" y="76" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Backcourt</text><text x="357" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-a4)">5 dtk</text><text x="357" y="76" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Throw-in/Tahan</text><text x="456" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-text)">3 dtk</text><text x="456" y="76" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Paint Area</text></svg>'},
+    taktik_basket:{cap:"Skema Pertahanan Zone 2-3 (melindungi area dalam) vs Serangan Pick-and-Roll (screen & roll ke ring)",svg:'<svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="18" width="400" height="118" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/><rect x="200" y="18" width="120" height="72" fill="var(--svg-fill)" stroke="var(--svg-accent)"/><circle cx="215" cy="96" r="11" fill="var(--svg-a3)"/><text x="215" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">D1</text><circle cx="305" cy="96" r="11" fill="var(--svg-a3)"/><text x="305" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">D2</text><circle cx="165" cy="48" r="11" fill="var(--svg-a3)"/><text x="165" y="52" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">D3</text><circle cx="260" cy="42" r="11" fill="var(--svg-a3)"/><text x="260" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">D4</text><circle cx="355" cy="48" r="11" fill="var(--svg-a3)"/><text x="355" y="52" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">D5</text><circle cx="260" cy="122" r="11" fill="var(--svg-a2)"/><text x="260" y="126" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">PG</text><path d="M260 110 Q285 75 260 64" fill="none" stroke="var(--svg-a2)" stroke-width="2.2" stroke-dasharray="4,3"/><text x="260" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">Zone 2-3 rentan di high-post &amp; sudut 3 poin (corner three)</text></svg>'},
+    parabola_shoot:{cap:"Sudut rilis tembakan bola basket: 45°–52° memperbesar luas bukaan efektif ring dibanding tembakan datar 30°",svg:'<svg viewBox="0 0 520 148" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="122" x2="490" y2="122" stroke="var(--svg-stroke)" stroke-width="1.8"/><line x1="420" y1="54" x2="454" y2="54" stroke="var(--svg-a3)" stroke-width="3.5"/><path d="M85 95 Q255 -5 436 52" fill="none" stroke="var(--svg-a2)" stroke-width="2.6"/><path d="M85 95 Q265 48 436 54" fill="none" stroke="var(--svg-a3)" stroke-width="2.2" stroke-dasharray="5,4"/><text x="245" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-a2)">Arc Optimal 45°–52° (Bukaan Ring Maksimal)</text><text x="260" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-a3)">Tembakan Datar ~30° (Bukaan Sempit)</text></svg>'}
+  };
+
+  /* =========================================================================
+     BANK SOAL PJOK: TEPAT 100 SOAL UNIK
+     20 C1 | 20 C2 | 20 C3 | 20 C4 | 20 C5
+     20 Atletik | 20 Kebugaran Jasmani | 20 Bola Voli | 20 Senam Lantai | 20 Bola Basket
+     Format: [id, topic, level, svgId, text, [[opt,exp],[opt,exp],[opt,exp],[opt,exp]], ansIdx]
+     ========================================================================= */
+  var Q = [
+    /* ==================== C1: MENGINGAT (20 SOAL: 4 per topik) ==================== */
+    [1,"Atletik","C1","tolak_peluru","Berdasarkan regulasi resmi World Athletics, diameter bagian dalam lingkaran tolak peluru beserta besar sudut sektor lemparan sah secara berurutan adalah ....",[
+      ["2,135 meter dengan sudut sektor lemparan 34,92 derajat","Benar. Standar resmi World Athletics menetapkan diameter lingkaran 2,135 m (7 kaki) dan sudut sektor 34,92 derajat."],
+      ["2,500 meter dengan sudut sektor lemparan 34,92 derajat","Salah. Diameter 2,500 m adalah ukuran lingkaran lempar cakram, bukan tolak peluru."],
+      ["2,135 meter dengan sudut sektor lemparan 40,00 derajat","Salah. Sudut 40 derajat merupakan aturan lama yang telah dipersempit menjadi 34,92 derajat."],
+      ["2,500 meter dengan sudut sektor lemparan 29,00 derajat","Salah. Diameter 2,500 m milik cakram dan sudut 29 derajat mendekati sektor lempar lembing (28,96 derajat)."]
+    ],0],
+    [2,"Atletik","C1","estafet_zona","Sesuai pembaruan aturan World Athletics untuk nomor lari estafet 4 &times; 100 meter, panjang total zona pergantian tongkat (<em>takeover zone</em>) tempat perpindahan tongkat harus terjadi adalah ....",[
+      ["20 meter ditambah pra-zona akselerasi terpisah sepanjang 10 meter","Salah. Pemisahan pra-zona 10 m + zona 20 m adalah aturan lama sebelum revisi World Athletics."],
+      ["30 meter penuh yang di dalamnya mencakup area akselerasi pelari penerima","Benar. Aturan World Athletics terbaru menggabungkan pra-zona 10 m ke dalam zona tukar penuh sepanjang 30 meter."],
+      ["25 meter penuh yang diukur mundur 15 meter dari garis 100 meter","Salah. Ukuran 25 meter tidak digunakan dalam regulasi estafet 4 x 100 meter."],
+      ["35 meter penuh yang berlaku sama bagi nomor 4 x 100 m dan 4 x 400 m","Salah. Nomor 4 x 400 m tetap memakai zona tukar 20 meter, bukan 35 meter."]
+    ],1],
+    [3,"Atletik","C1","lompat_jauh","Ukuran standar lebar papan tumpu lompat jauh beserta panjang minimal lintasan awalan menurut ketentuan internasional World Athletics adalah ....",[
+      ["Lebar papan tumpu 30 sentimeter dengan lintasan awalan minimal 35 meter","Salah. Lebar 30 cm terlalu lebar dan awalan minimal standar adalah 40 meter."],
+      ["Lebar papan tumpu 25 sentimeter dengan lintasan awalan minimal 45 meter","Salah. Lebar resmi papan tumpu adalah 20 cm, bukan 25 cm."],
+      ["Lebar papan tumpu 20 sentimeter dengan lintasan awalan minimal 40 meter","Benar. Papan tumpu berukuran panjang 1,22 m dan lebar 20 cm, sedangkan lintasan awalan minimal 40 meter."],
+      ["Lebar papan tumpu 15 sentimeter dengan lintasan awalan minimal 40 meter","Salah. Lebar 15 cm di bawah ketentuan resmi 20 cm."]
+    ],2],
+    [4,"Atletik","C1",null,"Pada nomor jalan cepat (<em>race walking</em>) resmi, istilah pelanggaran ketika kedua telapak kaki atlet secara bersamaan tidak menyentuh permukaan lintasan menurut pengamatan mata juri disebut ....",[
+      ["Bent knee violation atau tekukan lutut saat fase menopang","Salah. Bent knee adalah pelanggaran lutut kaki tumpu tidak lurus saat menyentuh tanah hingga posisi vertikal."],
+      ["Track lane infringement atau keluar jalur lintasan tikungan","Salah. Itu pelanggaran lintasan pada nomor lari, bukan definisi fase melayang jalan cepat."],
+      ["False stride cadence atau ritme langkah tidak simetris","Salah. Tidak ada istilah pelanggaran resmi bernama false stride cadence."],
+      ["Loss of contact atau kehilangan kontak dengan tanah (lifting)","Benar. Loss of contact (lifting) terjadi jika tidak ada satu pun kaki menyentuh lintasan secara kasatmata."]
+    ],3],
+
+    [5,"Kebugaran Jasmani","C1","zona_hr","Dalam formula Karvonen untuk menentukan Denyut Nadi Latihan (<em>Target Heart Rate</em>), selisih antara Denyut Nadi Maksimal (MHR) dan Denyut Nadi Istirahat (RHR) disebut sebagai ....",[
+      ["Heart Rate Reserve (HRR) atau cadangan denyut jantung","Benar. HRR = MHR - RHR menjadi dasar pengali persentase intensitas pada metode Karvonen."],
+      ["Basal Metabolic Rate (BMR) atau laju metabolisme basal","Salah. BMR mengukur kebutuhan energi minimal tubuh saat istirahat total, bukan selisih denyut nadi."],
+      ["Stroke Volume Index (SVI) atau indeks volume sekuncup","Salah. Stroke volume adalah volume darah yang dipompa ventrikel kiri dalam satu detak jantung."],
+      ["Anaerobic Threshold Rate (ATR) atau laju ambang anaerobik","Salah. Ambang anaerobik adalah titik transisi akumulasi asam laktat, bukan selisih MHR dan RHR."]
+    ],0],
+    [6,"Kebugaran Jasmani","C1","tes_kebugaran","Pengelompokan komponen kebugaran jasmani yang seluruhnya termasuk kategori <strong>berkaitan dengan kesehatan</strong> (<em>health-related fitness</em>) adalah ....",[
+      ["Kelincahan, keseimbangan, koordinasi, kecepatan, dan daya ledak","Salah. Kelima komponen tersebut termasuk kebugaran berkaitan dengan keterampilan (skill-related fitness)."],
+      ["Daya tahan kardiorespirasi, kekuatan otot, daya tahan otot, kelentukan, dan komposisi tubuh","Benar. Kelima komponen ini secara langsung menentukan status kesehatan fungsional tubuh."],
+      ["Daya tahan kardiorespirasi, kecepatan reaksi, kekuatan otot, kelentukan, dan keseimbangan","Salah. Kecepatan reaksi dan keseimbangan termasuk kategori skill-related fitness."],
+      ["Kekuatan otot, daya ledak otot, kelentukan, komposisi tubuh, dan koordinasi","Salah. Daya ledak (power) dan koordinasi termasuk kategori skill-related fitness."]
+    ],1],
+    [7,"Kebugaran Jasmani","C1",null,"Pada rangkaian Tes Kebugaran Jasmani Indonesia (TKJI) untuk kategori usia 16–19 tahun, jarak tempuh butir tes lari jarak sedang bagi putra dan putri secara berurutan adalah ....",[
+      ["1.000 meter untuk putra dan 800 meter untuk putri","Salah. Jarak 1.000 m (putra) dan 800 m (putri) adalah standar TKJI usia 13–15 tahun."],
+      ["1.500 meter untuk putra dan 1.000 meter untuk putri","Salah. Jarak 1.500 m bukan butir standar TKJI usia 16–19 tahun."],
+      ["1.200 meter untuk putra dan 1.000 meter untuk putri","Benar. TKJI usia 16–19 tahun menetapkan lari 1.200 m bagi putra dan 1.000 m bagi putri."],
+      ["1.600 meter untuk putra dan 1.200 meter untuk putri","Salah. Jarak 1.600 m digunakan pada tes Rockport 1 mil, bukan TKJI."]
+    ],2],
+    [8,"Kebugaran Jasmani","C1",null,"Bentuk kontraksi otot ketika panjang otot tetap tidak berubah saat menahan beban berat secara statis (misalnya posisi <em>plank</em> atau <em>wall sit</em>) disebut kontraksi ....",[
+      ["Isotonik konsentris dengan pemendekan serabut otot","Salah. Konsentris terjadi saat otot memendek melawan beban, seperti mengangkat barbel ke atas."],
+      ["Isotonik eksentris dengan pemanjangan serabut otot","Salah. Eksentris terjadi saat otot memanjang sambil menahan beban, seperti menurunkan barbel perlahan."],
+      ["Isokinetik dengan kecepatan sudut sendi konstan","Salah. Isokinetik membutuhkan mesin khusus yang menjaga kecepatan gerak sendi tetap konstan."],
+      ["Isometrik dengan ketegangan otot meningkat tanpa perubahan panjang","Benar. Kontraksi isometrik menghasilkan gaya otot tanpa pergerakan sudut sendi atau perubahan panjang otot."]
+    ],3],
+
+    [9,"Bola Voli","C1","lapangan_voli","Tinggi antena fleksibel yang terpasang pada tepi samping net bola voli di atas pita atas net beserta panjang total antena menurut regulasi FIVB adalah ....",[
+      ["Menjulang 80 sentimeter di atas net dengan panjang total 1,80 meter","Benar. Antena berpanjang total 1,80 m; 1 m menempel setinggi net dan 80 cm menjulang di atas pita atas net."],
+      ["Menjulang 100 sentimeter di atas net dengan panjang total 1,80 meter","Salah. Bagian yang menempel di net adalah 100 cm, sedangkan yang menjulang di atas net adalah 80 cm."],
+      ["Menjulang 80 sentimeter di atas net dengan panjang total 2,00 meter","Salah. Panjang total antena standar FIVB adalah 1,80 m, bukan 2,00 m."],
+      ["Menjulang 60 sentimeter di atas net dengan panjang total 1,60 meter","Salah. Ukuran 60 cm dan 1,60 m lebih pendek dari standar resmi FIVB."]
+    ],0],
+    [10,"Bola Voli","C1",null,"Berdasarkan peraturan resmi FIVB, tekanan udara bola voli standar internasional yang digunakan dalam pertandingan resmi berada pada rentang ....",[
+      ["0,50 hingga 0,60 kg/cm2 dengan keliling bola 68–70 sentimeter","Salah. Tekanan dan keliling tersebut lebih mendekati bola sepak, bukan bola voli."],
+      ["0,30 hingga 0,325 kg/cm2 dengan keliling bola 65–67 sentimeter","Benar. FIVB menetapkan keliling bola 65–67 cm, berat 260–280 gram, dan tekanan 0,30–0,325 kg/cm2."],
+      ["0,20 hingga 0,25 kg/cm2 dengan keliling bola 62–64 sentimeter","Salah. Tekanan terlalu kempes dan keliling di bawah standar 65–67 cm."],
+      ["0,35 hingga 0,40 kg/cm2 dengan keliling bola 65–67 sentimeter","Salah. Tekanan 0,35–0,40 kg/cm2 melebihi batas maksimal resmi FIVB."]
+    ],1],
+    [11,"Bola Voli","C1",null,"Dalam sistem pergantian pemain bola voli FIVB, jumlah maksimal pergantian pemain reguler (<em>regular substitutions</em>) yang diizinkan bagi setiap tim dalam satu set adalah ....",[
+      ["4 kali pergantian dengan batas 2 pemain sekaligus","Salah. Batas maksimal bukan 4 kali per set."],
+      ["5 kali pergantian termasuk pergantian libero","Salah. Pergantian libero tidak dihitung sebagai pergantian reguler."],
+      ["6 kali pergantian tidak termasuk pergantian libero","Benar. FIVB mengizinkan maksimal 6 pergantian reguler per set, sedangkan pergantian libero tidak terbatas."],
+      ["8 kali pergantian dengan syarat pemain tidak boleh masuk kembali","Salah. Pemain awal boleh diganti dan masuk kembali satu kali pada set yang sama, dengan batas 6 pergantian."]
+    ],2],
+    [12,"Bola Voli","C1",null,"Istilah pelanggaran teknis ketika bola voli sempat tertahan atau berhenti sesaat di telapak tangan pemain saat melakukan sentuhan disebut ....",[
+      ["Double contact atau sentuhan ganda berturut-turut","Salah. Double contact terjadi bila satu pemain menyentuh bola dua kali berurutan pada satu aksi."],
+      ["Four hits atau empat sentuhan sebelum menyeberangi net","Salah. Four hits terjadi jika satu tim menyentuh bola lebih dari tiga kali (di luar blok)."],
+      ["Assisted hit atau pukulan dengan bantuan rekan","Salah. Assisted hit terjadi bila pemain bertumpu pada rekan atau benda untuk meraih bola."],
+      ["Catch atau carrying (bola tertahan tidak memantul bersih)","Benar. Catch/carrying terjadi ketika bola tidak memantul bersih melainkan sempat tertahan atau dilempar."]
+    ],3],
+
+    [13,"Senam Lantai","C1",null,"Ukuran dimensi resmi matras area pertandingan senam lantai (<em>floor exercise</em>) menurut standar Federasi Senam Internasional (FIG) adalah ....",[
+      ["12 meter &times; 12 meter dengan tambahan batas pengaman 1 meter di sekelilingnya","Benar. Area resmi senam lantai FIG adalah persegi 12 m x 12 m dengan zona pengaman luar 1 m."],
+      ["14 meter &times; 14 meter tanpa zona batas pengaman tambahan","Salah. Ukuran 14 m x 14 m sudah termasuk zona pengaman 1 m di setiap sisi, bukan area aktif 12 x 12 m."],
+      ["10 meter &times; 10 meter dengan tambahan batas pengaman 2 meter","Salah. Area aktif 10 m x 10 m terlalu kecil dari standar 12 m x 12 m."],
+      ["15 meter &times; 12 meter berbentuk persegi panjang simetris","Salah. Lantai senam FIG berbentuk persegi sama sisi 12 m x 12 m."]
+    ],0],
+    [14,"Senam Lantai","C1","meroda","Dalam terminologi senam lantai internasional, gerakan memutar tubuh ke samping menyerupai roda yang diakhiri dengan kedua kaki merapat di udara lalu mendarat bersama menghadap arah awalan disebut ....",[
+      ["Cartwheel atau meroda standar","Salah. Meroda standar mendaratkan kaki satu per satu menyamping arah gerak."],
+      ["Round-off atau meroda dengan seperempat putaran pendaratan dua kaki","Benar. Round-off menggabungkan meroda dengan putaran pinggul dan tolakan tangan untuk mendarat dua kaki menghadap arah datang."],
+      ["Handspring atau lenting tangan ke depan","Salah. Handspring adalah gerakan melenting ke depan melewati handstand tanpa putaran lateral."],
+      ["Arabian dive atau lompatan putar setengah badan","Salah. Arabian adalah salto dengan putaran awal 180 derajat sebelum salto depan."]
+    ],1],
+    [15,"Senam Lantai","C1","guling_depan","Induk organisasi resmi yang menaungi cabang olahraga senam di tingkat nasional Indonesia beserta federasi internasionalnya secara berurutan adalah ....",[
+      ["PASI di tingkat nasional dan World Athletics di tingkat internasional","Salah. PASI dan World Athletics adalah induk organisasi cabang atletik."],
+      ["PBVSI di tingkat nasional dan FIVB di tingkat internasional","Salah. PBVSI dan FIVB adalah induk organisasi cabang bola voli."],
+      ["PERSANI di tingkat nasional dan FIG di tingkat internasional","Benar. PERSANI (Persatuan Senam Indonesia) dan FIG (Federation Internationale de Gymnastique) menaungi senam."],
+      ["PERBASI di tingkat nasional dan FIBA di tingkat internasional","Salah. PERBASI dan FIBA adalah induk organisasi cabang bola basket."]
+    ],2],
+    [16,"Senam Lantai","C1","sikap_lilin","Pada pelaksanaan gerakan <em>headstand</em> (berdiri dengan kepala), pola geometris yang dibentuk oleh titik tumpuan dahi bagian atas dan kedua telapak tangan di atas matras adalah ....",[
+      ["Garis lurus horizontal sejajar bahu","Salah. Posisi segaris membuat titik tumpu tidak memiliki stabilitas depan-belakang sehingga mudah jatuh."],
+      ["Segitiga siku-siku dengan kedua tangan di belakang kepala","Salah. Tangan di belakang kepala justru menghilangkan penopang keseimbangan depan."],
+      ["Persegi panjang dengan kedua siku menempel matras","Salah. Headstand bertumpu pada telapak tangan dan dahi atas, bukan siku penuh."],
+      ["Segitiga sama sisi agar bidang tumpuan stabil ke segala arah","Benar. Segitiga sama sisi antara dahi atas dan kedua telapak tangan menciptakan basis tumpuan paling stabil."]
+    ],3],
+
+    [17,"Bola Basket","C1","lapangan_basket","Berdasarkan regulasi resmi FIBA, radius busur garis tembakan 3 poin di bagian atas busur beserta radius <em>no-charge semi-circle</em> (restricted area) di bawah ring secara berurutan adalah ....",[
+      ["6,75 meter untuk garis 3 poin dan 1,25 meter untuk restricted area","Benar. FIBA menetapkan busur 3 poin 6,75 m (6,60 m di sudut) dan restricted area 1,25 m dari titik proyeksi ring."],
+      ["7,24 meter untuk garis 3 poin dan 1,22 meter untuk restricted area","Salah. Angka 7,24 m dan 1,22 m adalah standar NBA, bukan FIBA."],
+      ["6,25 meter untuk garis 3 poin dan 1,50 meter untuk restricted area","Salah. Angka 6,25 m adalah aturan FIBA lama sebelum perubahan tahun 2010."],
+      ["6,75 meter untuk garis 3 poin dan 1,80 meter untuk restricted area","Salah. Radius 1,80 m adalah jari-jari lingkaran tengah lapangan, bukan restricted area."]
+    ],0],
+    [18,"Bola Basket","C1","waktu_basket","Sesuai aturan FIBA terbaru, ketika sebuah tim penyerang berhasil meraih <em>offensive rebound</em> setelah tembakannya mengenai ring, maka jam tembakan (<em>shot clock</em>) akan diatur ulang menjadi ....",[
+      ["24 detik penuh seperti awal penguasaan bola baru","Salah. Reset 24 detik penuh sudah diubah FIBA sejak 2014 untuk mempercepat tempo permainan."],
+      ["14 detik jika sisa waktu sebelumnya kurang dari 14 detik","Benar. FIBA menetapkan reset shot clock menjadi 14 detik setiap kali terjadi offensive rebound setelah bola menyentuh ring."],
+      ["12 detik khusus pada dua menit terakhir kuarter keempat","Salah. Tidak ada aturan reset 12 detik dalam regulasi FIBA."],
+      ["8 detik agar tim penyerang segera menembak ulang","Salah. Aturan 8 detik adalah batas waktu menyeberangkan bola dari backcourt ke frontcourt."]
+    ],1],
+    [19,"Bola Basket","C1",null,"Batas maksimal pelanggaran pribadi (<em>personal foul</em>) yang menyebabkan seorang pemain wajib keluar lapangan (<em>foul out</em>) serta batas <em>team foul</em> per kuarter sebelum bonus lemparan bebas berlaku dalam aturan FIBA adalah ....",[
+      ["6 personal foul dan 5 team foul per kuarter","Salah. Batas 6 personal foul adalah aturan NBA, bukan FIBA."],
+      ["5 personal foul dan 3 team foul per kuarter","Salah. Bonus team foul FIBA baru aktif setelah pelanggaran keempat (pelanggaran ke-5 berbuah free throw)."],
+      ["5 personal foul dan 4 team foul per kuarter","Benar. Di FIBA, pemain foul out pada pelanggaran ke-5, dan bonus free throw berlaku mulai pelanggaran tim ke-5 (setelah 4 team foul)."],
+      ["4 personal foul dan 4 team foul per kuarter","Salah. Pemain baru keluar pada pelanggaran ke-5, bukan ke-4."]
+    ],2],
+    [20,"Bola Basket","C1",null,"Ukuran standar ketinggian ring bola basket dari permukaan lantai lapangan beserta diameter bagian dalam lingkaran ring menurut FIBA adalah ....",[
+      ["Tinggi ring 3,00 meter dengan diameter dalam 40 sentimeter","Salah. Kedua ukuran tersebut lebih kecil dari regulasi resmi FIBA."],
+      ["Tinggi ring 3,10 meter dengan diameter dalam 45 sentimeter","Salah. Ketinggian ring resmi adalah 3,05 m (10 kaki), bukan 3,10 m."],
+      ["Tinggi ring 3,05 meter dengan diameter dalam 50 sentimeter","Salah. Diameter 50 cm terlalu lebar; standar resmi adalah 45 cm."],
+      ["Tinggi ring 3,05 meter dengan diameter dalam 45 sentimeter","Benar. Tinggi ring standar adalah 3,05 m (10 kaki) dan diameter dalam ring 45 cm (18 inci)."]
+    ],3],
+
+    /* ==================== C2: MEMAHAMI (20 SOAL: 4 per topik) ==================== */
+    [21,"Atletik","C2","start_jongkok","Alasan biomekanis mengapa posisi pinggul pelari jarak pendek pada aba-aba <strong>Siap</strong> harus diangkat sedikit lebih tinggi daripada bahu adalah ....",[
+      ["Memosisikan pusat massa lebih ke depan dan meregangkan otot ekstensor tungkai untuk menghasilkan dorongan horizontal eksplosif","Benar. Pra-regangan (pre-stretch) otot paha dan sudut dorong rendah memaksimalkan percepatan horizontal keluar dari balok start."],
+      ["Menurunkan pusat massa ke belakang agar kedua tangan tidak menanggung beban tubuh","Salah. Berat badan justru perlu sedikit bertumpu ke depan di atas bahu dan tangan."],
+      ["Meluruskan penuh kedua sendi lutut sehingga gaya gravitasi langsung menarik tubuh ke atas","Salah. Meluruskan lutut penuh justru menghilangkan sudut tolakan dan mengurangi gaya dorong."],
+      ["Mengurangi tekanan kaki belakang pada balok start agar langkah pertama lebih pendek","Salah. Kaki belakang tetap mendorong kuat secara cepat sebelum kaki depan menyelesaikan tolakan utama."]
+    ],0],
+    [22,"Atletik","C2","lompat_tinggi","Keunggulan biomekanis utama gaya <strong>Fosbury Flop</strong> dibandingkan gaya straddle atau gunting pada nomor lompat tinggi adalah ....",[
+      ["Pelompat dapat melompat menggunakan kedua kaki bersamaan untuk menambah gaya vertikal","Salah. Aturan lompat tinggi mewajibkan tolakan menggunakan satu kaki saja."],
+      ["Lengkungan tubuh di atas mistar memungkinkan titik pusat massa (CoM) melewati bagian bawah mistar","Benar. Karena CoM dapat berada di bawah mistar saat tubuh melengkung, atlet bisa melewati mistar lebih tinggi dengan energi tolakan yang sama."],
+      ["Jarak awalan lurus lebih pendek sehingga energi kinetik horizontal tidak diperlukan","Salah. Fosbury Flop justru memakai awalan melengkung (kurva J) berkecepatan tinggi."],
+      ["Pendaratan menggunakan kedua kaki terlebih dahulu mengurangi risiko cedera punggung","Salah. Fosbury Flop mendarat dengan punggung atas/bahu di atas matras tebal."]
+    ],1],
+    [23,"Atletik","C2","tolak_peluru","Perbedaan prinsip mekanika gerak antara <strong>tolak peluru gaya O'Brien (glide)</strong> dan <strong>gaya rotasi (spin)</strong> terletak pada ....",[
+      ["Gaya O'Brien menggunakan dua tangan di awal, sedangkan gaya rotasi menggunakan satu tangan","Salah. Semua gaya tolak peluru wajib menggunakan satu tangan sejak awal."],
+      ["Gaya rotasi melepaskan peluru dengan sudut lebih rendah dari 20 derajat","Salah. Sudut rilis optimal kedua gaya sama-sama berkisar 38°–42°."],
+      ["Gaya O'Brien membangun momentum melalui luncuran linear ke belakang, sedangkan gaya rotasi melalui momentum sudut putaran tubuh","Benar. Glide mengandalkan akselerasi lurus (linear), sedangkan spin memanfaatkan kecepatan sudut (rotasional) untuk lintasan percepatan lebih panjang."],
+      ["Gaya O'Brien hanya boleh digunakan atlet putri, sedangkan gaya rotasi khusus atlet putra","Salah. Kedua gaya bebas digunakan oleh atlet putra maupun putri."]
+    ],2],
+    [24,"Atletik","C2","lompat_jauh","Meskipun secara teori fisika proyektil jarak terjauh dicapai pada sudut 45°, sudut tolakan optimal lompat jauh manusia justru berkisar <strong>20°–22°</strong> karena ....",[
+      ["Gaya gesek udara di stadion menghambat lompatan yang terlalu tinggi","Salah. Hambatan udara sangat kecil dibanding faktor keterbatasan gaya otot tungkai."],
+      ["Aturan lompat jauh melarang pusat massa naik lebih dari satu meter","Salah. Tidak ada batasan tinggi lompatan dalam regulasi lompat jauh."],
+      ["Papan tumpu miring ke depan sebesar 20 derajat dari permukaan lintasan","Salah. Papan tumpu terpasang rata sejajar dengan permukaan lintasan."],
+      ["Kecepatan horizontal awalan jauh lebih besar dibanding kemampuan otot menghasilkan kecepatan vertikal dalam waktu kontak sangat singkat","Benar. Mencoba menolak 45° justru akan mengerem kecepatan horizontal secara drastis sehingga jarak lompatan memendek."]
+    ],3],
+
+    [25,"Kebugaran Jasmani","C2","superkompensasi","Makna fisiologis dari fase <strong>superkompensasi</strong> dalam teori periodisasi latihan kebugaran jasmani adalah ....",[
+      ["Peningkatan kapasitas fungsional tubuh melampaui tingkat awal setelah melewati kelelahan latihan dan pemulihan yang memadai","Benar. Superkompensasi adalah puncak adaptasi positif yang menjadi momen ideal untuk memberikan stimulus latihan berikutnya."],
+      ["Penurunan performa mendadak akibat beban latihan terlalu ringan dalam jangka panjang","Salah. Penurunan akibat kurang beban atau jeda terlalu lama disebut involusi/detraining."],
+      ["Kondisi denyut jantung tetap berada di atas 180 bpm selama fase pendinginan","Salah. Itu indikasi kelelahan akut atau gangguan pemulihan kardiovaskular."],
+      ["Penghentian total seluruh sintesis protein otot selama 72 jam pascalatihan","Salah. Justru pada fase pemulihan menuju superkompensasi, sintesis protein otot meningkat."]
+    ],0],
+    [26,"Kebugaran Jasmani","C2","zona_hr","Perbedaan sistem energi utama antara latihan <strong>intensitas sedang berdurasi lama (Zona 2–3)</strong> dan <strong>sprint maksimal 10 detik (Zona 5)</strong> adalah ....",[
+      ["Zona 2–3 dominan memakai sistem ATP-PC tanpa oksigen, sedangkan sprint 10 detik memakai sistem oksidatif","Salah. Terbalik: sprint maksimal 10 detik memakai ATP-PC, sedangkan Zona 2–3 memakai sistem aerobik/oksidatif."],
+      ["Zona 2–3 dominan memakai sistem oksidatif aerobik, sedangkan sprint maksimal 10 detik dominan memakai sistem anaerobik alaktasid (ATP-PC)","Benar. Aktivitas eksplosif di bawah 10 detik mengandalkan fosfokreatin (ATP-PC) tanpa oksigen dan minim asam laktat."],
+      ["Keduanya sama-sama mengandalkan pemecahan asam laktat sebagai bahan bakar utama","Salah. Asam laktat dominan pada glikolisis anaerobik berdurasi 30–90 detik, bukan sprint 10 detik atau Zona 2."],
+      ["Zona 2–3 tidak membakar karbohidrat sama sekali, sedangkan sprint 10 detik hanya membakar lemak","Salah. Lemak dominan pada intensitas rendah-sedang, sedangkan sprint memakai ATP-PC dan glikogen."]
+    ],1],
+    [27,"Kebugaran Jasmani","C2",null,"Perbedaan mendasar antara <strong>peregangan dinamis (dynamic stretching)</strong> dan <strong>peregangan statis (static stretching)</strong> dalam sesi latihan adalah ....",[
+      ["Peregangan statis dilakukan sebelum sprint maksimal untuk menambah daya ledak, sedangkan dinamis setelah latihan","Salah. Peregangan statis lama sebelum sprint justru dapat menurunkan sementara daya ledak otot."],
+      ["Peregangan dinamis menahan sendi diam selama 30 detik, sedangkan statis mengayunkan tungkai berulang","Salah. Definisi keduanya terbalik."],
+      ["Peregangan dinamis menggerakkan sendi aktif melalui rentang gerak saat pemanasan, sedangkan statis menahan posisi regang saat pendinginan","Benar. Dinamis menaikkan suhu otot dan kesiapan saraf sebelum latihan; statis efektif merilekskan otot pascalatihan."],
+      ["Peregangan statis hanya melatih otot jantung, sedangkan dinamis hanya melatih tulang rawan","Salah. Keduanya bekerja pada unit otot-tendon dan rentang gerak sendi."]
+    ],2],
+    [28,"Kebugaran Jasmani","C2",null,"Prinsip <strong>spesifisitas (SAID Principle)</strong> dalam penyusunan program kebugaran jasmani menjelaskan bahwa ....",[
+      ["Setiap atlet harus melakukan jenis latihan yang persis sama tanpa memandang cabang olahraga","Salah. Prinsip spesifisitas justru menolak program seragam untuk cabang berbeda."],
+      ["Beban latihan harus diturunkan setiap minggu agar otot tidak beradaptasi","Salah. Beban harus ditingkatkan bertahap (progressive overload), bukan diturunkan terus."],
+      ["Hasil latihan daya tahan aerobik otomatis meningkatkan kekuatan angkat beban maksimal secara setara","Salah. Latihan aerobik dominan mengadaptasi serabut otot tipe I, bukan kekuatan maksimal tipe IIb."],
+      ["Tubuh akan beradaptasi secara khusus sesuai jenis beban, pola gerak, dan sistem energi yang dilatih","Benar. SAID (Specific Adaptation to Imposed Demands) berarti adaptasi fisiologis sangat spesifik terhadap rangsangan latihannya."]
+    ],3],
+
+    [29,"Bola Voli","C2","rotasi_voli","Berdasarkan aturan posisi (<em>positional fault</em>) bola voli saat peluit servis ditiup, hubungan posisi yang benar bagi pemain belakang posisi 6 (P6) adalah ....",[
+      ["P6 wajib berada lebih ke belakang dari P3, lebih ke kanan dari P5, dan lebih ke kiri dari P1","Benar. P6 terikat relasi depan-belakang dengan P3 serta relasi samping dengan P5 (kiri) dan P1 (kanan)."],
+      ["P6 wajib berada lebih ke belakang dari P4, lebih ke kanan dari P1, dan lebih ke kiri dari P5","Salah. P6 tidak berpasangan langsung dengan P4, dan urutan kanan-kiri terbalik."],
+      ["P6 wajib berada sejajar di depan P3 agar siap menerima servis pendek","Salah. Pemain belakang tidak boleh melewati kaki pasangan depannya saat bola dipukul servis."],
+      ["P6 bebas berdiri di depan garis serang asalkan tidak menyentuh garis tengah","Salah. P6 tetap terikat oleh posisi P3 di depannya saat servis dilakukan."]
+    ],0],
+    [30,"Bola Voli","C2","passing_voli","Pada teknik passing bawah menerima smash keras, mengapa kedua lengan justru harus sedikit ditarik (<em>cushioning</em>) alih-alih diayunkan kuat ke depan?",[
+      ["Untuk mempercepat laju pantulan bola agar langsung menyeberangi net lawan","Salah. Mengayun kuat saat menerima smash keras membuat bola memantul liar keluar lapangan."],
+      ["Untuk meredam energi kinetik bola yang sudah sangat tinggi sehingga pantulan terkendali menuju setter","Benar. Menyerap momentum bola keras menghasilkan arah umpan yang tenang dan terukur."],
+      ["Untuk mengubah titik perkenaan bola dari lengan bawah ke pergelangan tangan","Salah. Titik perkenaan tetap harus di bidang datar lengan bawah, bukan pergelangan."],
+      ["Untuk menghindari pelanggaran double contact pada sentuhan pertama","Salah. Sentuhan pertama saat menerima smash keras bahkan diperbolehkan sedikit ganda dalam satu aksi gerak."]
+    ],1],
+    [31,"Bola Voli","C2",null,"Dalam aturan bola voli FIVB, alasan mengapa seorang <strong>libero</strong> tidak diperbolehkan mengumpan dengan <em>overhand finger pass</em> dari dalam zona depan (area 3 meter) agar langsung di-smash di atas tinggi net adalah ....",[
+      ["Karena libero tidak diperbolehkan menyentuh bola di dalam area 3 meter sama sekali","Salah. Libero boleh menyentuh bola di dalam area 3 meter, bahkan boleh mengumpan dengan passing bawah (bump set)."],
+      ["Karena sentuhan jari libero selalu dianggap sebagai pelanggaran carrying","Salah. Overhand pass libero sah jika dilakukan dari belakang garis 3 meter atau jika bola dipukul di bawah tepi atas net."],
+      ["Untuk membatasi peran libero tetap sebagai spesialis pertahanan tanpa menggantikan fungsi pengumpan utama di zona serang","Benar. Regulasi FIVB membatasi overhand set libero di dalam zona depan agar peran setter tetap terjaga."],
+      ["Karena libero hanya boleh menyentuh bola pada sentuhan ketiga saja","Salah. Libero umumnya mengambil sentuhan pertama (receive/dig) atau kedua (umpan darurat)."]
+    ],2],
+    [32,"Bola Voli","C2",null,"Perbedaan fungsi taktis antara <strong>soft block</strong> (blok lunak/defensif) dan <strong>hard block / stuff block</strong> (blok agresif) dalam bola voli adalah ....",[
+      ["Soft block hanya boleh dilakukan satu pemain, sedangkan hard block wajib tiga pemain","Salah. Keduanya dapat dilakukan oleh satu, dua, maupun tiga blocker."],
+      ["Hard block mengarahkan bola ke atas belakang sendiri, sedangkan soft block menjatuhkan bola ke lapangan sendiri","Salah. Arah pantulan keduanya terbalik."],
+      ["Soft block melarang tangan melewati net, sedangkan hard block mewajibkan tangan menyentuh pita net","Salah. Menyentuh pita atas net tetap merupakan pelanggaran pada semua jenis blok."],
+      ["Soft block memperlambat laju smash agar mudah diambil pertahanan belakang sendiri, sedangkan hard block menekan bola jatuh langsung ke bidang lawan","Benar. Soft block memelankan bola untuk serangan balik (counter-attack), sedangkan hard block langsung mencari poin blok."]
+    ],3],
+
+    [33,"Senam Lantai","C2","guling_depan","Secara biomekanika fisika rotasi, alasan utama tubuh harus <strong>membulat rapat</strong> (lutut ditarik ke dada, dagu menempel sternum) saat berguling pada guling depan adalah ....",[
+      ["Memperkecil momen inersia tubuh sehingga kecepatan sudut putaran meningkat dan bangun ke posisi jongkok menjadi ringan","Benar. Sesuai kekekalan momentum sudut, memperkecil jari-jari massa (momen inersia) langsung meningkatkan kecepatan rotasi."],
+      ["Memperbesar momen inersia agar putaran tubuh melambat di atas matras","Salah. Memperbesar momen inersia justru menghambat putaran sehingga pelaku berhenti telentang."],
+      ["Memindahkan pusat tumpuan berat badan sepenuhnya ke puncak ubun-ubun","Salah. Membulat dan menempelkan dagu justru melindungi ubun-ubun dan mengarahkan tumpuan ke tengkuk."],
+      ["Menghilangkan gaya gesek antara punggung dan matras senam","Salah. Gaya gesek tetap ada, namun bentuk membulat membuat kontak bergulir mulus tanpa benturan datar."]
+    ],0],
+    [34,"Senam Lantai","C2","sikap_lilin","Mengapa pada gerakan <strong>kayang</strong> yang baik, tumpuan dorongan tidak boleh hanya mengandalkan kelentukan pinggang bawah (lumbal) semata, melainkan harus melibatkan bahu dan panggul?",[
+      ["Karena tulang belakang lumbal tidak memiliki kemampuan ekstensi sama sekali","Salah. Lumbal mampu berekstensi, tetapi membebani lumbal sendirian berisiko menjepit bantalan sendi."],
+      ["Untuk mendistribusikan lengkungan secara merata sehingga tidak terjadi tekanan berlebih dan risiko cedera pada ruas tulang punggung bawah","Benar. Mobilitas bahu (fleksi bahu) dan ekstensi panggul membagi beban lengkungan sehingga punggung bawah tetap aman."],
+      ["Agar kedua telapak kaki dapat terangkat lepas dari matras selama kayang","Salah. Pada kayang standar, kedua telapak kaki dan tangan menapak kuat di matras."],
+      ["Untuk memusatkan seluruh berat badan hanya pada kedua ujung jari tangan","Salah. Berat badan dibagi seimbang antara telapak tangan dan telapak kaki."]
+    ],1],
+    [35,"Senam Lantai","C2","meroda","Alasan teknis mengapa gerakan <strong>meroda (cartwheel)</strong> harus dilakukan pada satu garis lurus (bidang frontal) dan bukan melenceng ke depan adalah ....",[
+      ["Agar kedua telapak tangan menyentuh matras secara bersamaan pada satu titik","Salah. Pada meroda, tangan menyentuh matras secara bergantian (1-2-3-4), bukan bersamaan."],
+      ["Agar pinggul tetap tertekuk 90 derajat selama melewati fase terbalik","Salah. Pinggul harus lurus terbuka penuh saat melewati fase vertikal terbalik."],
+      ["Menjaga sumbu rotasi tetap tegak lurus arah gerak sehingga pusat massa melewati langsung di atas tumpuan tangan tanpa jatuh menyamping","Benar. Kesegarisan bidang frontal menjaga keseimbangan vertikal saat fase terbalik."],
+      ["Mengurangi kecepatan putaran agar kaki mendarat bersamaan di akhir gerakan","Salah. Mendarat dua kaki bersamaan adalah ciri round-off, bukan meroda standar."]
+    ],2],
+    [36,"Senam Lantai","C2",null,"Perbedaan mendasar sumber gaya utama antara gerakan <strong>guling lenting (neckspring)</strong> dan <strong>lenting tangan (handspring)</strong> terletak pada ....",[
+      ["Guling lenting tidak menggunakan lecutan tungkai, sedangkan lenting tangan tidak menggunakan tolakan tangan","Salah. Keduanya memakai lecutan tungkai dan tolakan bahu/tangan."],
+      ["Guling lenting dimulai dari berdiri lari cepat, sedangkan lenting tangan dimulai dari tidur telentang","Salah. Terbalik: lenting tangan (handspring) memakai awalan lari/langkah, sedangkan neckspring dimulai dari posisi guling tengkuk."],
+      ["Guling lenting mendarat dengan punggung, sedangkan lenting tangan mendarat dengan jongkok","Salah. Keduanya bertujuan mendarat berdiri tegak/mengeper dengan kedua kaki."],
+      ["Guling lenting memantul dari tumpuan tengkuk/bahu atas disertai lecutan tungkai, sedangkan lenting tangan memantul langsung dari tolakan blok bahu pada posisi handstand","Benar. Neckspring bertumpu di tengkuk/punggung atas sebelum melenting, sedangkan handspring melewati fase handstand tanpa tengkuk menyentuh matras."]
+    ],3],
+
+    [37,"Bola Basket","C2","parabola_shoot","Secara geometri dan fisika, mengapa sudut rilis tembakan bola basket <strong>45°–52°</strong> menghasilkan persentase masuk lebih tinggi dibandingkan tembakan datar 30°?",[
+      ["Sudut masuk yang lebih curam memperbesar luas bukaan efektif lingkaran ring terhadap diameter bola serta memperlunak pantulan","Benar. Pada sudut datar 30°, bukaan ring tampak menyempit elips sehingga ruang toleransi kesalahan sangat kecil."],
+      ["Tembakan 45°–52° mempercepat waktu tempuh bola sehingga penjaga tidak sempat melakukan rebound","Salah. Tembakan ber-arc lebih tinggi justru memiliki waktu melayang sedikit lebih lama."],
+      ["Sudut 45°–52° menghilangkan efek putaran belakang (backspin) pada bola","Salah. Tembakan ideal tetap membutuhkan backspin agar pantulan di ring lebih lunak."],
+      ["Tembakan datar 30° selalu dinyatakan pelanggaran oleh wasit FIBA","Salah. Tidak ada larangan sudut tembakan dalam regulasi basket."]
+    ],0],
+    [38,"Bola Basket","C2","lapangan_basket","Fungsi utama keberadaan garis busur <strong>no-charge semi-circle (restricted area)</strong> berjari-jari 1,25 meter di bawah ring basket adalah ....",[
+      ["Melarang pemain bertahan berdiri di dalam area tersebut lebih dari 3 detik","Salah. Defensive 3 seconds adalah aturan NBA untuk seluruh area paint, bukan fungsi restricted area FIBA."],
+      ["Mencegah pelanggaran offensive charging diberikan ketika kontak terjadi dengan pemain bertahan yang kakinya berada di dalam busur tersebut saat penyerang melompat menembak","Benar. Jika bek berada di dalam restricted area, kontak tubuh saat penetrasi/lay-up tidak dihitung sebagai offensive foul (charging)."],
+      ["Memberikan tambahan 1 poin jika tembakan lay-up dilakukan dari dalam busur","Salah. Semua tembakan di dalam garis 3 poin bernilai 2 poin."],
+      ["Menjadi batas area tempat pemain diperbolehkan melakukan goaltending","Salah. Goaltending dilarang di mana pun posisi pemain."]
+    ],1],
+    [39,"Bola Basket","C2","taktik_basket","Kelemahan struktural utama dari pertahanan <strong>Zone 2-3</strong> yang paling sering dieksploitasi oleh tim penyerang adalah ....",[
+      ["Area tepat di bawah ring (low post) sangat kosong dan tidak terjaga","Salah. Zone 2-3 justru menempatkan 3 pemain di baris bawah untuk menjaga ketat low post dan rebound."],
+      ["Pemain bertahan mudah kelelahan karena harus mengejar satu lawan ke seluruh lapangan","Salah. Mengejar satu lawan ke seluruh lapangan adalah kelemahan man-to-man, bukan zone."],
+      ["Celah terbuka di area high-post (garis lemparan bebas) serta area tembakan 3 poin di sayap dan sudut lapangan","Benar. Karena 3 bek berkumpul di bawah dan 2 di atas, celah high-post dan sudut 3 poin menjadi titik lemah Zone 2-3."],
+      ["Tim bertahan tidak diperbolehkan melakukan fast break setelah merebut bola","Salah. Zone 2-3 justru sering memicu fast break cepat dari bek barisan atas."]
+    ],2],
+    [40,"Bola Basket","C2",null,"Tujuan utama melakukan <strong>backspin</strong> (putaran bola ke belakang) melalui lecutan pergelangan tangan (<em>follow through</em>) saat menembak bola basket adalah ....",[
+      ["Memperkeras pantulan bola dari papan agar memantul jauh ke garis 3 poin","Salah. Pantulan keras justru memperkecil peluang bola masuk ring."],
+      ["Mengubah lintasan bola berbelok ke kiri atau kanan di udara","Salah. Efek belok menyamping dihasilkan oleh sidespin, bukan backspin."],
+      ["Membuat bola meluncur lurus mendatar tanpa lintasan parabola","Salah. Backspin tidak menghilangkan lintasan parabola gravitasi."],
+      ["Meredam energi kinetik saat menyentuh ring atau papan sehingga pantulan menjadi lunak (shooter's touch) dan cenderung jatuh masuk ke dalam ring","Benar. Putaran ke belakang mengurangi kecepatan pantul horizontal sehingga bola lebih mudah jatuh ke dalam keranjang."]
+    ],3],
+
+    /* ==================== C3: MENERAPKAN (20 SOAL: 4 per topik) ==================== */
+    [41,"Atletik","C3","estafet_zona","Dalam estafet 4 &times; 100 m, pelari ke-1 (berlari di tikungan) memegang tongkat di tangan kanan, pelari ke-2 (lintasan lurus) menerima dengan tangan kiri, pelari ke-3 (tikungan) menerima dengan tangan kanan, dan pelari ke-4 menerima dengan tangan kiri. Penerapan pola <strong>kanan-kiri-kanan-kiri</strong> ini bertujuan agar ....",[
+      ["Setiap pelari tidak perlu memindahkan tongkat antartangan saat berlari dan pelari tikungan dapat menyusuri sisi dalam lintasan dengan aman","Benar. Tanpa pindah tangan, ritme sprint terjaga dan pelari tikungan tidak terganggu posisi pelari penerima."],
+      ["Pelari ke-2 dan ke-4 wajib berlari di luar garis lintasan untuk menghindari benturan","Salah. Seluruh pelari wajib tetap berada di dalam lintasan masing-masing."],
+      ["Pelari penerima dapat menggunakan teknik visual sambil menoleh penuh ke belakang","Salah. Estafet 4 x 100 m menerapkan teknik non-visual agar kecepatan puncak tidak turun."],
+      ["Panjang zona tukar dapat diperpanjang menjadi 40 meter khusus pelari tikungan","Salah. Zona tukar tetap 30 meter untuk semua pergantian 4 x 100 m."]
+    ],0],
+    [42,"Atletik","C3","lompat_jauh","Seorang pelompat jauh sering melakukan <em>foul</em> melewati papan tumpu sejauh 20 cm saat bertanding meski saat pemanasan tepat. Penyesuaian teknis paling tepat yang harus diterapkan sebelum percobaan berikutnya adalah ....",[
+      ["Mengurangi kecepatan lari pada 5 meter terakhir agar mudah melihat papan tumpu","Salah. Mengurangi kecepatan merusak momentum horizontal dan memendekkan lompatan."],
+      ["Memundurkan titik awal lintasan (check-mark) sejauh 20 sentimeter dengan mempertahankan ritme dan kecepatan penuh","Benar. Menggeser titik start awalan sejauh selisih foul mempertahankan kecepatan maksimal tanpa merusak irama langkah."],
+      ["Mengubah kaki tumpu dari kaki terkuat menjadi kaki yang lebih lemah","Salah. Mengubah kaki tumpu justru merusak koordinasi dan kekuatan tolakan."],
+      ["Melakukan tolakan 1 meter di belakang papan tumpu agar aman dari foul","Salah. Menolak 1 meter di belakang papan langsung membuang 1 meter jarak efektif lompatan."]
+    ],1],
+    [43,"Atletik","C3",null,"Saat berlari jarak menengah 1.500 meter, seorang pelari membagi tempo dengan berlari sangat cepat pada 300 meter pertama lalu kehabisan napas drastis di putaran kedua. Strategi <em>pacing</em> yang benar untuk diterapkan pada lomba berikutnya adalah ....",[
+      ["Berlari maksimal sejak garis start hingga 800 meter lalu berjalan cepat di sisa jarak","Salah. Berjalan cepat pada 1.500 m membuat catatan waktu sangat buruk."],
+      ["Menjaga ritme sangat lambat hingga 1.300 meter lalu sprint 200 meter terakhir","Salah. Terlalu lambat di awal membuat pelari tertinggal terlalu jauh dari rombongan utama."],
+      ["Menerapkan even pace atau negative split ringan dengan kecepatan stabil dekat ambang aerobik lalu mempercepat pada 300–400 meter terakhir","Benar. Even pace/negative split mencegah akumulasi asam laktat dini sehingga tenaga tetap optimal hingga finis."],
+      ["Menggunakan start jongkok dari balok start agar unggul di 50 meter pertama","Salah. Nomor 1.500 m wajib menggunakan start berdiri, bukan start jongkok."]
+    ],2],
+    [44,"Atletik","C3","tolak_peluru","Saat melakukan tolak peluru gaya O'Brien, setelah meluncur ke belakang menuju balok penahan, urutan rantai kinetik (<em>kinetic chain</em>) yang benar untuk menghasilkan tolakan terjauh adalah ....",[
+      ["Meluruskan lengan terlebih dahulu, lalu memutar pinggul, dan terakhir mendorong kaki belakang","Salah. Urutan dari lengan ke kaki memutus transfer energi dari otot besar tungkai."],
+      ["Melompat tinggi vertikal ke atas sebelum memutar bahu ke arah sektor","Salah. Melompat vertikal sebelum tolakan memecah arah gaya horizontal dan rawan melanggar stop board."],
+      ["Menarik peluru menjauh dari leher ke belakang bahu seperti melempar bola kasti","Salah. Menarik peluru ke belakang bahu melanggar aturan tolak peluru (dianggap melempar/foul)."],
+      ["Mendorong kuat dari kaki belakang, memutar pinggul dan batang tubuh ke depan, lalu diakhiri ekstensi cepat bahu, lengan, dan lecutan jari","Benar. Rantai kinetik proksimal-ke-distal (kaki &rarr; pinggul &rarr; dada &rarr; lengan &rarr; jari) memaksimalkan kecepatan rilis peluru."]
+    ],3],
+
+    [45,"Kebugaran Jasmani","C3","zona_hr","Seorang atlet berusia 20 tahun memiliki Denyut Nadi Istirahat (RHR) 60 bpm. Jika pelatih menetapkan intensitas latihan <strong>70% menggunakan rumus Karvonen</strong>, target denyut nadi latihannya adalah ....",[
+      ["158 denyut per menit","Benar. MHR = 220 - 20 = 200. HRR = 200 - 60 = 140. THR = 60 + (0,70 x 140) = 60 + 98 = 158 bpm."],
+      ["140 denyut per menit","Salah. Angka 140 bpm didapat dari 70% x 200 (metode %MHR biasa), bukan rumus Karvonen."],
+      ["168 denyut per menit","Salah. Angka 168 bpm adalah hasil jika memakai intensitas sekitar 77% pada rumus Karvonen."],
+      ["148 denyut per menit","Salah. Angka 148 bpm tidak sesuai hasil 60 + 98 = 158 bpm."]
+    ],0],
+    [46,"Kebugaran Jasmani","C3",null,"Seorang atlet lompat jauh ingin meningkatkan <strong>daya ledak (power) otot tungkai</strong>. Penerapan metode latihan beban yang paling tepat sesuai prinsip <em>FITT</em> adalah ....",[
+      ["Beban sangat berat 95% 1RM, 1–2 repetisi lambat, istirahat 30 detik","Salah. Beban 95% 1RM melatih kekuatan maksimal, bukan kecepatan-kekuatan (power), dan istirahat 30 detik terlalu singkat."],
+      ["Beban moderat 30%–60% 1RM atau pliometrik (box jump), 4–6 repetisi dilakukan sangat eksplosif, istirahat penuh 2–3 menit","Benar. Power membutuhkan kecepatan kontraksi maksimal dengan pemulihan sistem ATP-PC penuh antarset."],
+      ["Beban ringan 20% 1RM, 30–40 repetisi kontinu, istirahat 20 detik","Salah. Volume tinggi dengan beban ringan melatih daya tahan otot, bukan daya ledak."],
+      ["Latihan statis wall sit selama 3 menit per set tanpa gerakan melompat","Salah. Wall sit melatih daya tahan isometrik, bukan power eksplosif."]
+    ],1],
+    [47,"Kebugaran Jasmani","C3","tes_kebugaran","Seorang siswa memiliki Indeks Massa Tubuh (IMT) 26,5 kg/m2 (kelebihan berat badan) dan ingin menurunkan persentase lemak tubuh secara aman. Penerapan program latihan mingguan yang paling sesuai adalah ....",[
+      ["Sprint maksimal 100 meter setiap hari tanpa hari istirahat dan tanpa latihan kekuatan","Salah. Sprint harian berisiko cedera sendi lutut tinggi bagi individu kelebihan berat badan."],
+      ["Hanya melakukan 200 kali sit-up setiap pagi untuk membakar lemak perut secara lokal","Salah. Konsep spot reduction (pembakaran lemak lokal di perut saja) adalah mitos fisiologis."],
+      ["Kombinasi latihan aerobik berdampak rendah (jalan cepat/sepeda) 4–5 kali/minggu 35–45 menit di Zona 2–3 disertai latihan beban 2 kali/minggu","Benar. Kombinasi aerobik berdampak rendah dan latihan kekuatan menjaga massa otot sekaligus memicu defisit energi aman."],
+      ["Latihan peregangan statis selama 15 menit dua kali seminggu tanpa latihan kardio","Salah. Peregangan statis tidak membakar kalori cukup besar untuk menurunkan lemak tubuh."]
+    ],2],
+    [48,"Kebugaran Jasmani","C3","superkompensasi","Dalam sebuah program latihan, atlet berlatih sangat berat pada Senin dan Selasa, namun pada Rabu tubuh masih terasa sangat lelah dan nyeri otot (DOMS). Penerapan jadwal latihan paling tepat pada hari Rabu adalah ....",[
+      ["Menambah beban latihan 20% lebih berat agar otot cepat terbiasa","Salah. Menambah beban saat masih lelah berat memicu overtraining dan cedera."],
+      ["Menghentikan seluruh olahraga selama tiga minggu penuh","Salah. Istirahat tiga minggu memicu penurunan kebugaran (reversibility/detraining)."],
+      ["Melakukan tes 1RM (beban maksimal) untuk seluruh otot tubuh","Salah. Tes 1RM saat kondisi DOMS berisiko tinggi merobek serabut otot."],
+      ["Menerapkan pemulihan aktif (active recovery) berupa jalan santai, bersepeda ringan, atau mobilitas pada Zona 1","Benar. Active recovery memperlancar aliran darah untuk pembersihan metabolit dan mempercepat pemulihan menuju superkompensasi."]
+    ],3],
+
+    [49,"Bola Voli","C3","lapangan_voli","Dalam situasi permainan bola voli, pemain belakang posisi 1 ingin melakukan serangan keras (<em>back-row attack</em>). Penerapan teknik yang sah agar tidak dinyatakan pelanggaran oleh wasit adalah ....",[
+      ["Melakukan tolakan melompat dari belakang garis serang 3 meter tanpa menginjak garis, lalu boleh mendarat di dalam zona depan setelah memukul bola","Benar. Aturan FIVB mengizinkan pemain belakang mendarat di dalam zona depan selama titik tolaknya sepenuhnya di belakang garis 3 meter."],
+      ["Melakukan tolakan tepat di atas garis serang 3 meter asalkan bola dipukul di bawah net","Salah. Menginjak garis 3 meter saat menolak lalu memukul bola di atas tinggi net tetap pelanggaran; memukul di bawah net bukan smash efektif."],
+      ["Melakukan tolakan di dalam zona depan asalkan tidak mendarat melewati garis tengah","Salah. Pemain belakang dilarang menolak di dalam zona depan untuk memukul bola di atas tinggi net."],
+      ["Melakukan tolakan di belakang garis 3 meter dan wajib mendarat kembali di belakang garis 3 meter","Salah. Tidak ada keharusan mendarat kembali di belakang garis 3 meter."]
+    ],0],
+    [50,"Bola Voli","C3",null,"Saat lawan melancarkan servis <em>jump float</em> yang melayang tidak beraturan ke arah bahu kanan penerima, penerapan teknik <em>receive</em> yang paling aman dan akurat adalah ....",[
+      ["Memaksakan passing bawah rendah sambil menjatuhkan diri ke samping","Salah. Bola setinggi bahu sulit dikontrol dengan passing bawah rendah secara stabil."],
+      ["Menggunakan passing atas (overhand receive) dengan jari kaku-terkontrol atau melangkah mundur cepat untuk mengambil dengan passing bawah di depan badan","Benar. Di aturan FIVB modern, overhand receive diperbolehkan (termasuk sedikit double contact pada sentuhan pertama) atau mundur satu langkah untuk platform bawah."],
+      ["Menangkap bola sejenak lalu mengarahkannya ke setter agar tidak liar","Salah. Menangkap bola tetap merupakan pelanggaran carrying meski pada sentuhan pertama."],
+      ["Membiarkan bola memantul sekali ke lantai sebelum diambil oleh libero","Salah. Bola yang menyentuh lantai langsung menjadi poin bagi tim servis."]
+    ],1],
+    [51,"Bola Voli","C3",null,"Ketika seorang <em>outside hitter</em> menerima umpan bola yang terlalu dekat (mepet) ke net dan sudah dihadang dua blocker rapat lawan, penerapan teknik pukulan paling cerdas adalah ....",[
+      ["Memukul bola keras tegak lurus ke bawah tepat di tengah dada blocker","Salah. Memukul lurus ke tengah blok rapat hampir pasti memantul balik menjadi poin blok lawan."],
+      ["Mendorong bola dengan telapak tangan terbuka selama satu detik melewati blok","Salah. Mendorong lama melanggar aturan carrying/catch."],
+      ["Melakukan pukulan wipe/tool (mengarahkan bola menyentuh sisi luar tangan blocker agar keluar) atau tip/dink halus ke ruang kosong di belakang blok","Benar. Memanfaatkan tepi luar tangan blocker (block out) atau menempatkan bola ke area kosong mengatasi blok ganda rapat."],
+      ["Melompat sambil memegang pita atas net agar badan tidak jatuh ke area lawan","Salah. Memegang atau menyentuh pita atas net merupakan net fault."]
+    ],2],
+    [52,"Bola Voli","C3","rotasi_voli","Pada formasi penyerangan bola voli <strong>5-1</strong> (1 setter dan 5 penyerang), ketika setter berada pada posisi rotasi belakang (P1, P6, atau P5), penerapan strategi yang benar saat bola servis lawan dipukul adalah ....",[
+      ["Setter tetap diam di garis belakang dan menyerahkan tugas umpan kepada middle blocker","Salah. Dalam sistem 5-1, setter tetap menjadi pengumpan utama meski berada di barisan belakang."],
+      ["Setter langsung berdiri di depan net sebelum peluit servis berbunyi","Salah. Berdiri di depan pasangan depannya sebelum servis dipukul melanggar positional fault."],
+      ["Setter digantikan oleh libero selama berada di barisan belakang","Salah. Libero tidak menggantikan setter; libero biasanya menggantikan middle blocker."],
+      ["Setter berdiri sah di belakang pasangan depannya saat servis, lalu segera melakukan penetrasi (lari masuk) ke dekat net posisi 2–3 setelah bola dipukul servis","Benar. Penetrasi setter dari belakang menjaga tiga penyerang depan tetap aktif sekaligus mematuhi aturan posisi."]
+    ],3],
+
+    [53,"Senam Lantai","C3","guling_depan","Saat melatih pemula yang terus mengalami kesulitan berguling lurus pada <strong>guling depan</strong> karena tubuh selalu miring ke kanan, intervensi latihan paling tepat yang diterapkan adalah ....",[
+      ["Memeriksa kesejajaran tumpuan kedua telapak tangan dan bahu serta menggunakan bidang matras miring (incline mat) untuk membantu momentum lurus","Benar. Kemiringan arah guling umumnya disebabkan tekanan satu tangan lebih kuat; matras miring membantu ritme dan kesimetrisan dorongan."],
+      ["Meminta siswa menolak lebih kuat menggunakan tangan kanan saja","Salah. Menolak lebih kuat di tangan kanan justru makin membelokkan arah guling ke kiri/miring."],
+      ["Meminta siswa mendongakkan kepala ke depan agar bisa melihat ujung matras","Salah. Mendongakkan kepala memicu tumpuan dahi/kepala dan berbahaya bagi leher."],
+      ["Menghilangkan penggunaan matras agar siswa merasakan lantai yang datar","Salah. Berlatih guling depan tanpa matras sangat berbahaya bagi tulang belakang."]
+    ],0],
+    [54,"Senam Lantai","C3",null,"Dalam pelaksanaan <strong>guling belakang (backward roll)</strong> dari posisi jongkok, penerapan posisi telapak tangan yang paling tepat sebelum punggung menyentuh matras adalah ....",[
+      ["Kedua lengan lurus ke depan memegang ujung jari kaki hingga putaran selesai","Salah. Tangan di ujung kaki tidak dapat membantu mendorong matras untuk melindungi leher."],
+      ["Kedua siku ditekuk dengan telapak tangan terbuka menghadap ke atas di samping telinga, siap menumpu dan mendorong matras saat pinggul melewati kepala","Benar. Tumpuan kuat kedua tangan di samping telinga mengangkat beban dari leher dan mendorong tubuh kembali ke posisi jongkok."],
+      ["Kedua telapak tangan diletakkan di belakang pinggul untuk menahan jatuhan badan","Salah. Menahan jatuhan dengan tangan di belakang pinggul menghentikan momentum rotasi."],
+      ["Kedua lengan disilangkan rapat di depan dada sepanjang gerakan berguling","Salah. Lengan di dada membuat seluruh beban bertumpu pada leher saat pinggul terangkat."]
+    ],1],
+    [55,"Senam Lantai","C3","meroda","Seorang siswa bertangan dominan kanan memulai gerakan <strong>meroda</strong> ke arah kanan. Urutan tumpuan anggota tubuh yang benar untuk diterapkan pada garis lurus adalah ....",[
+      ["Tangan kiri, tangan kanan, kaki kanan, lalu kaki kiri","Salah. Itu urutan untuk meroda ke arah kiri."],
+      ["Tangan kanan dan kiri bersamaan, lalu kaki kiri dan kanan bersamaan","Salah. Tumpuan bersamaan merusak ritme 1-2-3-4 khas meroda."],
+      ["Tangan kanan, tangan kiri, kaki kiri, lalu kaki kanan","Benar. Meroda ke arah kanan dimulai langkah kaki kanan diikuti tumpuan tangan kanan &rarr; tangan kiri &rarr; kaki kiri &rarr; kaki kanan."],
+      ["Kaki kiri, tangan kanan, kaki kanan, lalu tangan kiri","Salah. Urutan selang-seling kaki dan tangan tidak mungkin membentuk putaran roda."]
+    ],2],
+    [56,"Senam Lantai","C3",null,"Saat melakukan pendaratan (<em>stick landing</em>) setelah gerakan melayang seperti lompat harimau atau guling lenting, penerapan teknik pendaratan paling aman adalah ....",[
+      ["Mendarat dengan tumit terlebih dahulu dengan kedua lutut terkunci lurus sempurna","Salah. Lutut terkunci lurus meneruskan gaya benturan langsung ke sendi lutut dan punggung bawah."],
+      ["Mendarat dengan satu kaki diikuti langkah lari cepat ke depan","Salah. Pendaratan satu kaki berisiko tinggi cedera engkel dan tidak sesuai teknik pendaratan senam."],
+      ["Mendarat dengan kaki terbuka sangat lebar melebihi dua kali lebar bahu","Salah. Kaki terlalu lebar mengurangi stabilitas engkel dan memicu ketidakseimbangan."],
+      ["Mendarat dengan ujung telapak kaki dilanjutkan tumit secara mengeper (fleksi lutut dan pinggul terkontrol) serta lengan lurus ke depan menjaga keseimbangan","Benar. Mekanisme mengeper (shock absorption) meredam gaya impak secara aman dan terkendali."]
+    ],3],
+
+    [57,"Bola Basket","C3","waktu_basket","Sebuah tim basket menguasai bola di <em>backcourt</em> sendiri. Pada detik ke-6 penguasaan bola, pemain penyerang memantulkan bola melewati garis tengah, tetapi salah satu kakinya masih berada di <em>backcourt</em> saat menangkap bola kembali. Penerapan aturan <strong>8 detik</strong> yang benar adalah ....",[
+      ["Hitungan 8 detik tetap berjalan sampai kedua kaki pemain penguasa bola dan bola sepenuhnya berada di area frontcourt","Benar. Menurut FIBA, bola baru dianggap masuk frontcourt bila bola dan kedua kaki pemain yang menguasainya telah sepenuhnya melewati garis tengah."],
+      ["Hitungan 8 detik langsung berhenti begitu bola memantul sekali di frontcourt","Salah. Selama salah satu kaki pemain masih di backcourt, bola belum sah masuk frontcourt."],
+      ["Wasit langsung meniup pelanggaran backcourt violation pada detik ke-6","Salah. Belum terjadi backcourt violation karena bola belum pernah sah berada di frontcourt sebelumnya."],
+      ["Hitungan 8 detik direset kembali menjadi 8 detik baru","Salah. Tidak ada reset 8 detik kecuali terjadi pelanggaran atau perebutan bola oleh lawan."]
+    ],0],
+    [58,"Bola Basket","C3","taktik_basket","Dalam skema serangan <strong>Pick-and-Roll</strong>, ketika pemain bertahan yang menjaga <em>ball handler</em> memilih strategi <em>go under</em> (melintas di bawah screen untuk menutup penetrasi), keputusan paling efektif bagi <em>ball handler</em> yang memiliki akurasi tembakan baik adalah ....",[
+      ["Tetap memaksakan dribble menabrak dua pemain bertahan di bawah ring","Salah. Menabrak dua penjaga memperbesar risiko kehilangan bola atau offensive foul."],
+      ["Langsung melepaskan tembakan jump shot terbuka (pull-up jumper) dari belakang screen","Benar. Strategi go under sengaja memberi ruang di belakang screen; hukuman terbaiknya adalah tembakan langsung terbuka."],
+      ["Berhenti dribble lalu mengoper mundur kembali ke area backcourt","Salah. Mengoper kembali ke backcourt melanggar aturan backcourt violation."],
+      ["Melakukan pivot di tempat selama 6 detik sambil menunggu screen kedua","Salah. Menahan bola 5 detik dalam penjagaan ketat berbuah pelanggaran 5-second closely guarded."]
+    ],1],
+    [59,"Bola Basket","C3",null,"Saat menerima bola di sisi kanan ring dalam posisi bergerak cepat (<em>catch on the move</em>), seorang pemain melakukan <strong>zero step (gather step)</strong> sesuai aturan FIBA terbaru. Jumlah langkah sah maksimal yang masih boleh diambilnya setelah <em>gather step</em> sebelum melepaskan tembakan atau operan adalah ....",[
+      ["Tiga langkah tambahan selama tidak melakukan dribble lagi","Salah. Tiga langkah setelah gather step adalah pelanggaran travelling."],
+      ["Satu langkah saja karena gather step sudah dihitung sebagai langkah pertama","Salah. Gather step (langkah 0) tidak dihitung sebagai langkah pertama dalam regulasi FIBA sejak 2017."],
+      ["Dua langkah (langkah 1 dan langkah 2) sebelum melepaskan bola","Benar. Aturan gather step FIBA mengizinkan langkah 0 saat menguasai bola diikuti maksimal 2 langkah sebelum menembak/mengoper."],
+      ["Tidak boleh melangkah lagi dan wajib langsung melompat di tempat","Salah. Pemain tetap berhak atas dua langkah setelah gather step."]
+    ],2],
+    [60,"Bola Basket","C3",null,"Ketika seorang pemain bertahan berada dalam posisi penjagaan ideal (<em>legal guarding position</em>) menghadapi lawan yang lebih cepat, penerapan teknik gerak kaki (<em>defensive slide</em>) yang benar adalah ....",[
+      ["Menyilangkan kedua kaki cepat agar langkah lebih panjang","Salah. Menyilangkan kaki membuat bek mudah kehilangan keseimbangan saat penyerang melakukan crossover."],
+      ["Berdiri tegak lurus dengan lutut lurus agar mudah memblok tembakan","Salah. Posisi pusat massa terlalu tinggi membuat bek lambat bereaksi terhadap penetrasi."],
+      ["Melompat tinggi setiap kali penyerang melakukan tipuan bahu (pump fake)","Salah. Terpancing pump fake membuat bek mudah dilewati atau melakukan shooting foul."],
+      ["Menjaga pusat massa rendah, lutut ditekuk, dan menggeser kaki selebar bahu tanpa menyilangkan kaki sambil mendorong dari kaki belakang","Benar. Defensive slide rendah menjaga stabilitas lateral dan kecepatan perubahan arah."]
+    ],3],
+
+    /* ==================== C4: MENGANALISIS (20 SOAL: 4 per topik) ==================== */
+    [61,"Atletik","C4","start_jongkok","Seorang sprinter 100 meter selalu berdiri tegak terlalu dini pada jarak 10 meter pertama setelah meninggalkan balok start. Analisis dampak biomekanis paling akurat dari kesalahan tersebut adalah ....",[
+      ["Sudut gaya dorong berubah terlalu cepat ke arah vertikal sehingga fase percepatan horizontal (acceleration phase) terpotong dan kecepatan puncak tidak tercapai optimal","Benar. Sprinter idealnya menegakkan badan secara progresif hingga 25–35 m agar gaya dorong horizontal maksimal."],
+      ["Frekuensi langkah otomatis meningkat drastis sehingga waktu tempuh 100 m menjadi lebih cepat","Salah. Tegak terlalu dini justru menghambat akselerasi dan memperburuk waktu tempuh."],
+      ["Otot paha belakang (hamstring) tidak bekerja sama sekali pada 30 meter pertama","Salah. Hamstring tetap bekerja, bahkan risiko ketegangannya meningkat saat transisi postur mendadak."],
+      ["Pelari langsung didiskualifikasi karena melanggar aturan posisi start World Athletics","Salah. Tidak ada aturan diskualifikasi untuk posisi tubuh yang tegak lebih cepat setelah start."]
+    ],0],
+    [62,"Atletik","C4","lompat_jauh","Dua pelompat jauh memiliki kecepatan awalan identik (9,5 m/s). Pelompat A menolak dengan sudut 21° dan mendarat dengan kaki didorong ke depan, sedangkan Pelompat B menolak 21° tetapi menjatuhkan pantat di pasir 35 cm di belakang bekas tumit. Kesimpulan analitis yang tepat adalah ....",[
+      ["Jarak sah Pelompat B lebih jauh karena bekas pantat tidak dihitung oleh juri","Salah. Juri mengukur bekas bagian tubuh mana pun yang paling dekat dengan papan tumpu."],
+      ["Pelompat A mencatat jarak sah lebih jauh karena posisi pendaratan efektif meminimalkan kehilangan jarak dari titik jatuh tumit","Benar. Meski lintasan parabola sama, jatuhnya pantat di belakang tumit langsung memotong hasil ukur Pelompat B sebesar 35 cm."],
+      ["Keduanya mencatat jarak sah yang persis sama karena kecepatan awalan dan sudut tolakan identik","Salah. Hasil ukur lompat jauh ditentukan oleh bekas terdekat di pasir, bukan sekadar lintasan pusat massa."],
+      ["Pelompat A dinyatakan foul karena mendorong kedua kaki terlalu jauh ke depan","Salah. Mendorong tungkai ke depan saat mendarat adalah teknik pendaratan yang sah dan dianjurkan."]
+    ],1],
+    [63,"Atletik","C4","estafet_zona","Pada estafet 4 &times; 100 m, pelari penerima berulang kali harus melambat di tengah zona tukar karena pelari pemberi belum mencapainya. Analisis penyebab kesalahan teknis yang paling mungkin terjadi adalah ....",[
+      ["Tongkat estafet terlalu berat sehingga pelari pemberi tidak mampu mengayunkan lengan","Salah. Berat tongkat standar hanya minimal 50 gram dan sama bagi semua pelari."],
+      ["Zona tukar 30 meter terlalu pendek untuk lari kecepatan penuh","Salah. Zona 30 meter justru dirancang khusus agar kedua pelari bertemu pada kecepatan puncak."],
+      ["Jarak tanda check-mark dipasang terlalu jauh sehingga pelari penerima mulai berlari terlalu cepat sebelum pelari pemberi cukup dekat","Benar. Check-mark yang terlalu jauh membuat penerima lari lebih awal dan terpaksa mengerem menunggu pemberi."],
+      ["Pelari penerima menggunakan teknik non-visual sehingga gagal melihat garis akhir zona","Salah. Teknik non-visual justru standar 4 x 100 m; masalah utamanya adalah kalibrasi jarak check-mark."]
+    ],2],
+    [64,"Atletik","C4",null,"Mengapa pada lari jarak jauh (10.000 m atau maraton), teknik pendaratan kaki yang terlalu jauh di depan pusat massa tubuh (<em>overstriding</em> dengan hantaman tumit keras) sangat merugikan performa?",[
+      ["Karena overstriding membuat panjang langkah menjadi terlalu pendek dari normal","Salah. Overstriding justru memperpanjang langkah secara paksa di depan pusat massa."],
+      ["Karena overstriding melanggar aturan kontak kaki jalan cepat","Salah. Ini kasus lari jarak jauh, bukan jalan cepat."],
+      ["Karena overstriding menghentikan kerja sistem pernapasan aerobik","Salah. Sistem aerobik tetap berjalan, tetapi efisiensi energinya turun."],
+      ["Karena menciptakan gaya pengereman (braking force) berulang di setiap langkah yang memboroskan energi dan meningkatkan beban benturan pada lutut","Benar. Pendaratan jauh di depan pusat massa menghasilkan gaya reaksi tanah berlawanan arah gerak (pengereman)."]
+    ],3],
+
+    [65,"Kebugaran Jasmani","C4","superkompensasi","Seorang atlet pelari jarak menengah berlatih intensitas tinggi 7 hari seminggu tanpa jeda selama 4 pekan. Hasil tes menunjukkan penurunan VO2Max, denyut nadi istirahat naik 12 bpm dari normal, dan gangguan tidur. Analisis kondisi fisiologis yang terjadi adalah ....",[
+      ["Sindrom overtraining akibat stimulus beban berulang diberikan sebelum tubuh menyelesaikan fase pemulihan","Benar. Kenaikan RHR, penurunan performa, dan gangguan tidur adalah indikator klasik overtraining syndrome."],
+      ["Fase puncak superkompensasi yang menandakan atlet siap bertanding keesokan hari","Salah. Superkompensasi ditandai kenaikan performa dan RHR stabil/rendah, bukan penurunan performa."],
+      ["Fenomena reversibility (detraining) akibat kurangnya frekuensi latihan mingguan","Salah. Detraining terjadi karena tidak berlatih, sedangkan atlet ini berlatih berlebihan."],
+      ["Adaptasi normal hipertrofi jantung atlet (athlete's heart)","Salah. Athlete's heart justru ditandai penurunan denyut nadi istirahat (bradikardia), bukan kenaikan 12 bpm."]
+    ],0],
+    [66,"Kebugaran Jasmani","C4","zona_hr","Dua siswa berusia sama (17 tahun) berlari dengan kecepatan sama 10 km/jam selama 20 menit. Siswa A mencatat rata-rata detak jantung 135 bpm, sedangkan Siswa B mencatat 172 bpm. Analisis kebugaran kardiorespirasi yang paling tepat adalah ....",[
+      ["Siswa B lebih bugar karena jantungnya mampu berdetak lebih cepat saat berlari","Salah. Detak jantung lebih tinggi pada beban kerja sama menunjukkan efisiensi jantung lebih rendah."],
+      ["Siswa A memiliki efisiensi kardiorespirasi dan stroke volume lebih baik karena mampu memenuhi kebutuhan oksigen dengan detak jantung lebih rendah","Benar. Jantung yang terlatih memompa lebih banyak darah per detak (stroke volume tinggi) sehingga frekuensi detak lebih rendah pada beban sama."],
+      ["Keduanya memiliki tingkat VO2Max identik karena kecepatan dan durasi larinya sama","Salah. Beban eksternal sama tetapi respons internal (detak jantung) berbeda jauh."],
+      ["Siswa A mengalami kelelahan kronis sehingga jantungnya gagal berdetak cepat","Salah. Detak 135 bpm pada 10 km/jam adalah respons fisiologis efisien bagi pelari terlatih."]
+    ],1],
+    [67,"Kebugaran Jasmani","C4","tes_kebugaran","Seorang pemain bulu tangkis mencatat skor sangat baik pada <em>Cooper Test 12 menit</em>, namun sangat lambat pada <em>Illinois Agility Run</em>. Analisis komponen kebugaran yang perlu segera diperbaiki pelatih adalah ....",[
+      ["Daya tahan kardiorespirasi aerobik karena skor Cooper Test belum cukup","Salah. Skor Cooper Test sangat baik membuktikan daya tahan aerobiknya sudah kuat."],
+      ["Komposisi lemak tubuh bagian atas karena memengaruhi ayunan raket","Salah. Illinois Agility Run tidak mengukur komposisi lemak bagian atas."],
+      ["Kelincahan dinamis, kekuatan eksentris pengereman tungkai, serta koordinasi perubahan arah cepat","Benar. Illinois Agility Run secara spesifik mengungkap kelemahan deselerasi, perubahan arah, dan akselerasi ulang."],
+      ["Daya tahan otot perut statis melalui latihan plank berdurasi lama","Salah. Plank statis tidak langsung memecahkan kelemahan perubahan arah cepat."]
+    ],2],
+    [68,"Kebugaran Jasmani","C4",null,"Mengapa pelaksanaan latihan <strong>kekuatan maksimal</strong> dan <strong>daya tahan aerobik jarak jauh</strong> dalam volume tinggi pada sesi yang sama (<em>concurrent training</em> tanpa pengaturan urutan) sering menghambat pertumbuhan kekuatan otot?",[
+      ["Karena latihan kekuatan merusak kapasitas paru-paru secara permanen","Salah. Latihan kekuatan tidak merusak kapasitas paru-paru."],
+      ["Karena latihan aerobik mengubah serabut otot rangka menjadi otot polos","Salah. Otot rangka tidak pernah berubah menjadi otot polos."],
+      ["Karena tubuh tidak mampu menggunakan glikogen saat melakukan dua latihan berbeda","Salah. Glikogen digunakan pada keduanya, tetapi akar masalahnya adalah konflik jalur sinyal adaptasi."],
+      ["Karena terjadi fenomena interference effect berupa kelelahan neuromuskular serta persaingan jalur sinyal adaptasi seluler antara daya tahan (AMPK) dan hipertrofi/kekuatan (mTOR)","Benar. Interference effect menjelaskan mengapa volume aerobik tinggi berdekatan dengan latihan beban menghambat adaptasi kekuatan/power."]
+    ],3],
+
+    [69,"Bola Voli","C4","passing_voli","Saat menerima servis datar cepat, bola hasil passing bawah seorang pemain selalu melambung sangat tinggi ke arah belakang kepalanya sendiri dan keluar lapangan. Analisis kesalahan biomekanis utamanya adalah ....",[
+      ["Sudut lengan diayunkan terlalu tinggi melewati garis bahu disertai posisi badan terlalu tegak sehingga bidang pantul mengarah ke belakang atas","Benar. Bidang lengan yang melewati bahu mengubah normal permukaan pantul mengarah ke belakang."],
+      ["Kedua lutut ditekuk terlalu rendah dengan posisi lengan lurus di bawah pinggang","Salah. Posisi rendah dan lengan di bawah bahu justru mengarahkan bola ke depan atas menuju setter."],
+      ["Bola mengenai bagian tengah lengan bawah yang rapat sejajar","Salah. Bagian tengah lengan bawah adalah titik perkenaan ideal."],
+      ["Pemain menggeser kaki ke samping sebelum bola datang","Salah. Footwork cepat ke posisi bola justru merupakan teknik yang benar."]
+    ],0],
+    [70,"Bola Voli","C4","rotasi_voli","Pada saat servis dilakukan oleh Tim A, pemain posisi 5 (P5) Tim B berdiri lebih dekat ke garis tengah (net) dibanding kaki pemain posisi 4 (P4) Tim B. Analisis keputusan wasit yang benar adalah ....",[
+      ["Permainan dilanjutkan karena pelanggaran posisi hanya berlaku bagi tim yang melakukan servis","Salah. Aturan positional fault berlaku bagi kedua tim (penyervis maupun penerima) saat bola dipukul."],
+      ["Wasit meniup pelanggaran positional fault terhadap Tim B sehingga Tim A langsung memperoleh 1 poin dan tetap memegang servis","Benar. P5 (belakang kiri) wajib berada lebih jauh dari garis tengah dibanding P4 (depan kiri) saat servis dipukul."],
+      ["Wasit hanya memberi peringatan kartu kuning tanpa menambah poin Tim A","Salah. Positional fault langsung berakibat kehilangan reli (poin bagi lawan)."],
+      ["Servis diulang (replay) karena bola belum melewati bidang atas net","Salah. Pelanggaran posisi dihitung tepat pada momen bola dipukul server, bukan setelah melewati net."]
+    ],1],
+    [71,"Bola Voli","C4",null,"Dalam sebuah reli, blocker Tim A melompat dan ujung jarinya menyentuh bola smash lawan sedikit melewati bidang atas net sebelum bola keluar lapangan di belakang garis akhir Tim A. Analisis aturan yang berlaku adalah ....",[
+      ["Poin untuk Tim A karena bola jatuh di luar garis lapangan","Salah. Sentuhan terakhir terjadi pada blocker Tim A sehingga bola keluar menjadi poin Tim B."],
+      ["Pelanggaran reaching over the net oleh blocker Tim A karena tangan melewati net","Salah. Blocker sah menjangkau melewati net setelah penyerang lawan melakukan pukulan serang."],
+      ["Poin untuk Tim B (block out) karena sentuhan terakhir bola dilakukan oleh blocker Tim A sebelum bola jatuh di luar lapangan","Benar. Sentuhan blok tetap dihitung sebagai sentuhan terakhir penentu bola keluar (out), meski tidak dihitung dalam jatah 3 sentuhan tim."],
+      ["Reli diulang karena sentuhan blok tidak dihitung sebagai sentuhan sah","Salah. Sentuhan blok tidak mengurangi jatah 3 sentuhan jika bola kembali ke area sendiri, tetapi tetap menentukan status in/out."]
+    ],2],
+    [72,"Bola Voli","C4",null,"Analisis statistik menunjukkan Tim X memiliki persentase <em>receive</em> sempurna hanya 25%, sehingga setter terus berlari jauh dari net. Dampak taktis berantai yang paling langsung terjadi pada serangan Tim X adalah ....",[
+      ["Middle blocker Tim X justru lebih sering melakukan serangan cepat (quick attack)","Salah. Serangan quick membutuhkan umpan receive akurat dekat net."],
+      ["Blocker lawan tidak diperbolehkan melakukan blok ganda saat receive buruk","Salah. Justru blocker lawan sangat mudah membaca dan menyusun blok ganda."],
+      ["Libero Tim X terpaksa mengambil alih tugas smash di posisi 4","Salah. Libero dilarang melakukan smash di atas tinggi net."],
+      ["Variasi serangan cepat di tengah hilang dan serangan mudah terbaca mengarah ke bola tinggi di sisi luar (out-of-system), memudahkan blok ganda lawan","Benar. Receive buruk mematikan opsi quick attack sehingga pertahanan blok lawan dapat fokus mengunci sisi luar."]
+    ],3],
+
+    [73,"Senam Lantai","C4","guling_depan","Seorang siswa mengeluhkan nyeri di bagian leher belakang setiap kali selesai melakukan latihan <strong>guling depan</strong>. Setelah diamati, kepalanya tampak menengadah sesaat sebelum berguling. Analisis penyebab cedera tersebut adalah ....",[
+      ["Posisi kepala menengadah memindahkan beban tumpuan dari tengkuk/punggung atas ke puncak kepala (ubun-ubun) sehingga terjadi gaya tekan aksial berlebih pada ruas tulang leher","Benar. Gaya kompresi vertikal pada tulang leher (servikal) akibat tidak menempelkan dagu ke dada adalah penyebab utama nyeri/cedera leher."],
+      ["Matras senam terlalu tipis sehingga kaki tidak dapat menolak kuat","Salah. Akar masalah pada kasus ini adalah posisi kepala menengadah, bukan ketebalan matras semata."],
+      ["Kedua lutut terlalu rapat menempel dada saat berguling","Salah. Menarik lutut rapat ke dada justru mempercepat putaran yang aman."],
+      ["Kedua telapak tangan diletakkan selebar bahu di depan kaki","Salah. Posisi tangan selebar bahu adalah teknik tumpuan yang benar."]
+    ],0],
+    [74,"Senam Lantai","C4","sikap_lilin","Pada saat melakukan <strong>sikap lilin</strong>, kedua tungkai seorang siswa terus jatuh ke arah belakang melewati kepalanya. Analisis penyebab kesalahan keseimbangan tersebut adalah ....",[
+      ["Kedua tangan menopang pinggang terlalu kuat sehingga pinggul terdorong ke depan","Salah. Jika pinggul terdorong ke depan, tungkai justru jatuh ke depan/bawah, bukan ke belakang melewati kepala."],
+      ["Garis pusat gravitasi tungkai dan panggul bergeser melewati batas belakang bidang tumpuan pundak disertai kurangnya kontrol otot inti","Benar. Keseimbangan tercapai hanya jika proyeksi CoM berada tepat di atas bidang tumpuan pundak."],
+      ["Otot perut berkontraksi terlalu kuat sehingga punggung melengkung ke depan","Salah. Kontraksi otot inti justru menstabilkan garis vertikal tubuh."],
+      ["Kepala diangkat menjauh dari matras sehingga pandangan melihat ujung kaki","Salah. Mengangkat kepala justru menarik beban ke depan, bukan membuat kaki jatuh ke belakang."]
+    ],1],
+    [75,"Senam Lantai","C4",null,"Pada gerakan <strong>guling lenting (neckspring)</strong>, pelaku gagal mendarat berdiri dan justru jatuh terduduk di matras. Analisis kesalahan kombinasi fase yang paling tepat adalah ....",[
+      ["Tolakan tangan terlalu kuat sehingga tubuh melayang terlalu tinggi","Salah. Tolakan kuat justru membantu pelaku mendarat berdiri dengan mudah."],
+      ["Dagu menempel dada terlalu rapat pada awal gulingan","Salah. Dagu menempel dada di awal adalah teknik aman sebelum fase lecutan."],
+      ["Lecutan kedua tungkai dilakukan terlalu lambat (ke atas vertikal, bukan 45° ke depan atas) dan kurang sinkron dengan tolakan kedua tangan","Benar. Lecutan yang terlambat atau terlalu tegak gagal memindahkan pusat massa ke atas kedua kaki saat mendarat."],
+      ["Kedua kaki dirapatkan selama fase melayang di udara","Salah. Merapatkan kedua kaki adalah teknik yang benar pada guling lenting."]
+    ],2],
+    [76,"Senam Lantai","C4",null,"Ketika seorang pesenam melakukan <strong>handstand</strong> dan tubuhnya mulai condong jatuh ke arah punggung (<em>overbalance</em>), mekanisme koreksi mikro yang benar tanpa melangkah adalah ....",[
+      ["Mengangkat pangkal telapak tangan agar berat berpindah ke siku","Salah. Mengangkat pangkal telapak tangan mengurangi stabilitas tumpuan."],
+      ["Menekuk kedua lutut tajam ke arah dada agar tubuh cepat turun","Salah. Menekuk lutut mengubah bentuk tubuh dan tidak mengoreksi overbalance."],
+      ["Mendorong lantai menggunakan pangkal telapak tangan (heel of hand)","Salah. Mendorong pangkal telapak tangan justru menambah dorongan jatuh ke arah punggung."],
+      ["Menekan kuat ujung jari-jari tangan ke matras disertai sedikit fleksi bahu untuk mengembalikan pusat massa ke tengah tumpuan","Benar. Tekanan kuat ujung jari (finger-tip pressure) menghasilkan torsi balik untuk mencegah jatuh ke arah punggung."]
+    ],3],
+
+    [77,"Bola Basket","C4","waktu_basket","Sisa waktu shot clock tinggal 3 detik. Pemain A menembak, bola menyentuh sisi papan pantul (<em>backboard</em>) tanpa menyentuh ring, lalu ditangkap kembali oleh rekan setimnya (Pemain B) saat shot clock berbunyi 0 detik. Analisis keputusan wasit FIBA adalah ....",[
+      ["Pelanggaran 24-second shot clock violation karena bola tidak menyentuh ring sebelum waktu habis","Benar. Shot clock hanya berhenti/reset apabila bola menyentuh ring, bukan sekadar menyentuh papan pantul."],
+      ["Shot clock direset menjadi 14 detik karena terjadi offensive rebound dari papan pantul","Salah. Reset 14 detik hanya berlaku jika tembakan mengenai ring."],
+      ["Permainan tetap lanjut 24 detik baru karena penguasaan bola berpindah ke Pemain B","Salah. Pemain B adalah rekan satu tim, bukan pergantian penguasaan bola ke lawan."],
+      ["Terjadi jump ball antara Pemain B dan pemain bertahan terdekat","Salah. Tidak ada situasi held ball; ini murni pelanggaran shot clock."]
+    ],0],
+    [78,"Bola Basket","C4","taktik_basket","Tim A tertinggal 4 poin melawan Tim B yang sangat dominan di area bawah ring namun memiliki akurasi lemparan bebas buruk (45%) dan akurasi 3 poin sangat rendah. Analisis kelemahan pertahanan man-to-man Tim A jika terus membiarkan duel satu lawan satu di <em>low post</em> adalah ....",[
+      ["Tim B akan terpaksa menembak dari garis 3 poin secara terus-menerus","Salah. Justru duel 1v1 di low post memberi Tim B keunggulan di area terkuatnya."],
+      ["Pemain big man Tim B akan mudah mencetak poin persentase tinggi di bawah ring serta memancing foul trouble bagi pemain inti Tim A","Benar. Membiarkan 1v1 di low post melawan tim dominan paint area sangat merugikan dan rawan foul."],
+      ["Tim A akan otomatis mendapatkan keunggulan rebound ofensif","Salah. Dominasi big man lawan di low post justru menyulitkan rebound Tim A."],
+      ["Kecepatan tempo permainan Tim A akan meningkat dua kali lipat","Salah. Permainan post-up justru memperlambat tempo permainan."]
+    ],1],
+    [79,"Bola Basket","C4","parabola_shoot","Seorang penembak bola basket sering mendapati tembakannya meleset pendek mengenai bibir depan ring (<em>front rim</em>) terutama pada kuarter keempat. Analisis faktor biomekanika dan fisiologis yang paling akurat adalah ....",[
+      ["Sudut rilis tembakan terlalu tinggi mencapai 65 derajat di semua kuarter","Salah. Jika terjadi khusus di kuarter keempat, faktor utamanya adalah kelelahan tungkai."],
+      ["Tangan penyeimbang (guide hand) mendorong bola terlalu kuat ke depan","Salah. Dorongan guide hand umumnya membuat bola melenceng ke kiri atau kanan, bukan pendek."],
+      ["Kelelahan otot tungkai pada kuarter keempat mengurangi dorongan vertikal kaki sehingga energi rilis berkurang dan lintasan bola memendek","Benar. Tembakan basket bersumber besar dari tenaga kaki; kelelahan kuarter keempat menurunkan daya dorong sehingga bola jatuh pendek di front rim."],
+      ["Tekanan udara bola basket berkurang drastis selama pertandingan berlangsung","Salah. Tekanan udara bola basket tidak berubah signifikan dalam 40 menit."]
+    ],2],
+    [80,"Bola Basket","C4","lapangan_basket","Dalam sebuah penetrasi cepat, penyerang melompat dari luar <em>restricted area</em> dan bertabrakan dengan dada pemain bertahan yang berdiri diam sempurna dengan kedua kaki menapak di luar <em>restricted area</em> sebelum penyerang mulai melompat. Analisis keputusan wasit adalah ....",[
+      ["Blocking foul terhadap pemain bertahan karena terjadi kontak keras di dada","Salah. Bek telah membangun legal guarding position lebih dulu di luar restricted area."],
+      ["Tidak ada pelanggaran (play on) karena kontak terjadi di luar garis 3 poin","Salah. Kontak keras menabrak bek yang sudah posisi sah tetap merupakan pelanggaran."],
+      ["Technical foul bagi kedua pemain karena saling bertabrakan","Salah. Technical foul adalah pelanggaran nonsportif/perilaku, bukan kontak permainan."],
+      ["Offensive foul (charging) terhadap penyerang karena bek telah memiliki legal guarding position di luar restricted area sebelum fase lompatan","Benar. Semua syarat sah charging terpenuhi: bek diam, menghadap penyerang, di luar restricted area sebelum penyerang melompat."]
+    ],3],
+
+    /* ==================== C5: MENGEVALUASI (20 SOAL: 4 per topik) ==================== */
+    [81,"Atletik","C5","estafet_zona","Sebuah tim estafet 4 &times; 100 m memiliki 4 pelari: P1 (start sangat eksplosif, jago tikungan), P2 (kecepatan puncak tertinggi di lintasan lurus), P3 (kuat di tikungan, stamina baik), P4 (mental kuat, finis sangat cepat). Evaluasi penempatan urutan pelari paling optimal adalah ....",[
+      ["P1 di posisi 1, P2 di posisi 2, P3 di posisi 3, dan P4 di posisi 4 (anchor)","Benar. Posisi 1 butuh start blok & tikungan; posisi 2 butuh pelari tercepat di lurus terpanjang (~120 m); posisi 3 spesialis tikungan; posisi 4 anchor bermental kuat."],
+      ["P2 di posisi 1, P4 di posisi 2, P1 di posisi 3, dan P3 di posisi 4","Salah. Menempatkan P2 di posisi 1 menyia-nyiakan spesialisasi start P1 dan kemampuan lurus P2."],
+      ["P4 di posisi 1, P3 di posisi 2, P2 di posisi 3, dan P1 di posisi 4","Salah. P2 lebih efektif di lintasan lurus posisi 2 dibanding tikungan posisi 3."],
+      ["P3 di posisi 1, P1 di posisi 2, P4 di posisi 3, dan P2 di posisi 4","Salah. P1 paling unggul di start blok posisi 1, bukan di lintasan lurus posisi 2."]
+    ],0],
+    [82,"Atletik","C5","lompat_jauh","Pelatih mengevaluasi dua opsi perbaikan untuk pelompat jauh yang sering menginjak plastisin <em>foul</em> 10 cm: Opsi 1 meminta atlet melihat papan saat 3 langkah terakhir; Opsi 2 memundurkan <em>check-mark</em> 10 cm dan melatih konsistensi ritme langkah tanpa melihat papan. Evaluasi terbaik adalah ....",[
+      ["Opsi 1 lebih unggul karena memastikan mata atlet melihat papan sehingga foul mustahil terjadi","Salah. Melihat ke bawah pada 3 langkah terakhir memicu pengereman kecepatan dan merusak sudut tolakan."],
+      ["Opsi 2 jauh lebih efektif karena menjaga postur kepala tegak, mempertahankan kecepatan horizontal maksimal, dan menyelesaikan akar masalah konsistensi langkah","Benar. Kalibrasi check-mark tanpa melihat papan adalah standar kepelatihan atletik modern."],
+      ["Kedua opsi sama buruknya karena atlet seharusnya mengubah gaya melayang di udara","Salah. Gaya melayang di udara tidak ada hubungannya dengan foul di papan tumpu."],
+      ["Opsi 1 lebih baik khusus untuk atlet pemula agar kecepatan larinya berkurang","Salah. Mengurangi kecepatan sebelum menolak justru melatih kebiasaan buruk."]
+    ],1],
+    [83,"Atletik","C5","tolak_peluru","Seorang atlet tolak peluru bertubuh sangat tinggi dengan koordinasi keseimbangan putaran masih kurang stabil ingin berpindah dari gaya O'Brien ke gaya rotasi (spin) 2 minggu sebelum kejuaraan. Evaluasi keputusan paling rasional bagi pelatih adalah ....",[
+      ["Langsung menyetujui perpindahan ke gaya rotasi karena gaya rotasi pasti menghasilkan jarak lebih jauh","Salah. Tanpa penguasaan teknik berbulan-bulan, gaya rotasi justru memicu banyak foul dan jarak lebih pendek."],
+      ["Meminta atlet menggabungkan setengah gaya O'Brien dan setengah gaya rotasi dalam satu tolakan","Salah. Menggabungkan dua mekanika berbeda secara acak merusak rantai kinetik tolakan."],
+      ["Menunda perpindahan hingga masa persiapan umum (off-season) dan memaksimalkan konsistensi gaya O'Brien untuk kejuaraan 2 minggu lagi","Benar. Perubahan teknik fundamental membutuhkan adaptasi neuromuskular panjang dan tidak boleh dilakukan 2 minggu jelang kompetisi."],
+      ["Menghentikan seluruh latihan teknik dan hanya melakukan lari 5 kilometer setiap hari","Salah. Lari 5 km tidak relevan dengan sistem energi anaerobik alaktasid tolak peluru."]
+    ],2],
+    [84,"Atletik","C5","lompat_tinggi","Dalam kejuaraan lompat tinggi, dua atlet sama-sama gagal di ketinggian 2,05 m dan terakhir berhasil di 2,00 m. Atlet A melewati 2,00 m pada percobaan pertama (total 2 gagal sepanjang lomba), sedangkan Atlet B melewati 2,00 m pada percobaan kedua (total 1 gagal sepanjang lomba). Evaluasi pemenang sah menurut aturan World Athletics adalah ....",[
+      ["Atlet B menang karena memiliki total kegagalan sepanjang lomba lebih sedikit","Salah. Aturan tie-break pertama adalah jumlah percobaan terendah pada ketinggian terakhir yang berhasil dilewati, baru kemudian total kegagalan."],
+      ["Keduanya langsung dinyatakan juara bersama tanpa melihat riwayat percobaan","Salah. Juara bersama hanya terjadi jika seluruh kriteria tie-break identik dan keduanya sepakat tanpa jump-off."],
+      ["Atlet B menang karena percobaan keduanya dilakukan lebih akhir","Salah. Urutan giliran melompat tidak menjadi penentu kemenangan."],
+      ["Atlet A menang karena berhasil melewati ketinggian terakhir yang diselesaikan (2,00 m) dengan jumlah percobaan lebih sedikit","Benar. Kriteria tie-break pertama World Athletics adalah jumlah kegagalan paling sedikit pada ketinggian terakhir yang berhasil dilewati."]
+    ],3],
+
+    [85,"Kebugaran Jasmani","C5","superkompensasi","Seorang pelatih merancang jadwal latihan pekan menjelang kejuaraan (<em>tapering</em>) dengan menurunkan volume latihan sebesar 40%–50%, namun tetap mempertahankan intensitas latihan tinggi dalam durasi singkat. Evaluasi ilmiah terhadap rancangan tersebut adalah ....",[
+      ["Sangat tepat, karena penurunan volume menghilangkan kelelahan akumulatif sementara intensitas terjaga mencegah penurunan adaptasi neuromuskular","Benar. Strategi tapering ilmiah menurunkan volume sambil menjaga intensitas untuk mencapai puncak performa (peaking)."],
+      ["Keliru, karena menurunkan volume 40% pasti langsung menurunkan VO2Max secara drastis dalam seminggu","Salah. Penurunan volume jangka pendek dengan intensitas terjaga justru meningkatkan performa tanpa menurunkan VO2Max."],
+      ["Keliru, karena menjelang kejuaraan volume latihan harus digandakan agar daya tahan meningkat","Salah. Menggandakan volume jelang lomba justru memicu kelelahan berat saat bertanding."],
+      ["Sangat tepat hanya jika seluruh intensitas juga diturunkan ke level istirahat total","Salah. Istirahat total seminggu penuh membuat ketajaman neuromuskular dan rasa gerak menurun."]
+    ],0],
+    [86,"Kebugaran Jasmani","C5","zona_hr","Seorang siswa berusia 16 tahun mengklaim program latihannya sangat efektif membakar lemak karena setiap hari ia berlari 10 menit dengan detak jantung 195 bpm (96% MHR) hingga muntah kelelahan. Evaluasi kritis terhadap klaim tersebut adalah ....",[
+      ["Klaim benar sepenuhnya karena semakin tinggi detak jantung maka persentase pembakaran lemak semakin mendekati 100%","Salah. Pada 96% MHR, sumber energi hampir sepenuhnya karbohidrat (anaerobik), bukan oksidasi lemak."],
+      ["Klaim keliru dan berisiko, karena intensitas 96% MHR harian memicu stres fisiologis berlebih, dominan memakai glikogen anaerobik, dan tidak berkelanjutan","Benar. Intensitas ekstrem harian hingga muntah membahayakan kesehatan dan bukan metode pembakaran lemak yang aman."],
+      ["Klaim benar asalkan durasi lari 195 bpm diperpanjang menjadi 60 menit setiap hari","Salah. Mustahil dan sangat berbahaya mempertahankan 96% MHR selama 60 menit."],
+      ["Klaim keliru hanya karena usia 16 tahun belum boleh melakukan olahraga lari","Salah. Usia 16 tahun boleh berlari, tetapi intensitas dan volume harus terukur aman."]
+    ],1],
+    [87,"Kebugaran Jasmani","C5","tes_kebugaran","Pelatih sepak bola ingin memilih satu instrumen tes lapangan untuk mengevaluasi daya tahan spesifik permainan yang bersifat berulang (<em>intermittent</em>) dengan perubahan arah. Di antara Cooper Test 12 menit, Bleep Test 20 m, Sit and Reach, dan Handgrip Dynamometer, pilihan paling valid adalah ....",[
+      ["Cooper Test 12 menit karena dilakukan terus-menerus tanpa berhenti di lintasan oval","Salah. Lari kontinu oval kurang mencerminkan pola berhenti-berbalik khas sepak bola."],
+      ["Sit and Reach karena mengukur kelentukan paha belakang pemain sepak bola","Salah. Sit and Reach mengukur kelentukan, bukan daya tahan kardiorespirasi."],
+      ["Bleep Test 20 meter karena mengukur VO2Max dengan pola lari bolak-balik berakselerasi dan deselerasi bertahap mendekati karakter permainan","Benar. Bleep Test (Multi-Stage Fitness Test) paling valid menggambarkan tuntutan kardiorespirasi + perubahan arah 180°."],
+      ["Handgrip Dynamometer karena kekuatan genggaman mencerminkan daya tahan tungkai","Salah. Handgrip mengukur kekuatan isometrik lengan bawah, tidak relevan untuk daya tahan sepak bola."]
+    ],2],
+    [88,"Kebugaran Jasmani","C5",null,"Dua siswa melakukan program peningkatan kekuatan otot inti selama 6 minggu. Program A melakukan 100 sit-up cepat menghentak leher setiap hari; Program B melakukan 3 set plank, side plank, dan bird-dog secara terkontrol 3 kali seminggu. Evaluasi program paling unggul dari sisi keamanan tulang belakang dan efektivitas adalah ....",[
+      ["Program A lebih unggul karena frekuensi setiap hari menghasilkan otot perut lebih kuat tanpa jeda","Salah. Tanpa hari pemulihan dan dengan hentakan leher, Program A rawan cedera servikal dan lumbal."],
+      ["Keduanya sama efektifnya selama dilakukan di atas matras tebal","Salah. Mekanika fleksi berulang dengan hentakan tetap membebani diskus intervertebralis meski di atas matras."],
+      ["Program A lebih unggul khusus untuk atlet senam lantai","Salah. Atlet senam justru sangat membutuhkan stabilitas inti anti-rotasi dan kontrol tulang belakang seperti Program B."],
+      ["Program B jauh lebih unggul karena melatih stabilitas inti 360 derajat (depan, samping, punggung) secara aman tanpa tekanan fleksi berlebih pada tulang belakang","Benar. Pendekatan stabilisasi inti multidimensi dengan hari pemulihan jauh lebih aman dan fungsional."]
+    ],3],
+
+    [89,"Bola Voli","C5","lapangan_voli","Pada set penentuan (set ke-5) skor 13–13, tim Anda mendapat giliran servis. Server Anda memiliki dua pilihan: <em>jump serve</em> keras (peluang ace 15%, peluang error/out 35%) atau <em>jump float</em> terarah ke penerima terlemah lawan (peluang ace 10%, peluang error 5%). Evaluasi keputusan taktis paling rasional adalah ....",[
+      ["Memilih jump float terarah ke penerima terlemah karena risiko kehilangan poin gratis (error) jauh lebih rendah namun tetap menekan akurasi receive lawan","Benar. Pada poin kritis 13–13 (batas 15), meminimalkan unforced error 35% sambil merusak receive lawan jauh lebih menguntungkan."],
+      ["Memilih jump serve keras karena peluang error 35% masih tergolong sangat kecil","Salah. Error 35% pada skor 13–13 berarti lebih dari sepertiga peluang langsung memberi lawan match point gratis."],
+      ["Meminta libero masuk menggantikan server untuk melakukan servis bawah","Salah. Libero tidak boleh melakukan servis (atau di aturan khusus tertentu pun servis bawah terlalu mudah diterima lawan)."],
+      ["Sengaja memukul bola keluar lapangan agar tim bisa segera fokus bertahan","Salah. Memberi poin gratis di skor 13–13 langsung menempatkan lawan pada match point."]
+    ],0],
+    [90,"Bola Voli","C5",null,"Seorang pelatih mengevaluasi penyebab timnya selalu kalah pada set ke-3 dan ke-4 meski unggul di set ke-1. Data menunjukkan tim hanya mengandalkan satu <em>outside hitter</em> untuk 70% total serangan. Rekomendasi perbaikan strategi paling tepat adalah ....",[
+      ["Meminta outside hitter tersebut melompat lebih rendah agar tidak lelah","Salah. Melompat lebih rendah membuat smash mudah diblok lawan."],
+      ["Mendistribusikan variasi serangan secara merata ke middle blocker, opposite, dan back-row attack untuk memecah blok lawan sekaligus mencegah kelelahan satu pemain","Benar. Distribusi serangan seimbang memaksa blok lawan menyebar dan menjaga kesegaran fisik penyerang utama."],
+      ["Mengganti seluruh pemain inti dengan pemain cadangan sejak awal set pertama","Salah. Mencadangkan seluruh pemain inti sejak awal tidak memecahkan pola distribusi serangan."],
+      ["Menghapus peran libero agar tim memiliki enam penyerang di lapangan","Salah. Menghapus libero justru melemahkan pertahanan belakang dan akurasi receive."]
+    ],1],
+    [91,"Bola Voli","C5","rotasi_voli","Tim A menghadapi lawan yang memiliki <em>middle blocker</em> sangat tinggi (205 cm) dengan kemampuan blok tengah luar biasa, namun bergerak agak lambat saat menggeser ke tepi lapangan. Evaluasi strategi penyerangan paling efektif bagi setter Tim A adalah ....",[
+      ["Terus memaksakan umpan tinggi melambung tepat di tengah net","Salah. Umpan tinggi di tengah memberi waktu penuh bagi middle blocker tinggi lawan untuk menutup ruang."],
+      ["Menggunakan servis pelan agar lawan tidak bisa melakukan blok","Salah. Servis pelan justru memudahkan lawan membangun serangan balik."],
+      ["Mempercepat tempo umpan melebar ke kedua antena (bola shoot cepat ke posisi 4 dan posisi 2) serta kombinasi serangan menyilang agar middle blocker lawan terlambat menutup blok","Benar. Tempo umpan cepat ke sisi luar mengeksploitasi kelambatan gerak lateral middle blocker tinggi."],
+      ["Menyuruh seluruh penyerang hanya melakukan passing bawah menyeberangi net","Salah. Passing bawah menyeberangi net memberi lawan free ball mudah."]
+    ],2],
+    [92,"Bola Voli","C5",null,"Dalam pertandingan resmi, bola pantulan blok lawan melaju kencang ke arah bangku cadangan di luar area bebas. Libero berlari mengejar dan berhasil menyelamatkan bola, namun rekannya mengembalikan bola melewati sisi <strong>luar antena</strong> kembali ke lapangan lawan. Evaluasi status bola tersebut adalah ....",[
+      ["Sah dilanjutkan karena bola hasil penyelamatan luar lapangan bebas melewati sisi luar antena","Salah. Bola hanya boleh melewati luar antena saat dikembalikan ke area sendiri (sentuhan ke-2), bukan saat menyeberang ke lapangan lawan."],
+      ["Sah dilanjutkan asalkan tidak menyentuh tiang net","Salah. Bola yang masuk ke lapangan lawan wajib melewati ruang penyeberangan di antara kedua antena."],
+      ["Reli diulang karena libero yang melakukan penyelamatan pertama","Salah. Penyelamatan libero sah, tetapi penyeberangan terakhir ke bidang lawan yang melanggar."],
+      ["Dinyatakan out (poin bagi lawan) karena setiap bola yang diseberangkan ke bidang lapangan lawan wajib melintas di dalam ruang antara kedua antena","Benar. Menurut FIVB, bola yang menyeberang ke lapangan lawan lewat luar antena langsung dinyatakan keluar (out)."]
+    ],3],
+
+    [93,"Senam Lantai","C5",null,"Seorang guru PJOK merancang urutan pembelajaran senam lantai bagi siswa pemula tanpa pengalaman sebelumnya: (1) Lompat harimau, (2) Guling lenting, (3) Guling depan, (4) Sikap lilin. Evaluasi kritis terhadap urutan pedagogis tersebut adalah ....",[
+      ["Urutan keliru dan berisiko cedera; seharusnya dimulai dari penguasaan dasar (sikap lilin dan guling depan) sebelum berlanjut ke gerak eksplosif (guling lenting dan lompat harimau)","Benar. Prinsip progresi belajar gerak wajib bergerak dari sederhana/statis menuju kompleks/melayang demi keselamatan."],
+      ["Urutan sudah sangat tepat karena lompat harimau adalah gerakan paling mudah bagi pemula","Salah. Lompat harimau membutuhkan fase melayang dan penguasaan guling depan yang matang terlebih dahulu."],
+      ["Urutan keliru hanya karena sikap lilin seharusnya diletakkan di nomor pertama diikuti lompat harimau","Salah. Lompat harimau tetap tidak boleh langsung dilakukan sebelum menguasai guling depan."],
+      ["Urutan sudah tepat asalkan matras digandakan menjadi dua lapis","Salah. Matras tebal tidak menggantikan keharusan tahapan progresi teknik."]
+    ],0],
+    [94,"Senam Lantai","C5","meroda","Dalam penilaian rangkaian senam lantai, Pesenam A melakukan 5 gerakan tingkat kesulitan sangat tinggi namun terjatuh dua kali dan langkah pendaratan tidak stabil. Pesenam B melakukan 4 gerakan tingkat kesulitan menengah-tinggi dengan eksekusi bersih, postur lurus, dan pendaratan diam sempurna (<em>stick landing</em>). Evaluasi prinsip penilaian senam (<em>Code of Points</em>) yang tepat adalah ....",[
+      ["Pesenam A pasti menang mutlak karena jumlah gerakan sulitnya lebih banyak","Salah. Setiap jatuh dalam senam mendapat pengurangan nilai eksekusi sangat besar (-1,00 per jatuh)."],
+      ["Pesenam B berpeluang besar meraih skor akhir lebih tinggi karena minim potongan nilai eksekusi (E-score), sedangkan dua kali jatuh Pesenam A memotong skor secara drastis","Benar. Skor total adalah D-score + E-score; konsistensi eksekusi bersih sering mengungguli tingkat kesulitan tinggi yang penuh kesalahan."],
+      ["Keduanya otomatis didiskualifikasi karena jumlah gerakannya kurang dari sepuluh","Salah. Tidak ada aturan diskualifikasi karena jumlah elemen 4–5 pada rangkaian dasar."],
+      ["Pesenam A menang karena pendaratan diam sempurna tidak memengaruhi nilai","Salah. Stick landing justru mencegah potongan nilai keseimbangan pendaratan."]
+    ],1],
+    [95,"Senam Lantai","C5","sikap_lilin","Seorang siswa memiliki kelentukan punggung sangat terbatas dan bahu kaku, namun dipaksa langsung melakukan <strong>kayang dari posisi berdiri</strong> tanpa bantuan. Evaluasi keputusan tersebut beserta alternatif terbaiknya adalah ....",[
+      ["Keputusan tepat untuk memaksa sendi bahu langsung terbuka maksimal","Salah. Memaksa kayang dari berdiri pada tubuh kaku berisiko jatuh menghantam kepala atau cedera lumbal."],
+      ["Keputusan tepat asalkan dilakukan di atas lantai kayu tanpa matras","Salah. Tanpa matras justru melipatgandakan bahaya cedera kepala."],
+      ["Keputusan tidak aman; alternatif terbaik adalah melatih mobilitas bahu dan punggung terlebih dahulu lalu belajar kayang dari posisi tidur telentang dengan bantuan teman di samping pinggang","Benar. Progresi dari tidur telentang + bantuan penopang pinggang menjamin keamanan sekaligus membangun kelentukan bertahap."],
+      ["Keputusan aman selama siswa menahan napas selama 30 detik penuh","Salah. Menahan napas (Valsalva berlebih) justru menaikkan tekanan darah dan memicu pusing."]
+    ],2],
+    [96,"Senam Lantai","C5","guling_depan","Saat mengevaluasi keselamatan kelas senam lantai dengan 32 siswa dan hanya tersedia 2 jalur matras, kebijakan pengorganisasian paling efektif yang harus diterapkan guru adalah ....",[
+      ["Menyuruh seluruh 32 siswa langsung berguling bersamaan di dua matras agar waktu efisien","Salah. Berguling berdesakan di dua matras sangat berisiko memicu tabrakan kepala dan kaki."],
+      ["Membiarkan 30 siswa duduk diam tanpa aktivitas hingga jam pelajaran berakhir","Salah. Tidak efektif untuk keterlibatan belajar dan kebugaran siswa."],
+      ["Meminta siswa yang tidak kebagian matras berlatih guling depan langsung di lantai keramik","Salah. Melakukan guling depan di lantai keras sangat berbahaya bagi tulang belakang."],
+      ["Menerapkan sistem rotasi stasiun (2 stasiun matras dengan pengawasan dan jarak aman, serta stasiun pendukung peregangan/kekuatan inti di area terpisah)","Benar. Sistem rotasi stasiun menjaga keselamatan maksimal di matras sekaligus menjaga seluruh siswa tetap aktif."]
+    ],3],
+
+    [97,"Bola Basket","C5","taktik_basket","Tim Anda unggul 2 poin dengan sisa waktu 18 detik di kuarter keempat (penguasaan bola milik lawan). Lawan memiliki 3 penembak 3 poin sangat akurat (42%) namun pemain bawah ring mereka bertubuh pendek. Evaluasi strategi pertahanan paling tepat adalah ....",[
+      ["Menerapkan man-to-man defense ketat dengan switching cepat pada setiap screen di garis 3 poin untuk meminimalkan tembakan 3 poin terbuka","Benar. Man-to-man dengan switch cepat menutup celah 3 poin lawan sambil memanfaatkan keunggulan tinggi badan di bawah ring."],
+      ["Menerapkan Zone 2-3 rapat di dalam area paint agar lawan menembak 3 poin bebas","Salah. Zone 2-3 justru membuka celah di garis 3 poin yang merupakan kekuatan utama lawan."],
+      ["Melakukan pelanggaran sengaja (intentional foul) saat lawan menembak 3 poin","Salah. Melanggar penembak 3 poin memberi lawan 3 lemparan bebas untuk langsung berbalik unggul."],
+      ["Menarik seluruh 5 pemain bertahan berdiri di dalam restricted area","Salah. Meninggalkan perimeter kosong memberi lawan tembakan 3 poin tanpa penjagaan."]
+    ],0],
+    [98,"Bola Basket","C5","waktu_basket","Sisa waktu pertandingan tinggal 28 detik dan tim Anda unggul 1 poin serta sedang memegang bola di <em>frontcourt</em> dengan <em>shot clock</em> penuh 24 detik. Evaluasi keputusan taktis paling bijak adalah ....",[
+      ["Langsung melepaskan tembakan 3 poin cepat pada detik ke-22 agar segera menambah keunggulan","Salah. Jika tembakan meleset cepat, lawan mendapat sisa waktu lebih dari 20 detik penuh untuk menyerang balik."],
+      ["Mengontrol bola dengan tenang memaksimalkan waktu shot clock hingga tersisa ~4–6 detik sebelum melancarkan serangan persentase tinggi agar sisa waktu lawan minimal","Benar. Mengelola jam (clock management) memaksa lawan hanya memiliki sisa waktu ~4 detik jika pun serangan gagal."],
+      ["Berhenti mendribble di sudut lapangan selama 10 detik sambil memeluk bola","Salah. Menahan bola 5 detik dalam penjagaan ketat langsung menghasilkan turnover (5-second violation)."],
+      ["Sengaja membuang bola keluar garis agar waktu pertandingan berhenti","Salah. Membuang bola keluar langsung menyerahkan penguasaan bola kepada lawan dengan sisa 28 detik."]
+    ],1],
+    [99,"Bola Basket","C5","parabola_shoot","Pelatih mengevaluasi dua pemain untuk mengambil tembakan penentu di detik terakhir: Pemain A memiliki persentase tembakan 3 poin 38% (arc tinggi 50°), sedangkan Pemain B memiliki persentase 2 poin jarak dekat 62% namun sedang dijaga ketat dua pemain tinggi. Tim tertinggal 2 poin. Pilihan paling rasional adalah ....",[
+      ["Memaksakan umpan ke Pemain B di tengah kepungan dua penjaga tinggi","Salah. Memaksakan tembakan melawan double-team di bawah ring berisiko tinggi terkena blok atau turnover."],
+      ["Menyuruh Pemain A menembak datar 25 derajat agar bola lebih cepat sampai ring","Salah. Mengubah arc menjadi datar 25° justru memperkecil bukaan efektif ring."],
+      ["Memanfaatkan gravitasi double-team pada Pemain B untuk mengumpan keluar (kick-out) kepada Pemain A yang terbuka di garis 3 poin","Benar. Double-team pada Pemain B pasti meninggalkan satu pemain terbuka; kick-out ke penembak 38% memberi peluang menang langsung."],
+      ["Meminta pemain cadangan masuk tanpa izin wasit untuk menambah jumlah penyerang","Salah. Masuk tanpa izin berujung technical foul dan kekalahan langsung."]
+    ],2],
+    [100,"Bola Basket","C5","lapangan_basket","Dalam evaluasi pascapertandingan, tim basket Anda kalah tipis 68–72 meski memiliki akurasi tembakan (FG%) lebih tinggi 48% dibanding lawan 41%. Data menunjukkan tim Anda melakukan 21 <em>turnover</em> dan kalah 14 <em>offensive rebound</em>. Kesimpulan evaluatif paling tajam untuk fokus latihan pekan depan adalah ....",[
+      ["Seluruh sesi latihan pekan depan hanya difokuskan pada latihan tembakan 3 poin","Salah. Akurasi tembakan (48%) sudah lebih unggul dari lawan; masalah utamanya bukan akurasi."],
+      ["Mengganti seluruh pemain inti karena akurasi 48% dianggap terlalu rendah","Salah. Akurasi 48% dalam bola basket sudah tergolong sangat baik."],
+      ["Meningkatkan jumlah pelanggaran agar lawan sering melakukan lemparan bebas","Salah. Menambah pelanggaran justru memberi lawan poin tambahan gratis."],
+      ["Memperbaiki pengamanan bola (ball security & passing decision) serta disiplin box out defensif karena kekalahan disebabkan kalah jumlah kesempatan menembak (possessions)","Benar. 21 turnover dan 14 offensive rebound lawan memberi lawan jauh lebih banyak percobaan tembakan meski akurasinya lebih rendah."]
+    ],3]
+  ];
+
+  /* STATE */
+  var state={
+    topicFilter:"all",levelFilter:"all",mode:"practice",
+    showExp:true,shuffleQ:true,shuffleOpt:true,
+    questions:[],idx:0,answers:{},flagged:{},finished:false,
+    timerId:null,remSec:3600,startMs:0,elapsedSec:0,modalFn:null
+  };
+
+  function getFilteredRaw(){
+    return Q.filter(function(item){
+      var okT=(state.topicFilter==="all"||item[1]===state.topicFilter);
+      var okL=(state.levelFilter==="all"||item[2]===state.levelFilter);
+      return okT&&okL;
+    });
+  }
+
+  function updateLobbyNote(){
+    var n=getFilteredRaw().length;
+    var optStr=state.shuffleOpt?"Opsi A\u2013D diacak (Fisher-Yates)":"Urutan opsi tetap (kunci merata A\u2013D)";
+    $("lobbyNote").textContent="Siap memuat "+n+" soal PJOK sesuai filter \u2022 "+optStr+".";
+  }
+
+  function stopTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null;}}
+
+  function scrollToQuestionTop(){
+    var card=$("questionCard"),hdr=$("examHeader");
+    if(!card)return;
+    var offset=(hdr?hdr.offsetHeight:48)+16;
+    var y=card.getBoundingClientRect().top+window.pageYOffset-offset;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+  }
+
+  function startSession(){
+    var raw=getFilteredRaw();
+    if(!raw.length)raw=Q.slice();
+    var built=raw.map(function(item){
+      var opts=item[5].map(function(o,oi){return{text:o[0],exp:o[1],isCorrect:oi===item[6]};});
+      return{
+        id:"pjok_"+item[0],topic:item[1],level:item[2],svgId:item[3],text:item[4],
+        options:state.shuffleOpt?shuffleFY(opts):opts
+      };
+    });
+    state.questions=state.shuffleQ?shuffleFY(built):built;
+    state.idx=0;state.answers={};state.flagged={};state.finished=false;
+    state.startMs=Date.now();state.elapsedSec=0;
+
+    stopTimer();
+    if(state.mode==="exam"){
+      state.remSec=3600;
+      $("timerPill").classList.remove("hidden","urgent");
+      $("timerPill").textContent=fmtTime(state.remSec);
+      state.timerId=setInterval(function(){
+        state.remSec--;
+        $("timerPill").textContent=fmtTime(state.remSec);
+        if(state.remSec<=300)$("timerPill").classList.add("urgent");
+        if(state.remSec<=0){stopTimer();finishExam();}
+      },1000);
+    }else{$("timerPill").classList.add("hidden");}
+
+    $("lobbyView").classList.add("hidden");
+    $("resultView").classList.add("hidden");
+    $("examView").classList.remove("hidden");
+    syncHeaderExp();
+    renderQuestion();
+    renderNavGrid();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function syncHeaderExp(){
+    var b=$("hdrExpToggle");
+    b.classList.toggle("on",state.showExp);
+    b.textContent=state.showExp?"Pembahasan: ON":"Pembahasan: OFF";
+  }
+
+  function renderQuestion(){
+    var q=state.questions[state.idx];
+    if(!q)return;
+    $("hdrMode").textContent=state.mode==="exam"?"Simulasi 60m":"Latihan";
+    $("hdrFinishBtn").textContent=state.finished?"Hasil":"Selesai";
+    $("qNumBadge").textContent="Soal "+(state.idx+1)+" / "+state.questions.length;
+    $("qTopicBadge").textContent=q.topic;
+    $("qLevelBadge").textContent="Level "+q.level;
+
+    var chosen=state.answers[q.id],hasChosen=typeof chosen==="number",isFlag=!!state.flagged[q.id];
+    var reveal=(hasChosen||state.finished)&&state.showExp;
+
+    var st=$("qStatusBadge");
+    st.className="badge badge-status";
+    if(reveal&&hasChosen){
+      if(q.options[chosen].isCorrect){st.textContent="Jawaban Benar";st.classList.add("ok");}
+      else{st.textContent="Jawaban Salah";st.classList.add("err");}
+    }else if(isFlag){st.textContent="Ragu-ragu";st.classList.add("warn");}
+    else if(hasChosen){st.textContent="Terjawab";}
+    else{st.classList.add("hidden");}
+
+    if(q.svgId&&SVGS[q.svgId]){
+      $("qSvgBox").classList.remove("hidden");
+      $("qSvgBox").innerHTML=SVGS[q.svgId].svg+'<div class="svg-cap">'+formatText(SVGS[q.svgId].cap)+'</div>';
+    }else{$("qSvgBox").classList.add("hidden");$("qSvgBox").innerHTML="";}
+
+    $("qText").innerHTML=formatText((state.idx+1)+". "+q.text);
+
+    var optList=$("optList");
+    optList.innerHTML="";
+    var letters=["A","B","C","D"];
+    q.options.forEach(function(opt,oi){
+      var btn=document.createElement("button");
+      btn.type="button";btn.className="opt-btn";
+      if(reveal){
+        if(opt.isCorrect)btn.classList.add("correct");
+        else if(chosen===oi)btn.classList.add("wrong");
+      }else if(chosen===oi){btn.classList.add("selected");}
+
+      var html='<div class="opt-top"><span class="opt-key">'+letters[oi]+'</span><span class="opt-text">'+formatText(opt.text)+'</span></div>';
+      if(reveal){
+        var tag=opt.isCorrect?"Benar:":(chosen===oi?"Pilihan Anda (Salah):":"Pengecoh:");
+        html+='<div class="opt-exp"><span class="opt-exp-tag">'+tag+'</span>'+formatText(opt.exp)+'</div>';
+      }
+      btn.innerHTML=html;
+      btn.addEventListener("click",function(){
+        if(state.finished)return;
+        state.answers[q.id]=oi;
+        renderQuestion();
+        renderNavGrid();
+        if(state.showExp&&window.innerWidth<=1024){
+          setTimeout(function(){
+            var okEl=optList.querySelector(".opt-btn.correct");
+            if(okEl)okEl.scrollIntoView({behavior:"smooth",block:"center"});
+          },60);
+        }
+      });
+      optList.appendChild(btn);
+    });
+
+    var isLast=state.idx===state.questions.length-1;
+    $("prevBtn").disabled=state.idx===0;
+    $("nextBtn").textContent=isLast?(state.finished?"Lihat Hasil":"Kumpulkan"):"Selanjutnya \u2192";
+    $("flagBtn").classList.toggle("active",isFlag);
+    $("flagBtn").textContent=isFlag?"Ditandai Ragu":"Ragu-ragu";
+  }
+
+  function renderNavGrid(){
+    var grid=$("numGrid");grid.innerHTML="";
+    var ansCnt=0,flgCnt=0;
+    state.questions.forEach(function(q,i){
+      var b=document.createElement("button");
+      b.type="button";b.className="num-btn";b.textContent=i+1;
+      var ch=state.answers[q.id],has=typeof ch==="number";
+      if(has)ansCnt++;if(state.flagged[q.id])flgCnt++;
+      if(i===state.idx)b.classList.add("current");
+      if(state.flagged[q.id])b.classList.add("flagged");
+      if(has){
+        if(state.showExp||state.finished)b.classList.add(q.options[ch].isCorrect?"is-ok":"is-err");
+        else b.classList.add("answered");
+      }
+      b.addEventListener("click",function(){goTo(i);});
+      grid.appendChild(b);
+    });
+    var blk=state.questions.length-ansCnt;
+    $("hdrProgress").textContent=ansCnt+"/"+state.questions.length;
+    $("navStats").textContent=ansCnt+" terjawab \u2022 "+flgCnt+" ragu \u2022 "+blk+" belum";
+  }
+
+  function goTo(i){
+    if(i<0||i>=state.questions.length)return;
+    state.idx=i;renderQuestion();renderNavGrid();scrollToQuestionTop();
+  }
+
+  function promptFinish(){
+    if(state.finished){finishExam();return;}
+    var a=Object.keys(state.answers).length,t=state.questions.length;
+    var msg=a<t?"Anda baru menjawab "+a+" dari "+t+" soal. Yakin ingin mengumpulkan sekarang?":"Seluruh "+t+" soal telah dijawab. Kumpulkan untuk melihat hasil evaluasi?";
+    openModal("Kumpulkan Jawaban?",msg,finishExam);
+  }
+
+  function finishExam(){
+    stopTimer();
+    if(!state.finished){state.elapsedSec=Math.round((Date.now()-state.startMs)/1000);state.finished=true;}
+    var tot=state.questions.length,ok=0,err=0,blk=0,byT={},byL={};
+    state.questions.forEach(function(q){
+      if(!byT[q.topic])byT[q.topic]={ok:0,tot:0};
+      if(!byL[q.level])byL[q.level]={ok:0,tot:0};
+      byT[q.topic].tot++;byL[q.level].tot++;
+      var ch=state.answers[q.id];
+      if(typeof ch!=="number"){blk++;}
+      else if(q.options[ch].isCorrect){ok++;byT[q.topic].ok++;byL[q.level].ok++;}
+      else{err++;}
+    });
+    var score=tot>0?Math.round((ok/tot)*100):0;
+    $("resScore").textContent=score;
+    $("resPredicate").textContent=score>=90?"Sangat Baik (Istimewa)":score>=78?"Baik":score>=65?"Cukup Baik":"Perlu Pendalaman Materi";
+    $("resCorrect").textContent=ok;$("resWrong").textContent=err;$("resBlank").textContent=blk;$("resTime").textContent=fmtTime(state.elapsedSec);
+    $("resSummary").textContent="PJOK ("+(state.mode==="exam"?"Simulasi 60 Menit":"Mode Latihan")+") \u2022 "+ok+" benar dari "+tot+" soal.";
+    renderBD("bdTopic",byT);renderBD("bdLevel",byL);
+    $("examView").classList.add("hidden");$("resultView").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function renderBD(elId,map){
+    var box=$(elId);box.innerHTML="";
+    Object.keys(map).sort().forEach(function(k){
+      var d=map[k],pct=d.tot>0?Math.round((d.ok/d.tot)*100):0;
+      var row=document.createElement("div");row.className="bd-row";
+      row.innerHTML='<div class="bd-meta"><span>'+formatText(k)+'</span><span>'+d.ok+'/'+d.tot+' ('+pct+'%)</span></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div>';
+      box.appendChild(row);
+    });
+  }
+
+  function openModal(title,msg,fn){$("modalTitle").textContent=title;$("modalMsg").textContent=msg;state.modalFn=fn;$("confirmModal").classList.remove("hidden");}
+  function closeModal(){$("confirmModal").classList.add("hidden");state.modalFn=null;}
+
+  function initApp(){
+    ["lobbyThemeBtn","hdrThemeBtn","resThemeBtn"].forEach(function(id){if($(id))$(id).addEventListener("click",toggleTheme);});
+    syncThemeUI();
+
+    $("topicFilter").addEventListener("change",function(){state.topicFilter=this.value;updateLobbyNote();});
+    $("levelFilter").addEventListener("change",function(){state.levelFilter=this.value;updateLobbyNote();});
+    $("modeChoices").addEventListener("click",function(e){
+      var c=e.target.closest(".choice-card");if(!c)return;
+      state.mode=c.getAttribute("data-mode");
+      $("modeChoices").querySelectorAll(".choice-card").forEach(function(x){x.classList.toggle("active",x===c);});
+    });
+    $("lobbyExpToggle").addEventListener("click",function(){
+      state.showExp=!state.showExp;this.classList.toggle("on",state.showExp);
+      $("lobbyExpText").textContent=state.showExp?"ON (Aktif)":"OFF (Sembunyi)";
+    });
+    $("lobbyShuffleQToggle").addEventListener("click",function(){
+      state.shuffleQ=!state.shuffleQ;this.classList.toggle("on",state.shuffleQ);
+      $("lobbyShuffleQText").textContent=state.shuffleQ?"ON (Diacak)":"OFF (Urut)";
+    });
+    $("lobbyShuffleOptToggle").addEventListener("click",function(){
+      state.shuffleOpt=!state.shuffleOpt;this.classList.toggle("on",state.shuffleOpt);
+      $("lobbyShuffleOptText").textContent=state.shuffleOpt?"ON (Fisher-Yates)":"OFF (Tetap)";
+      updateLobbyNote();
+    });
+
+    $("startBtn").addEventListener("click",startSession);
+    $("hdrExpToggle").addEventListener("click",function(){state.showExp=!state.showExp;syncHeaderExp();renderQuestion();renderNavGrid();});
+    $("backLobbyBtn").addEventListener("click",function(){
+      if(state.finished){stopTimer();$("examView").classList.add("hidden");$("lobbyView").classList.remove("hidden");return;}
+      openModal("Kembali ke Menu Awal?","Progres sesi ini akan direset jika Anda kembali ke menu awal.",function(){
+        stopTimer();$("examView").classList.add("hidden");$("lobbyView").classList.remove("hidden");
+      });
+    });
+    $("hdrFinishBtn").addEventListener("click",promptFinish);
+    $("prevBtn").addEventListener("click",function(){goTo(state.idx-1);});
+    $("nextBtn").addEventListener("click",function(){if(state.idx===state.questions.length-1)promptFinish();else goTo(state.idx+1);});
+    $("flagBtn").addEventListener("click",function(){
+      var q=state.questions[state.idx];if(!q||state.finished)return;
+      state.flagged[q.id]=!state.flagged[q.id];renderQuestion();renderNavGrid();
+    });
+    $("reviewBtn").addEventListener("click",function(){
+      state.showExp=true;syncHeaderExp();$("resultView").classList.add("hidden");$("examView").classList.remove("hidden");goTo(0);
+    });
+    $("retryBtn").addEventListener("click",startSession);
+    $("resLobbyBtn").addEventListener("click",function(){
+      stopTimer();$("resultView").classList.add("hidden");$("lobbyView").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+    });
+    $("modalCancelBtn").addEventListener("click",closeModal);
+    $("modalOkBtn").addEventListener("click",function(){var fn=state.modalFn;closeModal();if(typeof fn==="function")fn();});
+    $("confirmModal").addEventListener("click",function(e){if(e.target===$("confirmModal"))closeModal();});
+
+    updateLobbyNote();
+  }
+
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initApp);
+  else initApp();
+})();
+</script>
+</body>
+</html>
